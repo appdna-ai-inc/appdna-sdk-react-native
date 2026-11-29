@@ -4,7 +4,7 @@ All notable changes to the AppDNA React Native SDK are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.31] — 2026-11-29
 
 ### Changed
 - Wraps iOS SDK 1.0.94 and Android SDK 1.0.66: surveys and in-app messages take their chrome (option borders, the
