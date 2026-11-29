@@ -6,6 +6,10 @@ the project uses [Semantic Versioning](https://semver.org/).
 
 ## [1.0.31] — 2026-11-29
 
+### Added
+- From the native SDKs this release wraps, an emoji-scale question can show captions under its first and last face
+  (`emoji_config.low_label` / `high_label`). No API change.
+
 ### Changed
 - Wraps iOS SDK 1.0.94 and Android SDK 1.0.66: surveys and in-app messages take their chrome (option borders, the
   selected state, the progress track, a 52pt button and a 44pt close target) from their own colours. New survey theme
