@@ -20,6 +20,9 @@ the project uses [Semantic Versioning](https://semver.org/).
 - From the native SDKs this release wraps: a **`chart` block and paywall section** (a line or bar graph of 2–12
   labelled points with an optional highlighted point) on onboarding steps, in-app message content blocks and paywalls.
   No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding#chart).
+- From the native SDKs this release wraps: paywall packs (consumables and add-ons) with a large count, a per-unit
+  price in the user's currency, and a `{price}` token in the button text. Configured in the console; no API change.
+  See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall#packs-consumables-and-add-ons).
 - From the native SDKs this release wraps: inline rich text (bold, italic, underline, colour and link spans) in
   paywall, message and survey text; a paywall or modal message presented as a bottom sheet or a centred card; content
   blocks in an in-app message; and a survey question subtitle. Configured in the console; no API change. See
