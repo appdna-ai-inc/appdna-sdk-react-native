@@ -7,6 +7,15 @@ the project uses [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- From the native SDKs this release wraps: a comparison table content block for onboarding and messages. No API
+  change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding#comparison-table-block).
+- From the native SDKs this release wraps: a paywall FAQ section (questions that expand to their answers). No API
+  change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall#faq-section).
+- From the native SDKs this release wraps: a ruler-style onboarding slider (`field_config.slider_style: "ruler"`).
+  No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding#ruler-style-slider).
+- From the native SDKs this release wraps: survey choice options drawn as wrapping chips or a two-column grid
+  (`choice_config.display_style`). Configured in the console; no API change. See
+  [Surveys](https://docs.appdna.ai/sdks/react-native/surveys#option-layout-rows-chips-or-grid).
 - From the native SDKs this release wraps: inline rich text (bold, italic, underline, colour and link spans) in
   paywall, message and survey text; a paywall or modal message presented as a bottom sheet or a centred card; content
   blocks in an in-app message; and a survey question subtitle. Configured in the console; no API change. See
