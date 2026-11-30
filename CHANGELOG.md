@@ -13,6 +13,11 @@ the project uses [Semantic Versioning](https://semver.org/).
   [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall), [In-app messages](https://docs.appdna.ai/sdks/react-native/in-app-messages)
   and [Surveys](https://docs.appdna.ai/sdks/react-native/surveys).
 
+### Fixed
+- From the native SDKs this release wraps: a modal or fullscreen in-app message taller than the screen scrolls its
+  copy and keeps its buttons pinned and tappable at the foot, instead of pushing the CTA off screen. No API change.
+  See [In-app messages](https://docs.appdna.ai/sdks/react-native/in-app-messages#long-content).
+
 ## [1.0.31] — 2026-11-29
 
 ### Added
