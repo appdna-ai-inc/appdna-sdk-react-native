@@ -7,6 +7,9 @@ the project uses [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- From the native SDKs this release wraps: several survey questions on one screen (consecutive questions with the
+  same `page` share a screen and one Next). Configured in the console; no API change. See
+  [Surveys](https://docs.appdna.ai/sdks/react-native/surveys#several-questions-on-one-screen).
 - From the native SDKs this release wraps: inline rich text (bold, italic, underline, colour and link spans) in
   paywall, message and survey text; a paywall or modal message presented as a bottom sheet or a centred card; content
   blocks in an in-app message; and a survey question subtitle. Configured in the console; no API change. See
