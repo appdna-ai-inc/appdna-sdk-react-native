@@ -16,6 +16,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 - From the native SDKs this release wraps: survey choice options drawn as wrapping chips or a two-column grid
   (`choice_config.display_style`). Configured in the console; no API change. See
   [Surveys](https://docs.appdna.ai/sdks/react-native/surveys#option-layout-rows-chips-or-grid).
+- From the native SDKs this release wraps: award laurels, big-number stats and a press-logo row (#2430) as a `social_proof` content block and as paywall `social_proof` sub-types `award` / `stats` / `logos`. No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding#social-proof-awards-stats-logos).
 - From the native SDKs this release wraps: inline rich text (bold, italic, underline, colour and link spans) in
   paywall, message and survey text; a paywall or modal message presented as a bottom sheet or a centred card; content
   blocks in an in-app message; and a survey question subtitle. Configured in the console; no API change. See
