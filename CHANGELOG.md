@@ -23,11 +23,19 @@ the project uses [Semantic Versioning](https://semver.org/).
 - From the native SDKs this release wraps: paywall packs (consumables and add-ons) with a large count, a per-unit
   price in the user's currency, and a `{price}` token in the button text. Configured in the console; no API change.
   See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall#packs-consumables-and-add-ons).
+- From the native SDKs this release wraps: several survey questions on one screen (consecutive questions with the
+  same `page` share a screen and one Next). Configured in the console; no API change. See
+  [Surveys](https://docs.appdna.ai/sdks/react-native/surveys#several-questions-on-one-screen).
 - From the native SDKs this release wraps: inline rich text (bold, italic, underline, colour and link spans) in
   paywall, message and survey text; a paywall or modal message presented as a bottom sheet or a centred card; content
   blocks in an in-app message; and a survey question subtitle. Configured in the console; no API change. See
   [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall), [In-app messages](https://docs.appdna.ai/sdks/react-native/in-app-messages)
   and [Surveys](https://docs.appdna.ai/sdks/react-native/surveys).
+
+### Fixed
+- From the native SDKs this release wraps: a modal or fullscreen in-app message taller than the screen scrolls its
+  copy and keeps its buttons pinned and tappable at the foot, instead of pushing the CTA off screen. No API change.
+  See [In-app messages](https://docs.appdna.ai/sdks/react-native/in-app-messages#long-content).
 
 ## [1.0.31] — 2026-11-29
 
