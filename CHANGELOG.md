@@ -7,6 +7,8 @@ the project uses [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- `AppDNA.billing.setPurchaseController(...)`: keep RevenueCat or Adapty (their React Native SDKs) for purchases and let
+  AppDNA paywalls buy through them. The native SDK calls your controller for a paywall plan tap and the restore button.
 - From the native SDKs this release wraps: inline rich text (bold, italic, underline, colour and link spans) in
   paywall, message and survey text; a paywall or modal message presented as a bottom sheet or a centred card; content
   blocks in an in-app message; and a survey question subtitle. Configured in the console; no API change. See
