@@ -6,6 +6,10 @@ the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- From the native SDKs: a button gated on an Agreement that holds several consents (`cta_dependencies`) now turns active
+  as its consents are ticked; it stayed inactive with every box ticked. No API change.
+
 ### Added
 - From the native SDKs this release wraps: inline rich text (bold, italic, underline, colour and link spans) in
   paywall, message and survey text; a paywall or modal message presented as a bottom sheet or a centred card; content
