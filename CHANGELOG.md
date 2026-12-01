@@ -7,6 +7,9 @@ the project uses [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- From the native SDKs this release wraps: a paywall whose body is longer than the screen draws a scroll cue (a short
+  fade with a small down chevron) above the pinned CTA while more of the body is below. No API change. See
+  [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
 - From the native SDKs this release wraps: inline rich text (bold, italic, underline, colour and link spans) in
   paywall, message and survey text; a paywall or modal message presented as a bottom sheet or a centred card; content
   blocks in an in-app message; and a survey question subtitle. Configured in the console; no API change. See
