@@ -16,6 +16,10 @@ the project uses [Semantic Versioning](https://semver.org/).
   [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall), [In-app messages](https://docs.appdna.ai/sdks/react-native/in-app-messages)
   and [Surveys](https://docs.appdna.ai/sdks/react-native/surveys).
 
+### Fixed
+- From the native SDKs this release wraps: an unstyled testimonial card on a dark paywall is readable (a faint tint
+  instead of a near-white card under light text). No API change.
+
 ## [1.0.31] — 2026-11-29
 
 ### Added
