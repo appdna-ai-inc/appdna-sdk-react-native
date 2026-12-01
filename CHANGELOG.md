@@ -8,7 +8,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 - An in-app message's close control can sit top-left (`content.close_button_position: leading`). See [In-app messages](https://docs.appdna.ai/sdks/react-native/in-app-messages#close-button-corner).
-- From the native SDKs this release wraps: survey info text, a `multi_choice` selection limit with its counter, and a header bar (#2557). No API change. See [Surveys](https://docs.appdna.ai/sdks/react-native/surveys#info-text-selection-limits-and-a-header-bar).
+- From the native SDKs this release wraps: survey info text, a `multi_choice` selection limit with its counter, and a header bar. No API change. See [Surveys](https://docs.appdna.ai/sdks/react-native/surveys#info-text-selection-limits-and-a-header-bar).
 - From the native SDKs this release wraps: a comparison table content block for onboarding and messages. No API
   change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding#comparison-table-block).
 - From the native SDKs this release wraps: a paywall FAQ section (questions that expand to their answers). No API
@@ -18,7 +18,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 - From the native SDKs this release wraps: survey choice options drawn as wrapping chips or a two-column grid
   (`choice_config.display_style`). Configured in the console; no API change. See
   [Surveys](https://docs.appdna.ai/sdks/react-native/surveys#option-layout-rows-chips-or-grid).
-- From the native SDKs this release wraps: award laurels, big-number stats and a press-logo row (#2430) as a `social_proof` content block and as paywall `social_proof` sub-types `award` / `stats` / `logos`. No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding#social-proof-awards-stats-logos).
+- From the native SDKs this release wraps: award laurels, big-number stats and a press-logo row as a `social_proof` content block and as paywall `social_proof` sub-types `award` / `stats` / `logos`. No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding#social-proof-awards-stats-logos).
 - From the native SDKs this release wraps: a **`chart` block and paywall section** (a line or bar graph of 2–12
   labelled points with an optional highlighted point) on onboarding steps, in-app message content blocks and paywalls.
   No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding#chart).
