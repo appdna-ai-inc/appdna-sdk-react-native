@@ -7,6 +7,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- An in-app message's close control can sit top-left (`content.close_button_position: leading`). See [In-app messages](https://docs.appdna.ai/sdks/react-native/in-app-messages#close-button-corner).
 - From the native SDKs this release wraps: a comparison table content block for onboarding and messages. No API
   change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding#comparison-table-block).
 - From the native SDKs this release wraps: a paywall FAQ section (questions that expand to their answers). No API
