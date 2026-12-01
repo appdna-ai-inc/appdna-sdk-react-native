@@ -6,6 +6,10 @@ the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- From the native SDKs: a button gated on an Agreement that holds several consents (`cta_dependencies`) now turns active
+  as its consents are ticked; it stayed inactive with every box ticked. No API change.
+
 ### Added
 - From the native SDKs this release wraps: a survey question starts at the top under a header bar or the progress bar, and `image_position: "trailing"` draws its image beside the title. No API change. See [Surveys](https://docs.appdna.ai/sdks/react-native/surveys#rich-media).
 - An in-app message's close control can sit top-left (`content.close_button_position: leading`). See [In-app messages](https://docs.appdna.ai/sdks/react-native/in-app-messages#close-button-corner).
