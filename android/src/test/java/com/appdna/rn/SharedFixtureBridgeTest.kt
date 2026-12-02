@@ -209,6 +209,9 @@ class SharedFixtureBridgeTest {
                 "dead singleton, and every fixture would be asserting nothing",
             ready.count == 0L,
         )
+        // The JS host has a deep-link delegate (`AppDNA.deepLinks.setDelegate` in hostCallbacks), so native registers the
+        // forwarder (#2759: it is no longer registered at configure). The push fixtures expect `onDeepLinkReceived`.
+        module.deepLinksDelegateReady(true)
     }
 
     /** The JVM default zone before a `setup.device_timezone` fixture replaced it (restored in tearDown). */
@@ -392,6 +395,7 @@ class SharedFixtureBridgeTest {
             "classify_push" -> driveClassifyPush(action)
             "tap_push" -> driveTapPush(action)
             "receive_push" -> driveReceivePush(action)
+            "open_deep_link" -> driveOpenDeepLink(action)
             else -> unsupported("no driver for action.kind=$kind")
         }
         idle()
@@ -712,6 +716,57 @@ class SharedFixtureBridgeTest {
     private fun postedCount(): Int {
         val nm = RuntimeEnvironment.getApplication().getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         return shadowOf(nm).allNotifications.size
+    }
+
+    /**
+     * #2759 — a link that reaches native before JS has a deep-link delegate. The JS host has none yet
+     * (`deepLinksDelegateReady(false)`, what `deepLinks.setDelegate(null)` sends), the link arrives through the bridged
+     * `handleDeepLink`, and then, per the fixture, JS sets its delegate (`deepLinksDelegateReady(true)`). What native
+     * emitted, persisted and still holds is the result. The host is restored to "has a delegate" afterwards, with
+     * nothing held, so the next fixture starts where configure left it.
+     */
+    private fun driveOpenDeepLink(action: JSONObject) {
+        val url = action.getString("url")
+        module.deepLinksDelegateReady(false)
+        capture { p -> module.handleDeepLink(url, p) }
+        idle()
+        when (action.optString("delegate")) {
+            "set_after" -> module.deepLinksDelegateReady(true)
+            "never" -> Unit
+            else -> unsupported("open_deep_link: delegate must be set_after or never")
+        }
+        val deadline = System.currentTimeMillis() + 3_000
+        val answered = HashSet<String>()
+        while (System.currentTimeMillis() < deadline) {
+            idle()
+            for ((name, payload) in emitted.toList()) {
+                if (name != "onHostCallback") continue
+                val id = payload.optString("callbackId")
+                // The JS host's `shouldOpen` (#2766): the fixture's answer, default allow.
+                if (id.isNotEmpty() && answered.add(id)) module.respondToHostCallback(id, if (action.optBoolean("should_open", true)) "true" else "false")
+            }
+            if (emitted.any { it.first == "onDeepLinkReceived" }) { Thread.sleep(50); idle(); break }
+            Thread.sleep(20)
+        }
+        state["delivered_urls"] = emitted.filter { it.first == "onDeepLinkReceived" }.map { it.second.optString("url") }
+        state["deep_link_handled_count"] = persistedEnvelopes().count { it.optString("event_name") == "deep_link_handled" }
+        val deepLinks = AppDNA.deepLinks
+        state["held"] = pendingCount(deepLinks)
+        // Restore: nothing held, the JS host has its delegate again.
+        resetPendingDeepLinks(deepLinks)
+        module.deepLinksDelegateReady(true)
+        // Both are asserted through `state` (`delivered_urls`, `deep_link_handled_count`), not as calls / events.
+        emitted.removeAll { it.first == "onDeepLinkReceived" || it.first == "onHostCallback" }
+        assertedByDriver = { it.optString("event_name") == "deep_link_handled" }
+    }
+
+    /** `DeepLinksModule.pendingCount` — `internal` to the SDK module (a mangled getter), so by name prefix. */
+    private fun pendingCount(deepLinks: Any): Int = deepLinks::class.java.declaredMethods
+        .first { it.name.startsWith("getPendingCount") }.apply { isAccessible = true }.invoke(deepLinks) as Int
+
+    private fun resetPendingDeepLinks(deepLinks: Any) {
+        deepLinks::class.java.declaredMethods.first { it.name.startsWith("resetPendingForTesting") }
+            .apply { isAccessible = true }.invoke(deepLinks)
     }
 
     /** `PushIdempotency.resetForTesting()` — `internal` to the SDK module, `@JvmName` for exactly this call. */
