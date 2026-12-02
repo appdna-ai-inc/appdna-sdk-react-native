@@ -6,6 +6,14 @@ the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- From the native SDKs this release wraps: the paywall's Back button (`dismiss.back`) is its own action, not the close.
+  A Back tap emits `paywall_back` (no `paywall_close`), and `AppDNAPaywallDelegate` gains `onPaywallBack(paywallId)`,
+  called before `onPaywallDismissed`. Shown from an onboarding flow, Back returns the user to the step that opened the
+  paywall instead of taking the flow's dismiss route; shown on its own it closes the paywall. The new method has a
+  default empty body, so existing delegates keep working. The native `DismissReason` enum gains a `back` case, which
+  breaks an exhaustive `switch`/`when` in native host code. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
+
 ### Fixed
 - From the native SDKs: a button gated on an Agreement that holds several consents (`cta_dependencies`) now turns active
   as its consents are ticked; it stayed inactive with every box ticked. No API change.

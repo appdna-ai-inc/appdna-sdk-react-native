@@ -245,6 +245,10 @@ final class PaywallForwarder: NSObject, AppDNAPaywallDelegate {
         emit("onPaywallDismissed", ["paywallId": paywallId])
     }
 
+    func onPaywallBack(paywallId: String) {
+        emit("onPaywallBack", ["paywallId": paywallId])
+    }
+
     func onPaywallRestoreStarted(paywallId: String) {
         emit("onPaywallRestoreStarted", ["paywallId": paywallId])
     }

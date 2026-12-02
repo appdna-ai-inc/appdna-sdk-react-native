@@ -264,6 +264,10 @@ internal class PaywallForwarder(
         emitter.emit("onPaywallDismissed", mapOf("paywallId" to paywallId))
     }
 
+    override fun onPaywallBack(paywallId: String) {
+        emitter.emit("onPaywallBack", mapOf("paywallId" to paywallId))
+    }
+
     override fun onPaywallRestoreStarted(paywallId: String) {
         emitter.emit("onPaywallRestoreStarted", mapOf("paywallId" to paywallId))
     }

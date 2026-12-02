@@ -352,6 +352,9 @@ export interface Spec extends TurboModule {
 
   readonly onPaywallDismissed: EventEmitter<UnsafeObject>;
 
+  /** The paywall's Back button (`dismiss.back`) was tapped. Fires before `onPaywallDismissed`. */
+  readonly onPaywallBack: EventEmitter<UnsafeObject>;
+
   readonly onPaywallRestoreStarted: EventEmitter<UnsafeObject>;
 
   /** Payload is `{paywallId, restoredProductIds}`. */

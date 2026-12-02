@@ -22,7 +22,7 @@ export interface AppDNAOnboardingDelegate {
   onPermissionResult(flowId: string, stepId: string, permissionType: string, granted: boolean): void;
 }
 
-/** 13 paywall lifecycle methods incl. purchase, restore lifecycle (started/completed/failed), post-purchase deep-link/next-step. */
+/** 14 paywall lifecycle methods incl. purchase, Back, restore lifecycle (started/completed/failed), post-purchase deep-link/next-step. */
 export interface AppDNAPaywallDelegate {
   onPaywallPresented(paywallId: string): void;
   onPaywallAction(paywallId: string, action: string): void;
@@ -34,6 +34,8 @@ export interface AppDNAPaywallDelegate {
   onPaywallRestoreCompleted(paywallId: string, restoredProductIds: string[]): void;
   onPaywallRestoreFailed(paywallId: string, error: unknown): void;
   onPaywallDismissed(paywallId: string): void;
+  /** The user tapped the paywall's Back button (`dismiss.back`), not its close. Fires before onPaywallDismissed. Inside an onboarding flow the user returns to the step that opened the paywall; shown on its own, the paywall closes. */
+  onPaywallBack(paywallId: string): void;
   /** Validate a user-entered promo code. Return true to accept, false to reject. Routed via sync_callbacks; defaults to reject on no-delegate/timeout. */
   onPromoCodeSubmit?(paywallId: string, code: string): Promise<boolean>;
   /** Post-purchase: the SDK asks the host to open a deep-link URL. */
