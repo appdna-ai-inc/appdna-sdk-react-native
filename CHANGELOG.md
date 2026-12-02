@@ -15,6 +15,7 @@ the project uses [Semantic Versioning](https://semver.org/).
   as its consents are ticked; it stayed inactive with every box ticked. No API change.
 
 ### Added
+- An onboarding `carousel` block takes `field_config.peek` (points of the next page shown at the trailing edge), `spacing` (the gap between pages) and `show_indicators: false` (no dots); unset keeps one full-width page with dots. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
 - An onboarding `input_password` block takes `field_config.show_reveal_toggle: false` to draw no show / hide toggle (unset keeps it).
 - From the native SDKs this release wraps: a `social_login` block can draw its providers as round icon-only buttons in one row (`provider_layout: "icon_row"`). Configured in the console; no API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
 - From the native SDKs this release wraps: a button with `cta_dependencies` can stay hidden until they hold (`cta_unmet_display: "hidden"`). Configured in the console; no API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
