@@ -17,6 +17,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 - From the native SDKs: an onboarding `input_select` takes `display_style: "wheel"`, a single-choice spinning wheel of its option labels (`wheel_visible_rows`, `wheel_row_height`, `wheel_font_size`, `wheel_band_color`). No API change.
 - From the native SDKs: an onboarding `calendar_month` takes `weekday_format`, `weekday_font_size`, `day_font_size`, `month_label_font_size`, `month_label_font_weight` and `month_label_chevron` in `field_config`; unset keeps today's look. No API change.
 - From the native SDKs: a grid onboarding `input_select` tile takes `field_config.grid_cell_vertical_alignment` (`top`, `center`, `bottom`); unset is `center` on both platforms (Android used to pin the content to the top). No API change.
+- From the native SDKs: an onboarding `button` takes `field_config.button_underline: true`, which underlines its label (never its icon) on every variant, a link-style "Log in"; unset keeps today's look. No API change.
 - From the native SDKs: a paywall CTA button can have pointed ends (`cta_shape: "pointed"`, a hexagon). No API change.
 - From the native SDKs: a paywall `text_link` dismiss and an extra button take a font weight (`dismiss.font_weight`, `extra_buttons[].font_weight`). No API change.
 - From the native SDKs: a paywall CTA button can draw a chunky "3D" bottom edge (`border_bottom_width`, `border_bottom_color` on the `cta` section). No API change.
