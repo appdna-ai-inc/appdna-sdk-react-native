@@ -843,7 +843,7 @@ public final class AppdnaModuleImpl: NSObject {
         AppdnaHostCallbacks.shared.respond(callbackId: callbackId, resultJson: resultJson)
     }
 
-    /// SPEC-557 — a JS purchase controller was set or removed. The invoker is read at call time, so a
+    /// a JS purchase controller was set or removed. The invoker is read at call time, so a
     /// controller set before `configure` works once configure has built it.
     @objc(setPurchaseControllerEnabled:)
     public func setPurchaseControllerEnabled(_ enabled: Bool) {

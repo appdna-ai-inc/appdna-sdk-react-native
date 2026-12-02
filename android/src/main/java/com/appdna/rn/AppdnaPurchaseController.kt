@@ -7,7 +7,7 @@ import ai.appdna.sdk.billing.AppDNAPurchaseOutcome
 import ai.appdna.sdk.billing.AppDNARestoreOutcome
 
 /**
- * SPEC-557 — the native half of a JS purchase controller. Thin by design (ADR-001): it forwards the
+ * the native half of a JS purchase controller. Thin by design (ADR-001): it forwards the
  * native SDK's purchase / restore request to JS over the host-callback channel and decodes JS's answer
  * into the native outcome. Every decision (events, paywall routing) stays in the native SDK. The JS
  * provider SDK (react-native-purchases / react-native-adapty) finds the current Activity itself.

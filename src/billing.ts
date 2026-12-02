@@ -245,7 +245,7 @@ export type AppDNAPurchaseErrorCode =
   | 'providerNotAvailable'
   | 'unknown';
 
-/** SPEC-557 — where a controller purchase came from. `paywallId` is null for a direct `purchase()`. */
+/** where a controller purchase came from. `paywallId` is null for a direct `purchase()`. */
 export type AppDNAPurchaseContext = { paywallId: string | null };
 
 /**
@@ -265,7 +265,7 @@ export type AppDNARestoreOutcome =
   | { type: 'failed'; message?: string };
 
 /**
- * SPEC-557 — your purchase layer (RevenueCat, Adapty, …), as AppDNA sees it. Under `billingProvider`
+ * your purchase layer (RevenueCat, Adapty, …), as AppDNA sees it. Under `billingProvider`
  * `revenueCat` / Adapty, an AppDNA paywall plan tap calls `purchase` and its restore button calls
  * `restorePurchases`; native does the rest (events, paywall routing). The store sheet stays your
  * provider's.
@@ -285,7 +285,7 @@ function failedMessage(err: unknown): string {
 
 export class AppDNABilling {
   /**
-   * SPEC-557 — buy and restore through your own purchase layer. Pass `null` to remove it.
+   * buy and restore through your own purchase layer. Pass `null` to remove it.
    * Facade only: native calls the controller over the host-callback channel and maps its answer.
    */
   static setPurchaseController(controller: AppDNAPurchaseController | null): void {

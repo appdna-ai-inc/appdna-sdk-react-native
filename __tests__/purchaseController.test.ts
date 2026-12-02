@@ -1,5 +1,5 @@
 /**
- * SPEC-557 — a JS purchase controller answers native's purchase / restore requests.
+ * a JS purchase controller answers native's purchase / restore requests.
  *
  * Native sends `onHostCallback` with hook `purchaseControllerPurchase` / `purchaseControllerRestore`
  * and decodes the JSON reply into its outcome. These tests pin what lands in
