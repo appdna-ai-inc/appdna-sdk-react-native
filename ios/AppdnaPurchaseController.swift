@@ -4,7 +4,7 @@ import AppDNASDK
 #endif
 
 /**
- * SPEC-557 — the native half of a JS purchase controller. Thin by design (ADR-001): it forwards the
+ * the native half of a JS purchase controller. Thin by design (ADR-001): it forwards the
  * native SDK's purchase / restore request to JS over the host-callback channel and decodes JS's answer
  * into the native outcome. Every decision (events, paywall routing, re-buy detection) stays in the
  * native SDK.
