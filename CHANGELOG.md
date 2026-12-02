@@ -11,6 +11,9 @@ the project uses [Semantic Versioning](https://semver.org/).
   as its consents are ticked; it stayed inactive with every box ticked. No API change.
 
 ### Added
+- From the native SDKs this release wraps: dark mode colours for onboarding flows (`settings.dark`) and paywalls (a
+  `dark` map beside the button and plan-card colours). Configured in the console; no API change. See
+  [Paywall](https://docs.appdna.ai/sdks/react-native/paywall).
 - From the native SDKs this release wraps: an onboarding flow's `settings.status_bar_scrim: false` turns off the shade
   Android draws behind the status bar on a photo or dark step, so the background reaches the top edge as on iOS.
   Configured in the console; no API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
