@@ -19,6 +19,8 @@ the project uses [Semantic Versioning](https://semver.org/).
   and [Surveys](https://docs.appdna.ai/sdks/react-native/surveys).
 
 ### Fixed
+- From the native SDKs this release wraps: a paywall icon grid draws picker icon names (`zap`, `check`) as icons.
+  No API change.
 - From the native SDKs this release wraps: an unstyled testimonial card on a dark paywall is readable (a faint tint
   instead of a near-white card under light text). No API change.
 
