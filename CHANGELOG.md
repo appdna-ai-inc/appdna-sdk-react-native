@@ -28,6 +28,8 @@ the project uses [Semantic Versioning](https://semver.org/).
 - From the native SDKs this release wraps: the `radio_list` plan style draws rounded rows with the authored selected
   colours, a larger price and the trial and savings lines; new `trial_text_color` / `savings_text_color` on the plans
   section. No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
+- From the native SDKs this release wraps: unstyled placeholders, loading-checklist rows and survey / message captions
+  meet a 4.5:1 contrast. No API change.
 - From the native SDKs this release wraps: an unstyled testimonial card on a dark paywall is readable (a faint tint
   instead of a near-white card under light text). No API change.
 
