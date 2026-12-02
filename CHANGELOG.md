@@ -14,6 +14,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 - From the native SDKs: a paywall consent checkbox can be round and sized, and the CTA it gates need not be faded (`consent_checkbox_shape`, `consent_checkbox_size`, `consent_dims_cta`). No API change.
 - From the native SDKs: a paywall close control can be a bare glyph, a ringed glyph or three dots (`dismiss.glyph_background`, `dismiss.glyph`). No API change.
 - From the native SDKs: a paywall CTA button takes a height (`cta_height` on the `cta` section, 36–80). No API change.
+- From the native SDKs: an onboarding `calendar_month` takes `weekday_format`, `weekday_font_size`, `day_font_size`, `month_label_font_size`, `month_label_font_weight` and `month_label_chevron` in `field_config`; unset keeps today's look. No API change.
 - From the native SDKs: a grid onboarding `input_select` tile takes `field_config.grid_cell_vertical_alignment` (`top`, `center`, `bottom`); unset is `center` on both platforms (Android used to pin the content to the top). No API change.
 - From the native SDKs: a paywall CTA button can have pointed ends (`cta_shape: "pointed"`, a hexagon). No API change.
 - From the native SDKs: a paywall `text_link` dismiss and an extra button take a font weight (`dismiss.font_weight`, `extra_buttons[].font_weight`). No API change.
