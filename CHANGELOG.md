@@ -15,6 +15,7 @@ the project uses [Semantic Versioning](https://semver.org/).
   as its consents are ticked; it stayed inactive with every box ticked. No API change.
 
 ### Added
+- An onboarding `input_password` block takes `field_config.show_reveal_toggle: false` to draw no show / hide toggle (unset keeps it).
 - From the native SDKs this release wraps: a `social_login` block can draw its providers as round icon-only buttons in one row (`provider_layout: "icon_row"`). Configured in the console; no API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
 - From the native SDKs this release wraps: a button with `cta_dependencies` can stay hidden until they hold (`cta_unmet_display: "hidden"`). Configured in the console; no API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
 - From the native SDKs this release wraps: a button drawn inactive can draw its label and icon in their own colour (`cta_disabled_text_color`). Configured in the console; no API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
