@@ -882,6 +882,11 @@ class AppdnaModule(private val reactContext: ReactApplicationContext) :
         AppdnaHostCallbacks.respond(callbackId, resultJson)
     }
 
+    /** a JS purchase controller was set or removed. The invoker is read at call time. */
+    override fun setPurchaseControllerEnabled(enabled: Boolean) {
+        AppDNA.billing.setPurchaseController(if (enabled) AppdnaPurchaseController { invoker } else null)
+    }
+
     // ── Delegates (P3) ───────────────────────────────────────────────────────
 
     /**

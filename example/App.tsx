@@ -786,6 +786,32 @@ export default function App({
               append('billing.setDelegate() re-registered (must replace, not stack)');
             }}
           />
+          {/* a JS purchase controller (a real app calls RevenueCat / Adapty here). This one logs the
+              request and answers `cancelled`, so a paywall plan tap under `revenueCat` proves the round trip
+              without charging. Remove it to get the `providerNotAvailable` hand-off back. */}
+          <Button
+            label="Set purchase controller (logs, cancels)"
+            onPress={() => {
+              AppDNA.billing.setPurchaseController({
+                purchase: async (product, ctx) => {
+                  append(`controller.purchase: ${product} (paywall ${ctx.paywallId ?? 'none'})`);
+                  return { type: 'cancelled' };
+                },
+                restorePurchases: async () => {
+                  append('controller.restorePurchases');
+                  return { type: 'restored', productIds: [] };
+                },
+              });
+              append('billing.setPurchaseController() set');
+            }}
+          />
+          <Button
+            label="AppDNABilling.setPurchaseController(null)"
+            onPress={() => {
+              AppDNABilling.setPurchaseController(null);
+              append('AppDNABilling.setPurchaseController(null): hand-off restored');
+            }}
+          />
         </Section>
 
         <Section title="Push">

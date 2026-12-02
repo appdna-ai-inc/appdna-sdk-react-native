@@ -583,6 +583,11 @@ RCT_EXPORT_MODULE()
   [_impl respondToHostCallback:callbackId resultJson:resultJson];
 }
 
+- (void)setPurchaseControllerEnabled:(BOOL)enabled
+{
+  [_impl setPurchaseControllerEnabled:enabled];
+}
+
 #pragma mark - TurboModule registration
 
 /// The one thing Swift genuinely cannot do: return a `std::shared_ptr` over JSI/folly headers.

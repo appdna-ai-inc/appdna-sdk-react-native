@@ -39,6 +39,11 @@ the project uses [Semantic Versioning](https://semver.org/).
 - From the native SDKs this release wraps: several survey questions on one screen (consecutive questions with the
   same `page` share a screen and one Next). Configured in the console; no API change. See
   [Surveys](https://docs.appdna.ai/sdks/react-native/surveys#several-questions-on-one-screen).
+- `AppDNA.billing.setPurchaseController(...)`: keep RevenueCat or Adapty (their React Native SDKs) for purchases and let
+  AppDNA paywalls buy through them. The native SDK calls your controller for a paywall plan tap and the restore button.
+- From the native SDKs this release wraps: a paywall whose body is longer than the screen draws a scroll cue (a short
+  fade with a small down chevron) above the pinned CTA while more of the body is below. No API change. See
+  [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
 - From the native SDKs this release wraps: inline rich text (bold, italic, underline, colour and link spans) in
   paywall, message and survey text; a paywall or modal message presented as a bottom sheet or a centred card; content
   blocks in an in-app message; and a survey question subtitle. Configured in the console; no API change. See
@@ -51,6 +56,17 @@ the project uses [Semantic Versioning](https://semver.org/).
 - From the native SDKs this release wraps: a modal or fullscreen in-app message taller than the screen scrolls its
   copy and keeps its buttons pinned and tappable at the foot, instead of pushing the CTA off screen. No API change.
   See [In-app messages](https://docs.appdna.ai/sdks/react-native/in-app-messages#long-content).
+- From the native SDKs this release wraps: a numbered list's numbers are drawn at full strength in the list's text
+  colour, so they meet WCAG AA contrast. No API change.
+- From the native SDKs this release wraps: the `radio_list` plan style draws rounded rows with the authored selected
+  colours, a larger price and the trial and savings lines; new `trial_text_color` / `savings_text_color` on the plans
+  section. No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
+- From the native SDKs this release wraps: unstyled placeholders, loading-checklist rows and survey / message captions
+  meet a 4.5:1 contrast. No API change.
+- From the native SDKs this release wraps: a paywall icon grid draws picker icon names (`zap`, `check`) as icons.
+  No API change.
+- From the native SDKs this release wraps: an unstyled testimonial card on a dark paywall is readable (a faint tint
+  instead of a near-white card under light text). No API change.
 
 ## [1.0.31] — 2026-11-29
 

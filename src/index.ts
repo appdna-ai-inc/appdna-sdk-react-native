@@ -27,7 +27,7 @@ import {
   resetEntitlementObserver,
   resumeEntitlementObserver,
 } from './billing';
-import type { Entitlement, TransactionInfo, ProductInfo } from './billing';
+import type { Entitlement, TransactionInfo, ProductInfo, AppDNAPurchaseController } from './billing';
 import type {
   AppDNAOnboardingDelegate,
   AppDNAPaywallDelegate,
@@ -55,7 +55,16 @@ export type {
 export { AppDNABilling } from './billing';
 // `PurchaseResult` is gone, not renamed: it described a `{status, entitlement}` union no native has
 // ever resolved. What `purchase()` actually resolves is a `TransactionInfo`; everything else rejects.
-export type { Entitlement, TransactionInfo, ProductInfo, AppDNAPurchaseErrorCode } from './billing';
+export type {
+  Entitlement,
+  TransactionInfo,
+  ProductInfo,
+  AppDNAPurchaseErrorCode,
+  AppDNAPurchaseController,
+  AppDNAPurchaseContext,
+  AppDNAPurchaseOutcome,
+  AppDNARestoreOutcome,
+} from './billing';
 export { AppDNAPush } from './push';
 export { AppDNAScreenSlot } from './AppDNAScreenSlot';
 export type { AppDNAScreenSlotProps } from './AppDNAScreenSlot';
@@ -944,6 +953,12 @@ export class AppDNA {
       AppDNABilling.onEntitlementsChanged(callback),
     /** Set a delegate to receive billing lifecycle callbacks. */
     setDelegate: (delegate: Partial<AppDNABillingDelegate> | null): void => AppDNABilling.setDelegate(delegate),
+    /**
+     * buy and restore through your own purchase layer (RevenueCat, Adapty) under
+     * `billingProvider` `revenueCat` / Adapty. Pass `null` to remove it.
+     */
+    setPurchaseController: (controller: AppDNAPurchaseController | null): void =>
+      AppDNABilling.setPurchaseController(controller),
   };
 
   // MARK: - Lifecycle
