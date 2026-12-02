@@ -309,7 +309,7 @@ export interface Spec extends TurboModule {
   respondToHostCallback(callbackId: string, resultJson: string): void;
 
   /**
-   * SPEC-557 — a JS purchase controller is set (true) or removed (false). Native then calls it through
+   * a JS purchase controller is set (true) or removed (false). Native then calls it through
    * `onHostCallback` hooks `purchaseControllerPurchase` / `purchaseControllerRestore`.
    */
   setPurchaseControllerEnabled(enabled: boolean): void;

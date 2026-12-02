@@ -954,7 +954,7 @@ export class AppDNA {
     /** Set a delegate to receive billing lifecycle callbacks. */
     setDelegate: (delegate: Partial<AppDNABillingDelegate> | null): void => AppDNABilling.setDelegate(delegate),
     /**
-     * SPEC-557 — buy and restore through your own purchase layer (RevenueCat, Adapty) under
+     * buy and restore through your own purchase layer (RevenueCat, Adapty) under
      * `billingProvider` `revenueCat` / Adapty. Pass `null` to remove it.
      */
     setPurchaseController: (controller: AppDNAPurchaseController | null): void =>

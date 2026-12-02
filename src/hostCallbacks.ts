@@ -33,7 +33,7 @@ export type HostCallbackHook =
   | 'shouldShowMessage'
   | 'shouldOpen'
   | 'onScreenAction'
-  // SPEC-557 — a JS purchase controller answering native's purchase / restore request.
+  // a JS purchase controller answering native's purchase / restore request.
   | 'purchaseControllerPurchase'
   | 'purchaseControllerRestore';
 

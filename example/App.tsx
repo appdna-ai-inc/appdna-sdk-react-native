@@ -786,7 +786,7 @@ export default function App({
               append('billing.setDelegate() re-registered (must replace, not stack)');
             }}
           />
-          {/* SPEC-557 — a JS purchase controller (a real app calls RevenueCat / Adapty here). This one logs the
+          {/* a JS purchase controller (a real app calls RevenueCat / Adapty here). This one logs the
               request and answers `cancelled`, so a paywall plan tap under `revenueCat` proves the round trip
               without charging. Remove it to get the `providerNotAvailable` hand-off back. */}
           <Button
