@@ -9,11 +9,18 @@ the project uses [Semantic Versioning](https://semver.org/).
 ### Added
 - `AppDNA.billing.setPurchaseController(...)`: keep RevenueCat or Adapty (their React Native SDKs) for purchases and let
   AppDNA paywalls buy through them. The native SDK calls your controller for a paywall plan tap and the restore button.
+- From the native SDKs this release wraps: a paywall whose body is longer than the screen draws a scroll cue (a short
+  fade with a small down chevron) above the pinned CTA while more of the body is below. No API change. See
+  [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
 - From the native SDKs this release wraps: inline rich text (bold, italic, underline, colour and link spans) in
   paywall, message and survey text; a paywall or modal message presented as a bottom sheet or a centred card; content
   blocks in an in-app message; and a survey question subtitle. Configured in the console; no API change. See
   [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall), [In-app messages](https://docs.appdna.ai/sdks/react-native/in-app-messages)
   and [Surveys](https://docs.appdna.ai/sdks/react-native/surveys).
+
+### Fixed
+- From the native SDKs this release wraps: an unstyled testimonial card on a dark paywall is readable (a faint tint
+  instead of a near-white card under light text). No API change.
 
 ## [1.0.31] — 2026-11-29
 
