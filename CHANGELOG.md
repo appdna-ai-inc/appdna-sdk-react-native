@@ -10,6 +10,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 - An onboarding back glyph authored as a leftwards arrow (`settings.back_button_style.icon`: `←` or `⟵`) is drawn as a line arrow `icon_size` wide, the same shape on iOS, Android and the console, instead of the font's arrow character at about half that width.
 
 ### Fixed
+- From the native SDKs: a paywall consent checkbox can be round and sized, and the CTA it gates need not be faded (`consent_checkbox_shape`, `consent_checkbox_size`, `consent_dims_cta`). No API change.
 - From the native SDKs: a paywall close control can be a bare glyph, a ringed glyph or three dots (`dismiss.glyph_background`, `dismiss.glyph`). No API change.
 - From the native SDKs: a paywall CTA button takes a height (`cta_height` on the `cta` section, 36–80). No API change.
 - From the native SDKs: a paywall CTA button can have pointed ends (`cta_shape: "pointed"`, a hexagon). No API change.
