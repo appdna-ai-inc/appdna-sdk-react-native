@@ -14,6 +14,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 - From the native SDKs: a paywall `text_link` dismiss and an extra button take a font weight (`dismiss.font_weight`, `extra_buttons[].font_weight`). No API change.
 - From the native SDKs: a paywall CTA button can draw a chunky "3D" bottom edge (`border_bottom_width`, `border_bottom_color` on the `cta` section). No API change.
 - From the native SDKs: a paywall CTA's second line can sit under the button, outside it (`cta_subtitle_position: "below"`). No API change.
+- From the native SDKs: a paywall `header` section takes a tier badge (`badge_text`, drawn as a filled pill above or beside the title; unset draws none). No API change.
 - From the native SDKs: a paywall `image` section takes `image_frame: "phone"`: the image is drawn as a phone's screen inside a device frame, cut off at the section's foot (unset keeps the flat image). No API change.
 - From the native SDKs: a paywall `features` section takes `layout_type: "centered"`: every row is centred in the section, its icon beside centre-aligned text (unset keeps the leading list). No API change.
 - From the native SDKs: a paywall `features` section's columns and row gap (`feature_columns`, `feature_gap`) now draw on Android as on iOS. No API change.
