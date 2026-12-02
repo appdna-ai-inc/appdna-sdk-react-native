@@ -7,6 +7,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Fixed
+- From the native SDKs: a paywall `features` section's columns and row gap (`feature_columns`, `feature_gap`) now draw on Android as on iOS. No API change.
 - From the native SDKs: a button gated on an Agreement that holds several consents (`cta_dependencies`) now turns active
   as its consents are ticked; it stayed inactive with every box ticked. No API change.
 
@@ -17,6 +18,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 - From the native SDKs this release wraps: an `orbiting_icons` loader can hold still (`orbit_duration_ms: 0`) and draw a thin progress line above the orbit (`show_progress_line`). Configured in the console; no API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
 - From the native SDKs this release wraps: a text input or location input can centre or right-align its placeholder and text (`field_config.input_text_align`). Configured in the console; no API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
 - From the native SDKs this release wraps: a stacked select can draw its unselected radios as filled discs (`field_config.radio_unselected_fill_color`). Configured in the console; no API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
+- The native SDKs draw a `chart` with `chart_type: "stacked_pair"` (a before / after pair of stacked-bar panels); nothing to call from this package.
 - From the native SDKs this release wraps: an onboarding flow's `settings.status_bar_scrim: false` turns off the shade
   Android draws behind the status bar on a photo or dark step, so the background reaches the top edge as on iOS.
   Configured in the console; no API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
