@@ -92,6 +92,7 @@ const delegate: AppDNAPaywallDelegate = {
   onPostPurchaseDeepLink: () => {},
   onPostPurchaseNextStep: () => {},
   onPaywallDismissed: () => {},
+  onPaywallBack: () => {},
 };
 
 AppDNA.paywall.setDelegate(delegate);

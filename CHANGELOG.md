@@ -6,12 +6,13 @@ the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### Changed
+### Changed (source-breaking)
 - From the native SDKs this release wraps: the paywall's Back button (`dismiss.back`) is its own action, not the close.
   A Back tap emits `paywall_back` (no `paywall_close`), and `AppDNAPaywallDelegate` gains `onPaywallBack(paywallId)`,
   called before `onPaywallDismissed`. Shown from an onboarding flow, Back returns the user to the step that opened the
-  paywall instead of taking the flow's dismiss route; shown on its own it closes the paywall. The new method has a
-  default empty body, so existing delegates keep working. The native `DismissReason` enum gains a `back` case, which
+  paywall instead of taking the flow's dismiss route; shown on its own it closes the paywall. **Source-breaking for
+  type-checking:** the TypeScript `AppDNAPaywallDelegate` lists every method, so an object typed as it must add
+  `onPaywallBack` (an empty `() => {}` is enough). At runtime a delegate without it is skipped, as before. The native `DismissReason` enum gains a `back` case, which
   breaks an exhaustive `switch`/`when` in native host code. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
 
 ### Fixed
