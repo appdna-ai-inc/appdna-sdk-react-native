@@ -25,6 +25,9 @@ the project uses [Semantic Versioning](https://semver.org/).
 ### Fixed
 - From the native SDKs this release wraps: a numbered list's numbers are drawn at full strength in the list's text
   colour, so they meet WCAG AA contrast. No API change.
+- From the native SDKs this release wraps: the `radio_list` plan style draws rounded rows with the authored selected
+  colours, a larger price and the trial and savings lines; new `trial_text_color` / `savings_text_color` on the plans
+  section. No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
 - From the native SDKs this release wraps: an unstyled testimonial card on a dark paywall is readable (a faint tint
   instead of a near-white card under light text). No API change.
 
