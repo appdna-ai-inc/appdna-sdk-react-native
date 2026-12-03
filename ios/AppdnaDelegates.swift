@@ -546,6 +546,9 @@ enum AppdnaVetoDecoder {
             return .skipTo(stepId: stepId)
         case "stay":
             return .stay(message: map["message"] as? String)
+        // SPEC-564: the host signed the user in; the flow ends (and opens `url` when given).
+        case "complete", "completeWithDeepLink":
+            return StepAdvanceResult.bridgeCompletion(reply: map) ?? .complete
         default:
             return .proceed
         }

@@ -9,7 +9,7 @@ export interface AppDNAOnboardingDelegate {
   onOnboardingStepChanged(flowId: string, stepId: string, stepIndex: number, totalSteps: number): void;
   onOnboardingCompleted(flowId: string, responses: Record<string, unknown>): void;
   onOnboardingDismissed(flowId: string, atStep: number): void;
-  /** Async advance hook. Return a result whose type is proceed, proceedWithData, block, skipTo or stay. An empty or missing answer, or an unrecognised type, advances an ordinary step but blocks a sign-in action. */
+  /** Async advance hook. Return a result whose type is proceed, proceedWithData, block, skipTo, stay, complete or completeWithDeepLink (with url; ends the flow and opens the link). An empty or missing answer, or an unrecognised type, advances an ordinary step but blocks a sign-in action. */
   onBeforeStepAdvance?(flowId: string, fromStepId: string, stepIndex: number, stepType: string, responses: Record<string, unknown>, stepData: Record<string, unknown> | undefined): Promise<Record<string, unknown>>;
   /** Async pre-render hook. Return null (default) or a config override. */
   onBeforeStepRender?(flowId: string, stepId: string, stepIndex: number, stepType: string, responses: Record<string, unknown>): Promise<Record<string, unknown> | null>;
