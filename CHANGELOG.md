@@ -24,6 +24,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 - From the native SDKs: a headline slider takes `stop_icon_size` and `slider_track_inset`; unset keeps today's look. No API change.
 - From the native SDKs: a measurement ruler's major ticks take their own colour (`major_tick_color`); unset keeps `tick_color`. No API change.
 - From the native SDKs: each onboarding `social_login` provider takes `icon_spacing` (0-40), the space between its glyph and its label; unset keeps today's. No API change.
+- From the native SDKs: a headline slider takes its thumb's size and drop shadow (`slider_thumb_size`, `slider_thumb_shadow_*`); unset keeps today's thumb. No API change.
 - From the native SDKs: a date wheel's selection band takes its own colour (`wheel_band_color`); unset keeps the highlight at 10%. No API change.
 - From the native SDKs: an onboarding orbiting-icons loader takes `progress_line_gap`, the space between its progress
   line and the orbit; unset keeps today's. No API change.
