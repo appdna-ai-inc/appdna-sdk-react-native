@@ -10,6 +10,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 - An onboarding back glyph authored as a leftwards arrow (`settings.back_button_style.icon`: `←` or `⟵`) is drawn as a line arrow `icon_size` wide, the same shape on iOS, Android and the console, instead of the font's arrow character at about half that width.
 
 ### Fixed
+- From the native SDKs: a paywall icon-disc timeline's rail can continue below the last step, fading out (`connector_tail`); unset keeps today's rail. No API change.
 - From the native SDKs: a paywall plan takes its own name type on its card (`label_color`, `label_font_size`, `label_font_weight`); unset keeps today's name. No API change.
 - From the native SDKs: a paywall `segmented_toggle` with `segmented_width: hug` takes `segmented_padding`, the space on each side of a plan name, to set its capsule control's width; unset keeps today's. No API change.
 - From the native SDKs: a paywall's content can fade into its pinned button area (`pinned_fade_color`, `pinned_fade_height` on the `cta` section). No API change.
