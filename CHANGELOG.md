@@ -10,6 +10,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 - An onboarding back glyph authored as a leftwards arrow (`settings.back_button_style.icon`: `←` or `⟵`) is drawn as a line arrow `icon_size` wide, the same shape on iOS, Android and the console, instead of the font's arrow character at about half that width.
 
 ### Fixed
+- From the native SDKs: a before/after `stacked_pair` chart can join its panels into one card with a divider (`panels_joined`, `divider_color`) and set each title line's weight (`title_font_weights`) (#2793); unset keeps today's. No API change.
 - From the native SDKs: an onboarding `input_password`'s show / hide eye takes `field_config.reveal_icon_color` and `reveal_icon_size` (12-40 pt) (#2822); unset keeps today's eye. No API change.
 - From the native SDKs: a paywall segmented capsule toggle takes one weight for every plan name (`segmented_font_weight`) and an icon-disc timeline its step body size (`item_subtitle_font_size`); unset keeps today's. No API change.
 - From the native SDKs: a measurement ruler can shade its band from the leading edge to the needle (`ruler_fill_color`); unset keeps today's ruler. No API change.
