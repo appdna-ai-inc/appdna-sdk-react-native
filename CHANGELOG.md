@@ -9,6 +9,8 @@ the project uses [Semantic Versioning](https://semver.org/).
 ### Fixed
 - From the Android SDK: a `social_login` press is no longer held by the step's required fields, as on iOS. The step still
   waits for your `onBeforeStepAdvance` answer. No API change.
+- From the native SDKs: `tap_anywhere_advances` and `auto_advance_seconds` no longer move the flow past a step with a
+  sign-in action. No API change.
 - From the native SDKs: a button gated on an Agreement that holds several consents (`cta_dependencies`) now turns active
   as its consents are ticked; it stayed inactive with every box ticked. No API change.
 
