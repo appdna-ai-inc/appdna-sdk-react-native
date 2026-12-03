@@ -10,6 +10,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 - An onboarding back glyph authored as a leftwards arrow (`settings.back_button_style.icon`: `←` or `⟵`) is drawn as a line arrow `icon_size` wide, the same shape on iOS, Android and the console, instead of the font's arrow character at about half that width.
 
 ### Fixed
+- From the native SDKs: a paywall `segmented_toggle` with `segmented_width: hug` takes `segmented_padding`, the space on each side of a plan name, to set its capsule control's width; unset keeps today's. No API change.
 - From the native SDKs: a paywall's content can fade into its pinned button area (`pinned_fade_color`, `pinned_fade_height` on the `cta` section). No API change.
 - From the native SDKs: a paywall consent checkbox can be round and sized, and the CTA it gates need not be faded (`consent_checkbox_shape`, `consent_checkbox_size`, `consent_dims_cta`). No API change.
 - From the native SDKs: a paywall close control can be a bare glyph, a ringed glyph or three dots (`dismiss.glyph_background`, `dismiss.glyph`). No API change.
