@@ -17,6 +17,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 - From the native SDKs: a measurement ruler can shade its band from the leading edge to the needle (`ruler_fill_color`); unset keeps today's ruler. No API change.
 - From the native SDKs: a measurement ruler takes its tick width, lengths, spacing and the unit label's weight (`tick_width`, `tick_height`, `major_tick_height`, `tick_spacing`, `unit_font_weight`); unset keeps today's ruler. No API change.
 - From the native SDKs: a measurement ruler takes its centre needle's width and length (`needle_width`, `needle_height`) (#2867); unset keeps today's needle. No API change.
+- From the native SDKs: each onboarding `social_login` provider takes `icon_size` (10-48) for its glyph (#2870); unset keeps today's sizes. No API change.
 - From the native SDKs: a date wheel's selection band takes its own colour (`wheel_band_color`); unset keeps the highlight at 10%. No API change.
 - From the native SDKs: an onboarding orbiting-icons loader takes `progress_line_gap`, the space between its progress
   line and the orbit; unset keeps today's. No API change.
