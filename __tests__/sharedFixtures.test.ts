@@ -317,6 +317,16 @@ async function runFixture(fixture: Fixture): Promise<void> {
     case 'tap_push':
       await AppDNA.push.handleTap(pushPayload(fixture), fixture.action.action_id as string | undefined);
       return;
+    // #2759 — JS has no deep-link delegate yet, the link arrives, then (per the fixture) JS sets one.
+    case 'open_deep_link': {
+      AppDNA.deepLinks.setDelegate(null);
+      await AppDNA.deepLinks.handleURL(fixture.action.url as string);
+      if (fixture.action.delegate === 'set_after') {
+        const allow = fixture.action.should_open !== false;
+        AppDNA.deepLinks.setDelegate({ onDeepLinkReceived: () => undefined, ...(allow ? {} : { shouldOpen: () => false }) });
+      }
+      return;
+    }
     case 'receive_push': {
       // Only the `via: handleMessageData` form is a host API call. A raw FCM RemoteMessage through the
       // SDK's own service is not — such a fixture must not claim `rn` (ruling).
@@ -437,6 +447,14 @@ function assertBridgeContract(fixture: Fixture): void {
       expect(c.args[0]).toEqual(fixture.action.payload);
       // `undefined` when the fixture has no tapped button.
       expect(c.args[1]).toBe(fixture.action.action_id as string | undefined);
+      break;
+    }
+    case 'open_deep_link': {
+      // The wrapper's half: native is told JS has no delegate, gets the link, and is told when JS has one (only then
+      // does native register its forwarder and deliver the link it held).
+      const want: Array<[string, unknown]> = [['deepLinksDelegateReady', false], ['handleDeepLink', fixture.action.url]];
+      if (fixture.action.delegate === 'set_after') want.push(['deepLinksDelegateReady', true]);
+      expect(mockCapturedCalls.map((c) => [c.method, c.args[0]])).toEqual(want);
       break;
     }
     case 'receive_push': {

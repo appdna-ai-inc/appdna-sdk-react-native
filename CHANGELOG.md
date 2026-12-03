@@ -7,10 +7,15 @@ the project uses [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Fixed
+- A deep link that arrived before your Dart / JS deep-link delegate existed (a push that cold-launched the app) was lost.
+  The native SDK now holds it and delivers it when you call `AppDNA.deepLinks.setDelegate`. Native registers its deep-link forwarder only once JS has a delegate.
 - From the native SDKs: a button gated on an Agreement that holds several consents (`cta_dependencies`) now turns active
   as its consents are ticked; it stayed inactive with every box ticked. No API change.
 
 ### Added
+- From the native SDKs: links to screens in your own app go to `AppDNA.deepLinks.setDelegate`'s `onDeepLinkReceived`
+  from every surface (push, in-app message, onboarding, paywall, AppDNA screen), with `appdna_source` in `params`; with
+  no delegate the system opens them. See [Deep links](https://docs.appdna.ai/sdks/react-native/deep-links#opening-screens-in-your-app).
 - From the native SDKs this release wraps: an onboarding flow's `settings.status_bar_scrim: false` turns off the shade
   Android draws behind the status bar on a photo or dark step, so the background reaches the top edge as on iOS.
   Configured in the console; no API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
