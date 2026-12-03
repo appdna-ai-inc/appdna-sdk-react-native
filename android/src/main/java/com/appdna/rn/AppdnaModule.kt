@@ -129,7 +129,7 @@ class AppdnaModule(private val reactContext: ReactApplicationContext) :
 
     /**
      * The deep-link forwarder built at `configure`, NOT registered with the SDK until JS has a deep-link delegate
-     * (`deepLinksDelegateReady`, #2759). Registered at configure it took every link and emitted it into zero JS
+     * (`deepLinksDelegateReady`). Registered at configure it took every link and emitted it into zero JS
      * listeners, so a push that cold-launched the app lost its link; unregistered, the SDK holds the link and delivers
      * it the moment JS is ready.
      */
@@ -805,7 +805,7 @@ class AppdnaModule(private val reactContext: ReactApplicationContext) :
     }
 
     /**
-     * INTERNAL. Whether JS has a deep-link delegate (#2759). `true` registers the forwarder — the veto first, then
+     * INTERNAL. Whether JS has a deep-link delegate. `true` registers the forwarder — the veto first, then
      * the delegate, whose `setDelegate` delivers any link the SDK held while JS was not ready. `false` unregisters it.
      * Before native `configure` there is no forwarder: a no-op; the facade re-sends after `configure()`.
      */
@@ -967,7 +967,7 @@ class AppdnaModule(private val reactContext: ReactApplicationContext) :
         val billing = BillingForwarder(emitter)
         billingForwarder = billing
         AppDNA.billing.setDelegate(billing, deliversPurchases = false)
-        // Not registered here: `deepLinksDelegateReady` does it when JS has a delegate (#2759).
+        // Not registered here: `deepLinksDelegateReady` does it when JS has a delegate.
         deepLinkForwarder = DeepLinkForwarder(emitter)
         // The 9th delegate. `AppDNA.screenDelegate` is a var whose setter forwards to
         // ScreenManager.setDelegate — the presented-screen path, which is what actually fires these.

@@ -317,7 +317,7 @@ async function runFixture(fixture: Fixture): Promise<void> {
     case 'tap_push':
       await AppDNA.push.handleTap(pushPayload(fixture), fixture.action.action_id as string | undefined);
       return;
-    // #2759 — JS has no deep-link delegate yet, the link arrives, then (per the fixture) JS sets one.
+    // — JS has no deep-link delegate yet, the link arrives, then (per the fixture) JS sets one.
     case 'open_deep_link': {
       AppDNA.deepLinks.setDelegate(null);
       await AppDNA.deepLinks.handleURL(fixture.action.url as string);

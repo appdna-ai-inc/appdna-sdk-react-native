@@ -141,7 +141,7 @@ function safeSyncInvoke(fn: () => void): void {
  */
 /**
  * Whether a JS deep-link delegate is registered — the latch behind the internal native `deepLinksDelegateReady`
- * (#2759), the same shape as `billingDelegateReady`.
+ *, the same shape as `billingDelegateReady`.
  *
  * Native does not register its deep-link forwarder at `configure`: registered there it took every link and emitted
  * it into zero JS listeners, so a push that cold-launched the app lost its link. Unregistered, the native SDK holds
@@ -191,7 +191,7 @@ export class AppDNA {
     // Native builds a fresh billing forwarder at every configure, registered not delivering; tell it
     // whether a JS `onPurchaseCompleted` is waiting.
     resendBillingDelegateReady();
-    // The same for the deep-link forwarder (#2759): registered only once JS has a delegate.
+    // The same for the deep-link forwarder: registered only once JS has a delegate.
     sendDeepLinksDelegateReady(deepLinksDelegateReady);
   }
 
@@ -887,7 +887,7 @@ export class AppDNA {
         registerHostCallback('shouldOpen', (a) =>
           delegate.shouldOpen!(a.url as string, (a.params ?? {}) as Record<string, unknown>));
       }
-      // Last: native registers its forwarder only now, and delivers a link it held while JS had no listener (#2759).
+      // Last: native registers its forwarder only now, and delivers a link it held while JS had no listener.
       deepLinksDelegateReady = !!delegate;
       sendDeepLinksDelegateReady(deepLinksDelegateReady);
     },

@@ -1,5 +1,5 @@
 /**
- * #2759 — when the native deep-link forwarder is registered.
+ * When the native deep-link forwarder is registered.
  *
  * Native used to register the RN deep-link forwarder at `configure`, which then emitted every link into whatever JS
  * listeners existed — none, on a cold launch from a push, so the link was lost. Now native registers it only when the
@@ -69,7 +69,7 @@ beforeEach(() => {
   calls.length = 0;
 });
 
-describe('deepLinksDelegateReady — #2759', () => {
+describe('deepLinksDelegateReady', () => {
   it('setDelegate says ready AFTER its listener exists, so the link native held reaches the delegate', () => {
     const got: Array<[string, Record<string, unknown>]> = [];
     AppDNA.deepLinks.setDelegate({ onDeepLinkReceived: (url, params) => got.push([url, params]) });

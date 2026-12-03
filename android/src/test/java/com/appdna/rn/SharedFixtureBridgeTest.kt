@@ -210,7 +210,7 @@ class SharedFixtureBridgeTest {
             ready.count == 0L,
         )
         // The JS host has a deep-link delegate (`AppDNA.deepLinks.setDelegate` in hostCallbacks), so native registers the
-        // forwarder (#2759: it is no longer registered at configure). The push fixtures expect `onDeepLinkReceived`.
+        // forwarder (it is no longer registered at configure). The push fixtures expect `onDeepLinkReceived`.
         module.deepLinksDelegateReady(true)
     }
 
@@ -719,7 +719,7 @@ class SharedFixtureBridgeTest {
     }
 
     /**
-     * #2759 — a link that reaches native before JS has a deep-link delegate. The JS host has none yet
+     * A link that reaches native before JS has a deep-link delegate. The JS host has none yet
      * (`deepLinksDelegateReady(false)`, what `deepLinks.setDelegate(null)` sends), the link arrives through the bridged
      * `handleDeepLink`, and then, per the fixture, JS sets its delegate (`deepLinksDelegateReady(true)`). What native
      * emitted, persisted and still holds is the result. The host is restored to "has a delegate" afterwards, with
@@ -742,7 +742,7 @@ class SharedFixtureBridgeTest {
             for ((name, payload) in emitted.toList()) {
                 if (name != "onHostCallback") continue
                 val id = payload.optString("callbackId")
-                // The JS host's `shouldOpen` (#2766): the fixture's answer, default allow.
+                // The JS host's `shouldOpen`: the fixture's answer, default allow.
                 if (id.isNotEmpty() && answered.add(id)) module.respondToHostCallback(id, if (action.optBoolean("should_open", true)) "true" else "false")
             }
             if (emitted.any { it.first == "onDeepLinkReceived" }) { Thread.sleep(50); idle(); break }

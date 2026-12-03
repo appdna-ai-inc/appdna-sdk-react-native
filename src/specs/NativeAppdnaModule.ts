@@ -253,9 +253,9 @@ export interface Spec extends TurboModule {
   billingDelegateReady(ready: boolean): void;
 
   /**
-   * INTERNAL: whether JS has a deep-link delegate (#2759). True registers the native forwarder,
-   * which delivers any link the SDK held while JS was not ready; false unregisters it, so the
-   * SDK holds the next link.
+   * INTERNAL: whether JS has a deep-link delegate. True registers the native forwarder, which
+   * delivers any link the SDK held while JS was not ready; false unregisters it, so the SDK
+   * holds the next link.
    */
   deepLinksDelegateReady(ready: boolean): void;
 
