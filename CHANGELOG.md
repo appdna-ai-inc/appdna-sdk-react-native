@@ -22,6 +22,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 - From the native SDKs: a measurement ruler takes its centre needle's width and length (`needle_width`, `needle_height`); unset keeps today's needle. No API change.
 - From the native SDKs: each onboarding `social_login` provider takes `icon_size` (10-48) for its glyph; unset keeps today's sizes. No API change.
 - From the native SDKs: a headline slider takes `stop_icon_size` and `slider_track_inset`; unset keeps today's look. No API change.
+- From the native SDKs: each onboarding `social_login` provider takes `icon_spacing` (0-40), the space between its glyph and its label; unset keeps today's. No API change.
 - From the native SDKs: a date wheel's selection band takes its own colour (`wheel_band_color`); unset keeps the highlight at 10%. No API change.
 - From the native SDKs: an onboarding orbiting-icons loader takes `progress_line_gap`, the space between its progress
   line and the orbit; unset keeps today's. No API change.
