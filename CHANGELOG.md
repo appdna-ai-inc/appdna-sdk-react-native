@@ -7,6 +7,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Changed
+- From the native SDKs: a paywall's body stops at the pinned group's top edge on iOS as on Android, and a `cta` section's `pinned_overlays_body: true` runs it on under the group instead. No API change.
 - From the native SDKs: a line chart's series badge pill (`series_badge_text`) draws its text dark on a light series `color` and white on a dark one. No API change.
 - An onboarding back glyph authored as a leftwards arrow (`settings.back_button_style.icon`: `←` or `⟵`) is drawn as a line arrow `icon_size` wide, the same shape on iOS, Android and the console, instead of the font's arrow character at about half that width.
 
