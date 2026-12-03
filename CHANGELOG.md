@@ -7,6 +7,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Changed
+- From the native SDKs: on Android, a `row` keeps its authored `spacing` when `row_distribution` is `center` or `end`, and when its children take the whole row (`column_ratios`, filling columns, a filling vertical row), as iOS draws it. It was dropped for every distribution but `start`. A row with no spacing authored is unchanged.
 - From the native SDKs: on Android, an onboarding `image` with a fixed `element_width` draws its authored `image_fit` (it was always contained) and, at a width of 32 to 40, its authored `height`. An unset `image_fit` is unchanged, and a width under 32 still draws in a 32dp box.
 - From the native SDKs: a block's `horizontal_align` reads `leading` / `start` as `left` and `trailing` / `end` as `right` wherever it places the block, as a rating's stars already did. They used to centre the block. `left`, `center`, `right` and unset are unchanged.
 - From the native SDKs: the named icon `fire` draws an outline flame, as the console does, instead of the colour emoji. No API change.
