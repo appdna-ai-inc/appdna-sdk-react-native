@@ -11,6 +11,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 - From the native SDKs: an onboarding `input_password`'s show / hide eye takes `field_config.reveal_icon_color` and `reveal_icon_size` (12-40 pt) (#2822); unset keeps today's eye. No API change.
+- From the native SDKs: a measurement ruler can shade its band from the leading edge to the needle (`ruler_fill_color`); unset keeps today's ruler. No API change.
 - From the native SDKs: a paywall icon-disc timeline's rail can continue below the last step, fading out (`connector_tail`); unset keeps today's rail. No API change.
 - From the native SDKs: a paywall plan takes its own name type on its card (`label_color`, `label_font_size`, `label_font_weight`); unset keeps today's name. No API change.
 - From the native SDKs: a paywall `segmented_toggle` with `segmented_width: hug` takes `segmented_padding`, the space on each side of a plan name, to set its capsule control's width; unset keeps today's. No API change.
