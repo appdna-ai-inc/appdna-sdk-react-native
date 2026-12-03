@@ -15,6 +15,8 @@ the project uses [Semantic Versioning](https://semver.org/).
   as its consents are ticked; it stayed inactive with every box ticked. No API change.
 
 ### Added
+- From the native SDKs: `settings.sign_in_test_mode` on an onboarding flow, honoured only with the sandbox environment and
+  an `adn_test_` key. Off by default. No API change.
 - Sign-in inside onboarding: answer `onBeforeStepAdvance` with type `complete` or `completeWithDeepLink` (with `url`). The
   flow ends and the link (or the pressed button's "After sign-in, open") opens. "Forgot password?" can open its own step.
 - From the native SDKs this release wraps: an onboarding flow's `settings.status_bar_scrim: false` turns off the shade
