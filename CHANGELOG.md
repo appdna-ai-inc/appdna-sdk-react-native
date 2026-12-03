@@ -20,6 +20,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 - From the native SDKs: an onboarding step takes `progress_override` (0-1): the continuous progress bar is drawn that full on the step instead of by the step count; unset keeps the count. No API change.
 - From the native SDKs: an onboarding `button` takes `field_config.button_underline: true`, which underlines its label (never its icon) on every variant, a link-style "Log in"; unset keeps today's look. No API change.
 - From the native SDKs: an onboarding `button` takes a drop shadow on its own shape (`field_config.button_shadow_color`, `button_shadow_blur`, `button_shadow_x`, `button_shadow_y`), active and inactive alike, never on a `text` button; unset keeps today's look. No API change.
+- From the native SDKs: a consent-gated paywall CTA takes `cta_disabled_bg_color` / `cta_disabled_text_color` on the `cta` section, drawn unfaded while the unticked box gates it; unset keeps the fade. No API change.
 - From the native SDKs: a paywall CTA button can have pointed ends (`cta_shape: "pointed"`, a hexagon). No API change.
 - From the native SDKs: a paywall `text_link` dismiss and an extra button take a font weight (`dismiss.font_weight`, `extra_buttons[].font_weight`). No API change.
 - From the native SDKs: a paywall CTA button can draw a chunky "3D" bottom edge (`border_bottom_width`, `border_bottom_color` on the `cta` section). No API change.
