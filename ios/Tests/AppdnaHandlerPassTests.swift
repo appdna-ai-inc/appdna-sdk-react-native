@@ -165,6 +165,9 @@ final class AppdnaHandlerPassTests: XCTestCase {
         drive("setForcedTheme", settles: true) { res, rej in impl.setForcedTheme("handler_pass" as NSString, resolve: res, reject: rej) }
         drive("getForcedTheme", settles: true) { res, rej in impl.getForcedTheme(resolve: res, reject: rej) }
         drive("respondToHostCallback", settles: false) { _, _ in impl.respondToHostCallback("handler_pass", resultJson: "handler_pass") }
+        drive("setPurchaseControllerEnabled", settles: false) { _, _ in impl.setPurchaseControllerEnabled(true) }
+        // The purchase controller is process-wide and outlives shutdown, so a later test would inherit it: take it back.
+        impl.setPurchaseControllerEnabled(false)
 
         // LAST, deliberately. `shutdown()` tears the SDK down; driven earlier, every method after it
         // would be talking to a corpse — and `onReady` in particular could never settle, so the pass

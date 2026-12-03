@@ -8,6 +8,7 @@ import com.facebook.react.bridge.ReadableArray
 import com.facebook.react.bridge.ReadableMap
 import org.json.JSONArray
 import org.json.JSONObject
+import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -73,6 +74,17 @@ class AppdnaHandlerPassTest {
 
     /** RN lifecycle hooks, not SDK surface. They have no IR entry by design. */
     private val notSdkMethods = setOf("invalidate", "getName", "getConstants", "initialize")
+
+    /**
+     * The pass invokes `setPurchaseControllerEnabled(true)` like every other method. The purchase controller
+     * belongs to the host and survives `AppDNA.shutdown()` by design, so left set it would turn every later
+     * test in this JVM into a "controller is set" test (SharedFixtureBridgeTest's refusing-provider purchases
+     * went through a controller nobody answers and rejected `unknown`). Take it back out.
+     */
+    @After
+    fun removeThePurchaseControllerThePassSet() {
+        ai.appdna.sdk.AppDNA.billing.setPurchaseController(null)
+    }
 
     @Test
     fun everyBridgedMethodAndEventIsActuallyReached() {

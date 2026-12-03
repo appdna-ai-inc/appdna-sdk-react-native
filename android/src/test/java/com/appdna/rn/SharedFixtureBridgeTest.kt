@@ -740,6 +740,9 @@ class SharedFixtureBridgeTest {
     @Test
     fun failsLoudlyFixturesRejectPurchaseWithTheFixtureErrorType() {
         val failures = mutableListOf<String>()
+        // These fixtures are "a refusing provider with NO purchase controller". The controller is process-wide
+        // and outlives shutdown, so state the precondition instead of inheriting one from an earlier test.
+        AppDNA.billing.setPurchaseController(null)
         try {
             // Every `purchase` fixture whose id ends in `_fails_loudly` — the ruling's own
             // selector (check-fixture-coverage.ts `case 'purchase'`), so a new one joins by itself.
