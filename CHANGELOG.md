@@ -15,7 +15,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 - An onboarding back glyph authored as a leftwards arrow (`settings.back_button_style.icon`: `←` or `⟵`) is drawn as a line arrow `icon_size` wide, the same shape on iOS, Android and the console, instead of the font's arrow character at about half that width.
 
 ### Fixed
-- From the native SDKs: a published onboarding block, message or screen whose `block_style` mixes negative and positive margins carries each negative side under `signed_margin_*` (with `0` under `margin_*` for older SDKs); the signed value is drawn where present. No API change.
+- From the native SDKs: a published onboarding block or message block whose `block_style` mixes negative and positive margins carries each negative side under `signed_margin_*` (with `0` under `margin_*` for older SDKs); the signed value is drawn where present. No API change.
 - From the native SDKs: on Android, an onboarding block's negative `block_style` margin now draws as on iOS (it lifts the block, or the next one, by that much) instead of being dropped, and a margin mixing negative and positive sides renders. No API change.
 - From the native SDKs: a help glyph after a paywall footer note chip (`footer_note_help_icon`, `footer_note_help_color`, `footer_note_help_url`); unset draws none. No API change.
 - From the native SDKs: a paywall consent checkbox's space above the button (`consent_gap`, 0-40); unset keeps today's. No API change.
