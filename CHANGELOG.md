@@ -8,12 +8,13 @@ the project uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 - An unauthored savings line (`savings_text_color` unset) is drawn in a green that reads at WCAG AA on the plan's card. It was always `#22C55E`, which is 2.3:1 on white, so an unselected plan's "Save 53%" was hard to read on a light paywall. Now `#22C55E` stays wherever it reads (every dark card, so those paywalls look the same); otherwise the paywall accent is used where it reads, else the dark green `#166534`. The accordion and Android's default `vertical_stack` card used to ignore an authored `savings_text_color` and now take it. The console preview draws an unselected plan's savings line in this colour too, as the SDKs do; on `vertical_stack` and card layouts it used the card's text colour. Shared fixture `dto_parsing/plan_offer_colours`.
+- From the native SDKs: on iOS, an image with `bleed_top` as a paywall's first section reaches the top edge through the status bar, and a `stack` with no children and a `block_style` draws its own box, as on Android.
 - From the native SDKs: the named icon `fire` draws an outline flame, as the console does, instead of the colour emoji. No API change.
 - From the native SDKs: Android draws a paywall's feature chips one text line tall, as iOS does (rows ~7dp closer). No API change.
 - From the native SDKs: a paywall plan takes its own price weight on its card (`price_font_weight`); unset keeps today's price. No API change.
 - From the native SDKs: a paywall's body stops at the pinned group's top edge on iOS as on Android, and a `cta` section's `pinned_overlays_body: true` runs it on under the group instead. No API change.
 - From the native SDKs: a line chart's series badge pill (`series_badge_text`) draws its text dark on a light series `color` and white on a dark one. No API change.
-- An onboarding back glyph authored as a leftwards arrow (`settings.back_button_style.icon`: `←` or `⟵`) is drawn as a line arrow `icon_size` wide, the same shape on iOS, Android and the console, instead of the font's arrow character at about half that width.
+- An onboarding back glyph authored as a leftwards arrow (`settings.back_button_style.icon`: `←` or `⟵`) is drawn as a line arrow `icon_size` wide, the same shape on iOS, Android and the console, instead of the font's arrow character, whose width is the font's own.
 
 ### Fixed
 - From the native SDKs: on Android, an onboarding block's negative `block_style` margin now draws as on iOS (it lifts the block, or the next one, by that much) instead of being dropped, and a margin mixing negative and positive sides renders. No API change.
