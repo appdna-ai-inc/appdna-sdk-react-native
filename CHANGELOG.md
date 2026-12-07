@@ -17,6 +17,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 - From the native SDKs: on Android, an onboarding block's negative `block_style` margin now draws as on iOS (it lifts the block, or the next one, by that much) instead of being dropped, and a margin mixing negative and positive sides renders. No API change.
+- From the native SDKs: one press leaves an onboarding step at most once. Tapping a `social_login` block's email provider calls the host twice (`email_login` and the older `social_login`), and each answer could move the flow; on Android the next step was skipped. Both calls are still made and the `email_login` answer decides: the `social_login` one counts only if `email_login` is unanswered, so a host that handles only `social_login` must add `email_login`. An answer for a step already left, or a flow already completed or dismissed, is ignored, and an identical tap still being answered is not sent again. No API change.
 - From the native SDKs: a help glyph after a paywall footer note chip (`footer_note_help_icon`, `footer_note_help_color`, `footer_note_help_url`); unset draws none. No API change.
 - From the native SDKs: a paywall consent checkbox's space above the button (`consent_gap`, 0-40); unset keeps today's. No API change.
 - From the native SDKs: a paywall icon-disc timeline's step spacing (`step_gap`) and a per-item disc ring (`items[].icon_border_color`, `disc_border_width`); unset keeps today's. No API change.
