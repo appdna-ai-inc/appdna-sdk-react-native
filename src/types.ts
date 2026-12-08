@@ -119,6 +119,13 @@ export interface AppDNAOptions {
    * on iOS. Only useful when a native Android layer supplies the id.
    */
   notificationIcon?: number;
+  /**
+   * Android only. Set `true` when your app signs a user in with Apple on Android, through Apple's web
+   * (OAuth) flow: an onboarding Social Login block then draws its "Continue with Apple" button on
+   * Android, and a tap reaches `onBeforeStepAdvance` as `action: 'social_login'`, `provider: 'apple'`.
+   * Default `false`: the Apple button is not drawn on Android. iOS always draws it and ignores this.
+   */
+  appleSignInOnAndroid?: boolean;
 }
 
 /**
