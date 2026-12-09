@@ -7,6 +7,8 @@ the project uses [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Fixed
+- From the native iOS SDK: a keychain that refuses a read or write no longer drops the anonymous id and the identified
+  user across a relaunch (they are also kept in the SDK's own UserDefaults suite, and the failure is logged). No API change.
 - From the native SDKs: a purchase made on a paywall shown inside a running experiment is sent to the AppDNA server
   with its `experiment_id` (either bucket) as well as its `paywall_id`, so the subscription is attributed to both. No
   API change.
