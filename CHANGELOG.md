@@ -7,6 +7,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Changed
+- From the native SDKs: a block_style without a border_radius no longer clips its content (iOS), as in the console. No API change.
 - From the native SDKs: on iOS, a page-sheet step with a cover background picture starts below the safe area again. No API change.
 - From the native SDKs: on iOS, a divider inside a row keeps only its bottom margin, as in the console. No API change.
 - From the native SDKs: on iOS, rating stars are the console's star_size squares, and horizontal_align leading/trailing place a block like left/right. No API change.
