@@ -7,6 +7,9 @@ the project uses [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Fixed
+- From the native SDKs: a purchase made on a paywall shown inside a running experiment is sent to the AppDNA server
+  with its `experiment_id` (either bucket) as well as its `paywall_id`, so the subscription is attributed to both. No
+  API change.
 - From the native SDKs: a button gated on an Agreement that holds several consents (`cta_dependencies`) now turns active
   as its consents are ticked; it stayed inactive with every box ticked. No API change.
 
