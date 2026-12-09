@@ -7,6 +7,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Changed
+- From the native SDKs: on iOS, rating stars are the console's star_size squares, and horizontal_align leading/trailing place a block like left/right. No API change.
 - From the native SDKs: on iOS, a stacked select option's wrapped centred title centres every line. No API change.
 - From the native SDKs: the Lucide names `pencil` and `arrow-up-right` draw their icon on iOS and Android instead of a question mark. No API change.
 - From the native SDKs: on iOS, an onboarding `spacer` with a `block_style` fill or border draws its box, as on Android. No API change.
