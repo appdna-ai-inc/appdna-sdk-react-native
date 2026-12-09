@@ -7,6 +7,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Changed
+- From the native SDKs: on Android, an unstyled paywall plan card matches iOS: the selected card is the brand accent at 10% over the page (it was grey on a white page), an unselected one white at 10% with a 1pt grey edge. No API change.
 - From the native SDKs: the Lucide names `pencil` and `arrow-up-right` draw their icon on iOS and Android instead of a question mark. No API change.
 - From the native SDKs: on iOS, an image with `bleed_top` as a paywall's first section reaches the top edge through the status bar, and a `stack` with no children and a `block_style` draws its own box, as on Android.
 - From the native SDKs: the named icon `fire` draws an outline flame, as the console does, instead of the colour emoji. No API change.
