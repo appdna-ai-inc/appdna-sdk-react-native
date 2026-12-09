@@ -7,6 +7,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Changed
+- From the native SDKs: on iOS, a stacked select option's wrapped centred title centres every line. No API change.
 - From the native SDKs: the Lucide names `pencil` and `arrow-up-right` draw their icon on iOS and Android instead of a question mark. No API change.
 - From the native SDKs: on iOS, an onboarding `spacer` with a `block_style` fill or border draws its box, as on Android. No API change.
 - From the native SDKs: on iOS, an image with `bleed_top` as a paywall's first section reaches the top edge through the status bar, and a `stack` with no children and a `block_style` draws its own box, as on Android.
