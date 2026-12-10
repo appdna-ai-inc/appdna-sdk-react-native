@@ -123,6 +123,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 - The native SDKs draw a `chart` with `chart_type: "stacked_pair"` (a before / after pair of stacked-bar panels); nothing to call from this package.
 - From the native SDKs: `settings.sign_in_test_mode` on an onboarding flow, honoured only with the sandbox environment and
   an `adn_test_` key. Off by default. No API change.
+- With no onboarding delegate, a step webhook may still answer the Social Login element's email provider (`email_login`): it carries no credential and only opens your app's own form. Every other sign-in or account action still needs `onBeforeStepAdvance`.
 - Sign-in inside onboarding: answer `onBeforeStepAdvance` with type `complete` or `completeWithDeepLink` (with `url`). The
   flow ends and the link (or the pressed button's "After sign-in, open") opens. "Forgot password?" can open its own step.
 - From the native SDKs this release wraps: an onboarding flow's `settings.status_bar_scrim: false` turns off the shade
