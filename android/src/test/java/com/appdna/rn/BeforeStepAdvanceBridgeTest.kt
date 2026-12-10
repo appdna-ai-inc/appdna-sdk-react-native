@@ -120,6 +120,32 @@ class BeforeStepAdvanceBridgeTest {
                 is StepAdvanceResult.Block -> "block" to null
                 is StepAdvanceResult.SkipTo -> "skipTo" to result.stepId
                 is StepAdvanceResult.Stay -> "stay" to null
+                is StepAdvanceResult.Complete -> "complete" to null
+                is StepAdvanceResult.CompleteWithDeepLink -> "completeWithDeepLink" to null
+            }
+            assertEquals("cases[$i] $reply type", expected.getString("type"), type)
+            assertEquals("cases[$i] step_id", if (expected.has("step_id")) expected.getString("step_id") else null, stepId)
+        }
+    }
+
+    @Test
+    fun `SPEC-564 the shared fixture's complete replies decode as the fixture says`() = runTest {
+        val cases = JSONObject(File(fixturesRoot(), "delegate_contracts/complete_reply_ends_the_flow.fixture.json").readText())
+            .getJSONObject("action").getJSONArray("cases")
+        assertTrue(cases.length() > 0)
+        for (i in 0 until cases.length()) {
+            val row = cases.getJSONObject(i)
+            val reply = row.opt("reply").let { if (it == null || it == JSONObject.NULL) "null" else it.toString() }
+            val result = forwarder(5_000L, 0L, reply).advance(if (row.getBoolean("auth_action")) "email_login" else "next")
+            val expected = row.getJSONObject("expect_result")
+            val (type, stepId) = when (result) {
+                is StepAdvanceResult.Proceed -> "proceed" to null
+                is StepAdvanceResult.ProceedWithData -> "proceedWithData" to null
+                is StepAdvanceResult.Block -> "block" to null
+                is StepAdvanceResult.SkipTo -> "skipTo" to result.stepId
+                is StepAdvanceResult.Stay -> "stay" to null
+                is StepAdvanceResult.Complete -> "complete" to null
+                is StepAdvanceResult.CompleteWithDeepLink -> "completeWithDeepLink" to null
             }
             assertEquals("cases[$i] $reply type", expected.getString("type"), type)
             assertEquals("cases[$i] step_id", if (expected.has("step_id")) expected.getString("step_id") else null, stepId)

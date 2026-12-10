@@ -204,6 +204,35 @@ final class AppdnaBridgeHalvesTests: XCTestCase {
             case .block: got = ("block", nil)
             case .skipTo(let id), .skipToWithData(let id, _): got = ("skipTo", id)
             case .stay: got = ("stay", nil)
+            case .complete: got = ("complete", nil)
+            case .completeWithDeepLink: got = ("completeWithDeepLink", nil)
+            }
+            XCTAssertEqual(got.0, expected["type"] as? String, "cases[\(i)] \(reply)")
+            XCTAssertEqual(got.1, expected["step_id"] as? String, "cases[\(i)] step_id")
+        }
+    }
+
+    @MainActor
+    func testTheSharedFixtureSkipToRepliesSPEC564Complete() async throws {
+        let fixture = try AppdnaElementInteractionBridgeTests.loadFixture("delegate_contracts/complete_reply_ends_the_flow.fixture.json")
+        let cases = try XCTUnwrap((fixture["action"] as? [String: Any])?["cases"] as? [[String: Any]])
+        XCTAssertFalse(cases.isEmpty)
+        for (i, row) in cases.enumerated() {
+            let replyObj = row["reply"] ?? NSNull()
+            let reply: String = replyObj is NSNull ? "null"
+                : String(data: try JSONSerialization.data(withJSONObject: replyObj), encoding: .utf8)!
+            let action = (row["auth_action"] as? Bool) == true ? "email_login" : "next"
+            let (result, _) = await advanceWithReply(configured: 5, replyAt: 0, reply: reply, action: action)
+            let expected = try XCTUnwrap(row["expect_result"] as? [String: Any])
+            let got: (String, String?)
+            switch result {
+            case .proceed: got = ("proceed", nil)
+            case .proceedWithData: got = ("proceedWithData", nil)
+            case .block: got = ("block", nil)
+            case .skipTo(let id), .skipToWithData(let id, _): got = ("skipTo", id)
+            case .stay: got = ("stay", nil)
+            case .complete: got = ("complete", nil)
+            case .completeWithDeepLink: got = ("completeWithDeepLink", nil)
             }
             XCTAssertEqual(got.0, expected["type"] as? String, "cases[\(i)] \(reply)")
             XCTAssertEqual(got.1, expected["step_id"] as? String, "cases[\(i)] step_id")
