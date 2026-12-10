@@ -75,6 +75,11 @@ the project uses [Semantic Versioning](https://semver.org/).
   waits for your `onBeforeStepAdvance` answer. No API change.
 - From the native SDKs: `tap_anywhere_advances` and `auto_advance_seconds` no longer move the flow past a step with a
   sign-in action. No API change.
+- From the native iOS SDK: a keychain that refuses a read or write no longer drops the anonymous id and the identified
+  user across a relaunch (they are also kept in the SDK's own UserDefaults suite, and the failure is logged). No API change.
+- From the native SDKs: a purchase made on a paywall shown inside a running experiment is sent to the AppDNA server
+  with its `experiment_id` (either bucket) as well as its `paywall_id`, so the subscription is attributed to both. No
+  API change.
 - From the native SDKs: a button gated on an Agreement that holds several consents (`cta_dependencies`) now turns active
   as its consents are ticked; it stayed inactive with every box ticked. No API change.
 
