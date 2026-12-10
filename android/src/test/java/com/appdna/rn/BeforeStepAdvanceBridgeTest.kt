@@ -129,7 +129,7 @@ class BeforeStepAdvanceBridgeTest {
     }
 
     @Test
-    fun `SPEC-564 the shared fixture's complete replies decode as the fixture says`() = runTest {
+    fun `the shared fixture's complete replies decode as the fixture says`() = runTest {
         val cases = JSONObject(File(fixturesRoot(), "delegate_contracts/complete_reply_ends_the_flow.fixture.json").readText())
             .getJSONObject("action").getJSONArray("cases")
         assertTrue(cases.length() > 0)

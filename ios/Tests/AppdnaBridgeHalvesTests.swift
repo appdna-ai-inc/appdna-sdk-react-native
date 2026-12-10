@@ -213,7 +213,7 @@ final class AppdnaBridgeHalvesTests: XCTestCase {
     }
 
     @MainActor
-    func testTheSharedFixtureSkipToRepliesSPEC564Complete() async throws {
+    func testTheSharedFixtureSkipToRepliesComplete() async throws {
         let fixture = try AppdnaElementInteractionBridgeTests.loadFixture("delegate_contracts/complete_reply_ends_the_flow.fixture.json")
         let cases = try XCTUnwrap((fixture["action"] as? [String: Any])?["cases"] as? [[String: Any]])
         XCTAssertFalse(cases.isEmpty)
