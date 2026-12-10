@@ -25,6 +25,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 - An onboarding back glyph authored as a leftwards arrow (`settings.back_button_style.icon`: `←` or `⟵`) is drawn as a line arrow `icon_size` wide, the same shape on iOS, Android and the console, instead of the font's arrow character, whose width is the font's own.
 
 ### Fixed
+- From the native SDKs: a block sized in points keeps its top margin outside its size, and an image with a px width and a height fills that box, as the console draws them. No API change.
 - From the native SDKs: `answer_contains` on a multi-select question routes when the chosen list holds the value (it never matched on iOS or Android). No API change.
 - From the native SDKs: on iOS, an authored `line_height` puts lines exactly `line_height x size` apart, as the console and Android do (they were about 0.19 x size further apart). No API change.
 - From the native SDKs: on Android, an onboarding block's negative `block_style` margin now draws as on iOS (it lifts the block, or the next one, by that much) instead of being dropped, and a margin mixing negative and positive sides renders. No API change.
