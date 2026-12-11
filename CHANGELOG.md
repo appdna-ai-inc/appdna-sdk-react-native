@@ -19,7 +19,15 @@ the project uses [Semantic Versioning](https://semver.org/).
 ### Changed
 - `onMessageAction` and `onOnboardingCompleted` arrive once the SDK's screen is gone (the native SDKs now call them after the message or the flow has closed), so a screen or modal opened from either callback stays up. No JavaScript API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
 - From the native SDKs: on Android, an unstyled paywall plan card matches iOS: the selected card is the brand accent at 10% over the page (it was grey on a white page), an unselected one white at 10% with a 1pt grey edge. No API change.
+- From the native SDKs: a step leaves no gap above a `spacer` or a `divider`, as the console draws it (each stood 12pt lower). No API change.
+- From the native SDKs: an onboarding date wheel's day and month columns loop, and a button gated on the wheel stays inactive until the user moves it (the wheel stores `<field_id>_untouched: true` beside the opening date until then). No API change.
+- From the native SDKs: a block_style without a border_radius no longer clips its content (iOS), as in the console. No API change.
+- From the native SDKs: on iOS, a page-sheet step with a cover background picture starts below the safe area again. No API change.
+- From the native SDKs: on iOS, a divider inside a row keeps only its bottom margin, as in the console. No API change.
+- From the native SDKs: on iOS, rating stars are the console's star_size squares, and horizontal_align leading/trailing place a block like left/right. No API change.
+- From the native SDKs: on iOS, a stacked select option's wrapped centred title centres every line. No API change.
 - From the native SDKs: the Lucide names `pencil` and `arrow-up-right` draw their icon on iOS and Android instead of a question mark. No API change.
+- From the native SDKs: on iOS, an onboarding `spacer` with a `block_style` fill or border draws its box, as on Android. No API change.
 - From the native SDKs: on iOS, an image with `bleed_top` as a paywall's first section reaches the top edge through the status bar, and a `stack` with no children and a `block_style` draws its own box, as on Android.
 - From the native SDKs: the named icon `fire` draws an outline flame, as the console does, instead of the colour emoji. No API change.
 - From the native SDKs: Android draws a paywall's feature chips one text line tall, as iOS does (rows ~7dp closer). No API change.
@@ -30,6 +38,10 @@ the project uses [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 - From the native SDKs: Android draws a paywall testimonial's `author_style` on the `minimal` layout, as iOS does. No API change.
+- From the native SDKs: on iOS, a paywall spacer section is the whole gap between its neighbours, as in the console (it drew 16pt more on each side). No API change.
+- From the native SDKs: a block sized in points keeps its top margin outside its size, and an image with a px width and a height fills that box, as the console draws them. No API change.
+- From the native SDKs: `answer_contains` on a multi-select question routes when the chosen list holds the value (it never matched on iOS or Android). No API change.
+- From the native SDKs: on iOS, an authored `line_height` puts lines exactly `line_height x size` apart, as the console and Android do (they were about 0.19 x size further apart). No API change.
 - From the native SDKs: on Android, an onboarding block's negative `block_style` margin now draws as on iOS (it lifts the block, or the next one, by that much) instead of being dropped, and a margin mixing negative and positive sides renders. No API change.
 - From the native SDKs: one press leaves an onboarding step at most once. Tapping a `social_login` block's email provider calls the host twice (`email_login` and the older `social_login`), and each answer could move the flow; on Android the next step was skipped. Both calls are still made and the `social_login` answer decides, so a host that handles only `social_login` works as before and no host has to handle `email_login`; the `email_login` answer is used only when the `social_login` one does not move the flow on (a block, a stay, an unhandled reply). An answer for a step already left, or a flow already completed or dismissed, is ignored, and an identical tap still being answered is not sent again. No API change.
 - From the native SDKs: a help glyph after a paywall footer note chip (`footer_note_help_icon`, `footer_note_help_color`, `footer_note_help_url`); unset draws none. No API change.
