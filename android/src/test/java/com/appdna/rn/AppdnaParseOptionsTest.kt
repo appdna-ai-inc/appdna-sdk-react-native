@@ -94,6 +94,14 @@ class AppdnaParseOptionsTest {
         else -> error("unknown runtime setting '$key'")
     }
 
+    /** The host's Apple-on-Android declaration reaches native; unset is off. */
+    @Test
+    fun `appleSignInOnAndroid reaches native and defaults to off`() {
+        assertEquals(false, module.parseOptions(JavaOnlyMap()).appleSignInOnAndroid)
+        assertEquals(true, module.parseOptions(JavaOnlyMap().apply { putBoolean("appleSignInOnAndroid", true) }).appleSignInOnAndroid)
+        assertEquals(false, module.parseOptions(JavaOnlyMap().apply { putBoolean("appleSignInOnAndroid", false) }).appleSignInOnAndroid)
+    }
+
     @Test
     fun `configTTL is honored when the host provides one`() {
         val opts = JavaOnlyMap().apply { putDouble("configTTL", 900.0) }

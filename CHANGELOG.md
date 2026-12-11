@@ -6,6 +6,174 @@ the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- From the native SDKs: the Lucide names `pencil` and `arrow-up-right` draw their icon on iOS and Android instead of a question mark. No API change.
+- From the native SDKs: on iOS, an image with `bleed_top` as a paywall's first section reaches the top edge through the status bar, and a `stack` with no children and a `block_style` draws its own box, as on Android.
+- From the native SDKs: the named icon `fire` draws an outline flame, as the console does, instead of the colour emoji. No API change.
+- From the native SDKs: Android draws a paywall's feature chips one text line tall, as iOS does (rows ~7dp closer). No API change.
+- From the native SDKs: a paywall plan takes its own price weight on its card (`price_font_weight`); unset keeps today's price. No API change.
+- From the native SDKs: a paywall's body stops at the pinned group's top edge on iOS as on Android, and a `cta` section's `pinned_overlays_body: true` runs it on under the group instead. No API change.
+- From the native SDKs: a line chart's series badge pill (`series_badge_text`) draws its text dark on a light series `color` and white on a dark one. No API change.
+- An onboarding back glyph authored as a leftwards arrow (`settings.back_button_style.icon`: `←` or `⟵`) is drawn as a line arrow `icon_size` wide, the same shape on iOS, Android and the console, instead of the font's arrow character, whose width is the font's own.
+
+### Fixed
+- From the native SDKs: on Android, an onboarding block's negative `block_style` margin now draws as on iOS (it lifts the block, or the next one, by that much) instead of being dropped, and a margin mixing negative and positive sides renders. No API change.
+- From the native SDKs: one press leaves an onboarding step at most once. Tapping a `social_login` block's email provider calls the host twice (`email_login` and the older `social_login`), and each answer could move the flow; on Android the next step was skipped. Both calls are still made and the `social_login` answer decides, so a host that handles only `social_login` works as before and no host has to handle `email_login`; the `email_login` answer is used only when the `social_login` one does not move the flow on (a block, a stay, an unhandled reply). An answer for a step already left, or a flow already completed or dismissed, is ignored, and an identical tap still being answered is not sent again. No API change.
+- From the native SDKs: a help glyph after a paywall footer note chip (`footer_note_help_icon`, `footer_note_help_color`, `footer_note_help_url`); unset draws none. No API change.
+- From the native SDKs: a paywall consent checkbox's space above the button (`consent_gap`, 0-40); unset keeps today's. No API change.
+- From the native SDKs: a paywall icon-disc timeline's step spacing (`step_gap`) and a per-item disc ring (`items[].icon_border_color`, `disc_border_width`); unset keeps today's. No API change.
+- From the native SDKs: a paywall pinned panel's top inset (`pinned_panel_top_inset`, 0-40); unset keeps today's 20. No API change.
+- From the native SDKs: a `stacked_pair` chart takes `value_font_weight` and `average_line_style` (`dotted`); unset keeps today's. No API change.
+- From the native SDKs: a paywall guarantee can be one inline row, the icon then the text (`guarantee_layout: inline`); unset keeps today's. No API change.
+- From the native SDKs: a before/after `stacked_pair` chart can join its panels into one card with a divider (`panels_joined`, `divider_color`) and set each title line's weight (`title_font_weights`); unset keeps today's. No API change.
+- From the native SDKs: an onboarding `input_password`'s show / hide eye takes `field_config.reveal_icon_color` and `reveal_icon_size` (12-40 pt); unset keeps today's eye. No API change.
+- From the native SDKs: a paywall icon-disc timeline takes `icon_style: outline`, drawing each disc glyph as its outline symbol, and a paywall footer note chip its icon (`footer_note_icon_style: outline`); unset keeps today's filled glyphs. No API change.
+- From the native SDKs: a paywall segmented capsule toggle takes one weight for every plan name (`segmented_font_weight`) and an icon-disc timeline its step body size (`item_subtitle_font_size`); unset keeps today's. No API change.
+- From the native SDKs: a segmented progress bar can have unequal segments (`segment_weights`); unset keeps equal segments. No API change.
+- From the native SDKs: a measurement ruler can shade its band from the leading edge to the needle (`ruler_fill_color`); unset keeps today's ruler. No API change.
+- From the native SDKs: a measurement ruler takes its tick width, lengths, spacing and the unit label's weight (`tick_width`, `tick_height`, `major_tick_height`, `tick_spacing`, `unit_font_weight`); unset keeps today's ruler. No API change.
+- From the native SDKs: a measurement ruler takes its centre needle's width and length (`needle_width`, `needle_height`); unset keeps today's needle. No API change.
+- From the native SDKs: each onboarding `social_login` provider takes `icon_size` (10-48) for its glyph; unset keeps today's sizes. No API change.
+- From the native SDKs: a headline slider takes `stop_icon_size` and `slider_track_inset`; unset keeps today's look. No API change.
+- From the native SDKs: a measurement ruler's major ticks take their own colour (`major_tick_color`); unset keeps `tick_color`. No API change.
+- From the native SDKs: each onboarding `social_login` provider takes `icon_spacing` (0-40), the space between its glyph and its label; unset keeps today's. No API change.
+- From the native SDKs: a headline slider takes its thumb's size and drop shadow (`slider_thumb_size`, `slider_thumb_shadow_*`); unset keeps today's thumb. No API change.
+- From the native SDKs: a date wheel's selection band takes its own colour (`wheel_band_color`); unset keeps the highlight at 10%. No API change.
+- From the native SDKs: an onboarding orbiting-icons loader takes `progress_line_gap`, the space between its progress
+  line and the orbit; unset keeps today's. No API change.
+- From the native SDKs: an onboarding date wheel takes a larger band row (`wheel_selected_font_size`) and a vertical-only drum squash (`wheel_row_scale`); unset keeps today's wheel. No API change.
+- From the native SDKs: a paywall icon-disc timeline's rail can continue below the last step, fading out (`connector_tail`); unset keeps today's rail. No API change.
+- From the native SDKs: a paywall plan takes its own name type on its card (`label_color`, `label_font_size`, `label_font_weight`); unset keeps today's name. No API change.
+- From the native SDKs: a paywall `segmented_toggle` with `segmented_width: hug` takes `segmented_padding`, the space on each side of a plan name, to set its capsule control's width; unset keeps today's. No API change.
+- From the native SDKs: a paywall `header` section's image takes alt text (`alt`), read as an image section's is: blank is decorative. No API change.
+- From the native SDKs: a paywall's content can fade into its pinned button area (`pinned_fade_color`, `pinned_fade_height` on the `cta` section). No API change.
+- From the native SDKs: a paywall consent checkbox's ring takes its own colour and width (`consent_checkbox_border_color`, `consent_checkbox_border_width`); unset keeps today's ring. No API change.
+- From the native SDKs: a paywall consent checkbox can be round and sized, and the CTA it gates need not be faded (`consent_checkbox_shape`, `consent_checkbox_size`, `consent_dims_cta`). No API change.
+- From the native SDKs: a paywall close control can be a bare glyph, a ringed glyph or three dots (`dismiss.glyph_background`, `dismiss.glyph`). No API change.
+- From the native SDKs: a paywall CTA button takes a height (`cta_height` on the `cta` section, 36–80). No API change.
+- From the native SDKs: an onboarding `input_select` takes `display_style: "wheel"`, a single-choice spinning wheel of its option labels (`wheel_visible_rows`, `wheel_row_height`, `wheel_font_size`, `wheel_band_color`). No API change.
+- From the native SDKs: an onboarding `calendar_month` takes `weekday_format`, `weekday_font_size`, `day_font_size`, `month_label_font_size`, `month_label_font_weight` and `month_label_chevron` in `field_config`; unset keeps today's look. No API change.
+- From the native SDKs: a grid onboarding `input_select` tile takes `field_config.grid_cell_vertical_alignment` (`top`, `center`, `bottom`); unset is `center` on both platforms (Android used to pin the content to the top). No API change.
+- From the native SDKs: an onboarding step takes `progress_override` (0-1): the continuous progress bar is drawn that full on the step instead of by the step count; unset keeps the count. No API change.
+- From the native SDKs: an onboarding `button` takes `field_config.button_underline: true`, which underlines its label (never its icon) on every variant, a link-style "Log in"; unset keeps today's look. No API change.
+- From the native SDKs: an onboarding `button` takes a drop shadow on its own shape (`field_config.button_shadow_color`, `button_shadow_blur`, `button_shadow_x`, `button_shadow_y`), active and inactive alike, never on a `text` button; unset keeps today's look. No API change.
+- From the native SDKs: a consent-gated paywall CTA takes `cta_disabled_bg_color` / `cta_disabled_text_color` on the `cta` section, drawn unfaded while the unticked box gates it; unset keeps the fade. No API change.
+- From the native SDKs: a paywall CTA button can have pointed ends (`cta_shape: "pointed"`, a hexagon). No API change.
+- From the native SDKs: a paywall `text_link` dismiss and an extra button take a font weight (`dismiss.font_weight`, `extra_buttons[].font_weight`). No API change.
+- From the native SDKs: a paywall CTA button can draw a chunky "3D" bottom edge (`border_bottom_width`, `border_bottom_color` on the `cta` section). No API change.
+- From the native SDKs: a paywall CTA's second line can sit under the button, outside it (`cta_subtitle_position: "below"`). No API change.
+- From the native SDKs: a paywall `image` section takes `bleed_top: true`, which runs a first-section hero up under the status bar with no band above it. No API change.
+- From the native SDKs: a paywall `header` section takes a tier badge (`badge_text`, drawn as a filled pill above or beside the title; unset draws none). No API change.
+- From the native SDKs: a paywall `image` section takes `image_frame: "phone"`: the image is drawn as a phone's screen inside a device frame, cut off at the section's foot (unset keeps the flat image). No API change.
+- From the native SDKs: a paywall `features` section takes `layout_type: "centered"`: every row is centred in the section, its icon beside centre-aligned text (unset keeps the leading list). No API change.
+- From the native SDKs: a paywall `segmented_toggle` takes `segmented_height` and `segmented_font_size` to size its capsule
+  control; unset keeps today's size. No API change.
+- From the native SDKs: paywall plan cards and `grouped_list` rows take `radio_style` (`dot`), `radio_unselected_style`
+  (`filled`) and `radio_size` for the selection indicator; unset keeps today's circle. No API change.
+- From the native SDKs: a paywall `features` section's columns and row gap (`feature_columns`, `feature_gap`) now draw on Android as on iOS. No API change.
+- From the native SDKs: a button gated on an Agreement that holds several consents (`cta_dependencies`) now turns active
+  as its consents are ticked; it stayed inactive with every box ticked. No API change.
+
+### Added
+- `appleSignInOnAndroid` in `configure` options (Android only, default false): your app runs Sign in with Apple on
+  Android (Apple's web flow), so an onboarding Social Login block draws its Apple button there. Unset, it stays hidden
+  on Android, as before. iOS always draws it. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
+- From the native SDKs this release wraps: dark mode colours for onboarding flows (`settings.dark`) and paywalls (a
+  `dark` map beside the button and plan-card colours). Configured in the console; no API change. See
+  [Paywall](https://docs.appdna.ai/sdks/react-native/paywall).
+- From the native SDKs: a paywall close control on a rounded square in an authored fill (`dismiss.glyph_background: rounded_square`, `glyph_corner_radius`, `glyph_bg_color`), a shadow / glow under the CTA (`button_shadow_*`) and a header `top_inset`; unset keeps today's. No API change.
+- From the native SDKs: an onboarding slider headline's stop can be an image (`{ image_url }`) and the other stops' opacity is authorable (`stop_icon_inactive_opacity`); unset keeps today's. No API change.
+- From the native SDKs: a line chart's `compare_fill: above_baseline`, a fill only where the second line rises above its first value. No API change.
+- From the native SDKs: a chart's top guide line can sit at an authored value (`grid_top_value`); unset keeps today's guide lines. No API change.
+- From the native SDKs: a line chart's comparison fill, comparison caption offset and series badge (`compare_fill`, `compare_label_offset_*`, `series_badge_*`); unset keeps today's. No API change.
+- Any onboarding block takes `field_config.rotation` (degrees, -45 to 45): it is drawn turned about its centre without moving its neighbours. A child of a `stack` takes `field_config.stack_offset_x` / `stack_offset_y`, a nudge from its place that may reach past the stack's edge (a face popping out of a tilted card's corner). Unset keeps today's look. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
+- A child of an onboarding `stack` takes `field_config.stack_align` (one of nine places, `top_left` to `bottom_right`), which wins over the stack's `alignment` for that child only: a tag top-left, a caption bottom-left and a lock icon in the centre of one card. Unset keeps the stack's alignment. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
+- An onboarding `timeline` block can draw every item on its own card joined by the connector (`field_config.item_card_color`, `item_card_radius`, `current_card_border_color`), with an item's `icon` in its disc and the connector below a completed item in `completed_color`; `field_config.line_width` sets the connector's thickness. Unset keeps the dots-and-line timeline. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
+- An onboarding `carousel` block takes `field_config.peek` (points of the next page shown at the trailing edge), `spacing` (the gap between pages) and `show_indicators: false` (no dots); unset keeps one full-width page with dots. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
+- An onboarding `row` with a fill, border or blur takes `field_config.row_padding` (0-48) for its inner inset; set, the children are clipped to its corners so a filled child (a header band) runs flush to the card's edge (unset keeps 12 inside a border, else 0).
+- An onboarding select's round radio takes `field_config.radio_size` (diameter, default 22) and `field_config.radio_stroke_width` (default 2), drawn in `radio_border_color` once either is set (unset keeps today's radio).
+- An onboarding stacked select takes `field_config.option_indicator_gap` (points, 0–40), the space between the radio or checkbox and the rest of its row; unset keeps the row's spacing.
+- An onboarding `agreement` takes `field_config.checkbox_corner_radius` (points, 0–11; unset 6, `0` a square box) and `field_config.agreement_font_size` (points, 10–24) for its consent text; unset keeps today's look.
+- An onboarding `date_wheel_picker` takes `field_config.wheel_selected_font_weight` (100–900) for the row in its band; unset keeps it bold. On Android an authored `font_size` now sizes every row, as on iOS (it was ignored: 18 in the band, 14 elsewhere).
+- An onboarding `rating`'s stars and label line up on the side its `horizontal_align` names (`left` / `right`), inside the block too; they were always centred within it. Unset keeps them centred.
+- An onboarding select's unselected disc (`radio_unselected_fill_color`) takes `radio_size` when it is set, matching the selected ring; it was a fixed 22. Unset keeps 22.
+- An onboarding step takes `content_on_nav_row: true`: its content starts at the top of the chrome rows, which are drawn over it, so a title can sit beside the back chevron. Unset keeps the content below the chrome.
+- A segmented onboarding `progress_bar` takes `field_config.segment_fill: "proportional"`, which fills the segments to `progress_value` (else `filled_segments / total_segments`) so the fill can end part-way through a segment, and `field_config.segment_track_shape: "capsule"`, which rounds only the bar's outer ends; unset keeps whole segments, each rounded by `corner_radius`.
+- Each onboarding `social_login` provider takes `font_weight` (100–900, rounded to the nearest 100; a number or numeric string) for its label; unset keeps semibold (600).
+- An onboarding nav-row icon button (`nav_accessory` with `type: icon`) takes `button_size` (the circle's diameter, 16–64, default 32) and `border_width` (the ring's weight, 0.5–6, default 1.5). Unset draws the same 32 / 1.5 button as before.
+- An onboarding flow takes `settings.nav_divider` (`color`, `thickness` 0.25–8, default 1): a hairline across the full width at the foot of the chrome, in no height. A step's own `nav_divider` replaces it and `{ "hidden": true }` removes it there. Unset draws no line.
+- An onboarding step takes `bottom_zone_floats: true`: its bottom zone (the pinned CTA) floats over the scrolling content, which runs on under it, with an optional `bottom_zone_fade` (`color`, `height` 0–300, default 48) behind it. Unset keeps the content ending above the zone.
+- A paywall icon-disc `timeline` takes `title_inline: true` (each title and subtitle as one paragraph), and a stacked `plans` section takes `strikethrough_position: before_subtitle` (the struck original price leads the subtitle line instead of sitting with the price). Unset keeps both as today.
+- An onboarding `date_wheel_picker` takes `field_config.wheel_band_shape: "capsule"` (a capsule selection band) and `field_config.wheel_column_layout: "packed"` with `field_config.wheel_column_gap` (0–80, default 24), which sizes each column to its widest value and centres them; unset keeps the radius-8 band and even columns.
+- An onboarding `date_wheel_picker` takes `field_config.wheel_row_height` (24–60, the row pitch) and `field_config.wheel_row_angle` (0–30 degrees per row), which bends the rows round a drum so they bunch up and shrink away from the band; unset keeps the flat wheel.
+- An onboarding `date_wheel_picker` takes `field_config.wheel_column_order` (`dmy`, `mdy` or `ymd`) to fix the order of its day, month and year columns, and `field_config.wheel_month_format: "full"` to name the months in full (unset keeps the locale's order and the short names).
+- Onboarding `rich_text`, a `heading` with a colour run and an `agreement`'s copy take `field_config.link_underline: false` to draw their markdown links in the link colour with no underline (unset keeps them underlined; `++text++` still underlines); a paywall `legal` section takes `link_underline: false` for its links the same way.
+- An onboarding `input_password` block takes `field_config.show_reveal_toggle: false` to draw no show / hide toggle (unset keeps it).
+- From the native SDKs this release wraps: a `social_login` block can draw its providers as round icon-only buttons in one row (`provider_layout: "icon_row"`). Configured in the console; no API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
+- From the native SDKs this release wraps: a button with `cta_dependencies` can stay hidden until they hold (`cta_unmet_display: "hidden"`). Configured in the console; no API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
+- From the native SDKs this release wraps: a button drawn inactive can draw its label and icon in their own colour (`cta_disabled_text_color`). Configured in the console; no API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
+- From the native SDKs this release wraps: a `social_login` provider takes `show_icon` (an envelope on the email button, or no glyph). Configured in the console; no API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
+- From the native SDKs this release wraps: an `orbiting_icons` loader can hold still (`orbit_duration_ms: 0`) and draw a thin progress line above the orbit (`show_progress_line`). Configured in the console; no API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
+- From the native SDKs this release wraps: a text input or location input can centre or right-align its placeholder and text (`field_config.input_text_align`). Configured in the console; no API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
+- From the native SDKs this release wraps: a stacked select can draw its unselected radios as filled discs (`field_config.radio_unselected_fill_color`). Configured in the console; no API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
+- The native SDKs draw a `chart` with `chart_type: "stacked_pair"` (a before / after pair of stacked-bar panels); nothing to call from this package.
+- From the native SDKs this release wraps: an onboarding flow's `settings.status_bar_scrim: false` turns off the shade
+  Android draws behind the status bar on a photo or dark step, so the background reaches the top edge as on iOS.
+  Configured in the console; no API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
+- From the native SDKs this release wraps: a survey question starts at the top under a header bar or the progress bar, and `image_position: "trailing"` draws its image beside the title. No API change. See [Surveys](https://docs.appdna.ai/sdks/react-native/surveys#rich-media).
+- An in-app message's close control can sit top-left (`content.close_button_position: leading`). See [In-app messages](https://docs.appdna.ai/sdks/react-native/in-app-messages#close-button-corner).
+- From the native SDKs this release wraps: survey info text, a `multi_choice` selection limit with its counter, and a header bar. No API change. See [Surveys](https://docs.appdna.ai/sdks/react-native/surveys#info-text-selection-limits-and-a-header-bar).
+- From the native SDKs this release wraps: a full-width plan badge strip, a grouped plan list and an edge-to-edge
+  paywall image. Configured in the console; no API change. See
+  [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall#full-width-plan-badge-grouped-plan-list-and-edge-to-edge-image).
+- From the native SDKs this release wraps: a comparison table content block for onboarding and messages. No API
+  change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding#comparison-table-block).
+- From the native SDKs this release wraps: a paywall FAQ section (questions that expand to their answers). No API
+  change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall#faq-section).
+- From the native SDKs this release wraps: a ruler-style onboarding slider (`field_config.slider_style: "ruler"`).
+  No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding#ruler-style-slider).
+- From the native SDKs this release wraps: survey choice options drawn as wrapping chips or a two-column grid
+  (`choice_config.display_style`). Configured in the console; no API change. See
+  [Surveys](https://docs.appdna.ai/sdks/react-native/surveys#option-layout-rows-chips-or-grid).
+- From the native SDKs this release wraps: award laurels, big-number stats and a press-logo row as a `social_proof` content block and as paywall `social_proof` sub-types `award` / `stats` / `logos`. No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding#social-proof-awards-stats-logos).
+- From the native SDKs this release wraps: a **`chart` block and paywall section** (a line or bar graph of 2–12
+  labelled points with an optional highlighted point) on onboarding steps, in-app message content blocks and paywalls.
+  No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding#chart).
+- From the native SDKs this release wraps: paywall packs (consumables and add-ons) with a large count, a per-unit
+  price in the user's currency, and a `{price}` token in the button text. Configured in the console; no API change.
+  See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall#packs-consumables-and-add-ons).
+- From the native SDKs this release wraps: several survey questions on one screen (consecutive questions with the
+  same `page` share a screen and one Next). Configured in the console; no API change. See
+  [Surveys](https://docs.appdna.ai/sdks/react-native/surveys#several-questions-on-one-screen).
+- `AppDNA.billing.setPurchaseController(...)`: keep RevenueCat or Adapty (their React Native SDKs) for purchases and let
+  AppDNA paywalls buy through them. The native SDK calls your controller for a paywall plan tap and the restore button.
+- From the native SDKs this release wraps: a paywall whose body is longer than the screen draws a scroll cue (a short
+  fade with a small down chevron) above the pinned CTA while more of the body is below. No API change. See
+  [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
+- From the native SDKs this release wraps: inline rich text (bold, italic, underline, colour and link spans) in
+  paywall, message and survey text; a paywall or modal message presented as a bottom sheet or a centred card; content
+  blocks in an in-app message; and a survey question subtitle. Configured in the console; no API change. See
+  [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall), [In-app messages](https://docs.appdna.ai/sdks/react-native/in-app-messages)
+  and [Surveys](https://docs.appdna.ai/sdks/react-native/surveys).
+
+### Fixed
+- From the native SDKs this release wraps: the paywall close button no longer covers a first section that is not a
+  header or a hero image. No API change.
+- From the native SDKs this release wraps: a modal or fullscreen in-app message taller than the screen scrolls its
+  copy and keeps its buttons pinned and tappable at the foot, instead of pushing the CTA off screen. No API change.
+  See [In-app messages](https://docs.appdna.ai/sdks/react-native/in-app-messages#long-content).
+- From the native SDKs this release wraps: a numbered list's numbers are drawn at full strength in the list's text
+  colour, so they meet WCAG AA contrast. No API change.
+- From the native SDKs this release wraps: the `radio_list` plan style draws rounded rows with the authored selected
+  colours, a larger price and the trial and savings lines; new `trial_text_color` / `savings_text_color` on the plans
+  section. No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
+- From the native SDKs this release wraps: unstyled placeholders, loading-checklist rows and survey / message captions
+  meet a 4.5:1 contrast. No API change.
+- From the native SDKs this release wraps: a paywall icon grid draws picker icon names (`zap`, `check`) as icons.
+  No API change.
+- From the native SDKs this release wraps: an unstyled testimonial card on a dark paywall is readable (a faint tint
+  instead of a near-white card under light text). No API change.
+
 ## [1.0.31] — 2026-11-29
 
 ### Added

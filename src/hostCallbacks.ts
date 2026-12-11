@@ -32,7 +32,10 @@ export type HostCallbackHook =
   | 'onPromoCodeSubmit'
   | 'shouldShowMessage'
   | 'shouldOpen'
-  | 'onScreenAction';
+  | 'onScreenAction'
+  // a JS purchase controller answering native's purchase / restore request.
+  | 'purchaseControllerPurchase'
+  | 'purchaseControllerRestore';
 
 /**
  * A hook receives the native argument map and returns the value to send back.

@@ -882,6 +882,11 @@ class AppdnaModule(private val reactContext: ReactApplicationContext) :
         AppdnaHostCallbacks.respond(callbackId, resultJson)
     }
 
+    /** a JS purchase controller was set or removed. The invoker is read at call time. */
+    override fun setPurchaseControllerEnabled(enabled: Boolean) {
+        AppDNA.billing.setPurchaseController(if (enabled) AppdnaPurchaseController { invoker } else null)
+    }
+
     // ── Delegates (P3) ───────────────────────────────────────────────────────
 
     /**
@@ -1130,6 +1135,8 @@ class AppdnaModule(private val reactContext: ReactApplicationContext) :
         ).apply {
             // The exact value (0.5 s stays 0.5), which diagnose() reports as given.
             vetoTimeoutSeconds = exactVetoTimeout
+            // The host runs Apple's web sign-in on Android, so the Apple provider is drawn.
+            appleSignInOnAndroid = values["appleSignInOnAndroid"] as? Boolean ?: false
         }
     }
 

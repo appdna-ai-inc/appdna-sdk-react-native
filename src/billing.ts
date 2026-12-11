@@ -4,6 +4,7 @@ import {
   setDelegateListeners,
 } from './nativeModule';
 import type { AppDNABillingDelegate } from './generated/delegates';
+import { registerHostCallback, unregisterHostCallback } from './hostCallbacks';
 
 /**
  * The wire shape is the **union** of the iOS and Android entitlement models, with the keys the
@@ -244,7 +245,74 @@ export type AppDNAPurchaseErrorCode =
   | 'providerNotAvailable'
   | 'unknown';
 
+/** where a controller purchase came from. `paywallId` is null for a direct `purchase()`. */
+export type AppDNAPurchaseContext = { paywallId: string | null };
+
+/**
+ * What a controller purchase ended in. Return the STORE transaction id when your provider gives one
+ * (iOS: the StoreKit transaction id; Android: the Play order id `GPA.…`) so the purchase counts once
+ * against your provider's webhook.
+ */
+export type AppDNAPurchaseOutcome =
+  | { type: 'purchased'; transactionId?: string | null; originalTransactionId?: string | null }
+  | { type: 'cancelled' }
+  | { type: 'pending' }
+  | { type: 'failed'; message?: string };
+
+/** What a controller restore ended in. */
+export type AppDNARestoreOutcome =
+  | { type: 'restored'; productIds: string[] }
+  | { type: 'failed'; message?: string };
+
+/**
+ * your purchase layer (RevenueCat, Adapty, …), as AppDNA sees it. Under `billingProvider`
+ * `revenueCat` / Adapty, an AppDNA paywall plan tap calls `purchase` and its restore button calls
+ * `restorePurchases`; native does the rest (events, paywall routing). The store sheet stays your
+ * provider's.
+ */
+export interface AppDNAPurchaseController {
+  purchase(productId: string, context: AppDNAPurchaseContext): Promise<AppDNAPurchaseOutcome>;
+  restorePurchases(): Promise<AppDNARestoreOutcome>;
+}
+
+/** Native's request hooks for a JS purchase controller. */
+const PURCHASE_HOOK = 'purchaseControllerPurchase' as const;
+const RESTORE_HOOK = 'purchaseControllerRestore' as const;
+
+function failedMessage(err: unknown): string {
+  return err instanceof Error ? err.message : String(err ?? 'purchase controller threw');
+}
+
 export class AppDNABilling {
+  /**
+   * buy and restore through your own purchase layer. Pass `null` to remove it.
+   * Facade only: native calls the controller over the host-callback channel and maps its answer.
+   */
+  static setPurchaseController(controller: AppDNAPurchaseController | null): void {
+    if (controller) {
+      registerHostCallback(PURCHASE_HOOK, async (args) => {
+        try {
+          const productId = String(args.productId ?? '');
+          const paywallId = typeof args.paywallId === 'string' ? args.paywallId : null;
+          return await controller.purchase(productId, { paywallId });
+        } catch (err) {
+          return { type: 'failed', message: failedMessage(err) } satisfies AppDNAPurchaseOutcome;
+        }
+      });
+      registerHostCallback(RESTORE_HOOK, async () => {
+        try {
+          return await controller.restorePurchases();
+        } catch (err) {
+          return { type: 'failed', message: failedMessage(err) } satisfies AppDNARestoreOutcome;
+        }
+      });
+    } else {
+      unregisterHostCallback(PURCHASE_HOOK);
+      unregisterHostCallback(RESTORE_HOOK);
+    }
+    AppdnaBillingModule.setPurchaseControllerEnabled(controller != null);
+  }
+
   /**
    * Purchase a product by its store product ID.
    * On Android, pass offerToken for subscription offers (base plan tokens).
