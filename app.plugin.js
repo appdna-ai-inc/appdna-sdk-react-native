@@ -182,15 +182,9 @@ const withAppDNA = (config, props = {}) => {
     });
   }
 
-  // The SDK's BGTaskScheduler identifier. Registering a background task whose id is absent here is
-  // an immediate NSInternalInconsistencyException at launch — not a degraded feature.
-  config = withInfoPlist(config, (cfg) => {
-    const ids = new Set(cfg.modResults.BGTaskSchedulerPermittedIdentifiers ?? []);
-    ids.add('ai.appdna.sdk.eventUpload');
-    cfg.modResults.BGTaskSchedulerPermittedIdentifiers = [...ids];
-    return cfg;
-  });
-
+  // `BGTaskSchedulerPermittedIdentifiers` is NOT written. It only helps an app that registers the SDK's background
+  // upload natively at launch, and nothing in this package does. Listed without that registration, iOS ended the app
+  // when it went to the background with events queued (iOS SDK 1.0.94 and earlier).
   return config;
 };
 
