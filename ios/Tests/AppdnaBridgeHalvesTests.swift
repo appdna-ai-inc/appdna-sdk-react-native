@@ -282,6 +282,9 @@ final class AppdnaBridgeHalvesTests: XCTestCase {
         let routed = expectation(description: "the nested deep link routed")
         let recorder = DeepLinkRecorder(routed)
         AppDNA.deepLinks.setDelegate(recorder)
+        // `configure` no longer registers a forwarder over it (the module waits until JS has a delegate), so a recorder left
+        // here would receive the next test's link and fulfil an expectation that is already over.
+        defer { AppDNA.deepLinks.setDelegate(nil) }
         let tapped = expectation(description: "handlePushTap resolved")
         var answer: Any?
         impl.handlePushTap(
