@@ -29,6 +29,8 @@ export type HostCallbackHook =
   | 'onElementInteraction'
   | 'onPermissionRequest'
   | 'onValidateInput'
+  // a `sign_in` press; only a boolean `true` means the app took the user to its sign-in.
+  | 'onSignInRequested'
   | 'onPromoCodeSubmit'
   | 'shouldShowMessage'
   | 'shouldOpen'
@@ -166,7 +168,7 @@ export function registerHostCallback(hook: HostCallbackHook, handler: HostCallba
  * to mean replacing ALL of it; the event listeners were only half the delegate.
  */
 export const HOOKS_BY_DELEGATE_SLOT: Readonly<Record<string, readonly HostCallbackHook[]>> = {
-  onboarding: ['onBeforeStepAdvance', 'onBeforeStepRender', 'onElementInteraction', 'onPermissionRequest', 'onValidateInput'],
+  onboarding: ['onBeforeStepAdvance', 'onBeforeStepRender', 'onElementInteraction', 'onPermissionRequest', 'onValidateInput', 'onSignInRequested'],
   paywall: ['onPromoCodeSubmit'],
   inAppMessages: ['shouldShowMessage'],
   screens: ['onScreenAction'],

@@ -234,3 +234,46 @@ describe('onValidateInput reply forwarding', () => {
     expect(JSON.parse(mockReplies[0].resultJson)).toEqual({ __appdna_unhandled: true });
   });
 });
+
+/**
+ * `onSignInRequested`. Native decodes the reply with core's `SignInRequest.decodeBridgeReply` (only a boolean
+ * `true` is true), so the JS half forwards every fixture reply unchanged and, with no handler, sends the unhandled
+ * sentinel (a map, which the natives decode as false). The replies are READ FROM THE FIXTURE the natives decode.
+ */
+describe('onSignInRequested reply forwarding', () => {
+  const fixture = JSON.parse(
+    readFileSync(fixturePath('delegate_contracts', 'sign_in_requested_reply_parse.fixture.json'), 'utf8'),
+  ) as { action: { cases: Array<{ name: string; reply: unknown }> } };
+
+  beforeEach(() => {
+    mockReplies.length = 0;
+    mockHostCallbackListener = undefined;
+    __resetHostCallbacksForTesting();
+  });
+
+  it('forwards every fixture reply unchanged, with the call arguments native sent', async () => {
+    let seen: Record<string, unknown> | undefined;
+    for (const [i, c] of fixture.action.cases.entries()) {
+      registerHostCallback('onSignInRequested', async (args) => {
+        seen = args;
+        return c.reply;
+      });
+      await fireHostCallback('onSignInRequested', { flowId: 'f', stepId: 'welcome' }, `e1:${i}`);
+      expect(JSON.parse(mockReplies[i].resultJson)).toEqual(c.reply ?? null);
+    }
+    expect(mockReplies).toHaveLength(fixture.action.cases.length);
+    expect(seen).toEqual({ flowId: 'f', stepId: 'welcome' });
+  });
+
+  it('with no handler, answers the unhandled sentinel (native decodes it as false)', async () => {
+    registerHostCallback('shouldOpen', () => true); // installs the dispatcher
+    await fireHostCallback('onSignInRequested', { flowId: 'f', stepId: 'welcome' });
+    expect(JSON.parse(mockReplies[0].resultJson)).toEqual({ __appdna_unhandled: true });
+  });
+
+  it('is cleared with the onboarding delegate slot', () => {
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const { HOOKS_BY_DELEGATE_SLOT } = require('../src/hostCallbacks');
+    expect(HOOKS_BY_DELEGATE_SLOT.onboarding).toContain('onSignInRequested');
+  });
+});

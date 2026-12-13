@@ -558,6 +558,11 @@ export class AppDNA {
         registerHostCallback('onValidateInput', (a) =>
           delegate!.onValidateInput!(a.flowId as string, a.stepId as string, a.fieldId as string, a.value as string));
       }
+      // no handler registered = native decodes the unhandled reply as false (in-flow step or dismiss).
+      if (delegate?.onSignInRequested) {
+        registerHostCallback('onSignInRequested', (a) =>
+          delegate!.onSignInRequested!(a.flowId as string, a.stepId as string));
+      }
     },
   };
 
