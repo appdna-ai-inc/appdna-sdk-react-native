@@ -52,6 +52,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 - An onboarding back glyph authored as a leftwards arrow (`settings.back_button_style.icon`: `←` or `⟵`) is drawn as a line arrow `icon_size` wide, the same shape on iOS, Android and the console, instead of the font's arrow character, whose width is the font's own.
 
 ### Fixed
+- From the native SDKs: on Android, a `single_hero` plans section heroes the default plan, as iOS does (it heroed the first). No API change.
 - From the native SDKs: Android leaves no half gap above and below a paywall's features list, as iOS draws it. No API change.
 - A deep link that arrived before your Dart / JS deep-link delegate existed (a push that cold-launched the app) was lost.
   The native SDK now holds it and delivers it when you call `AppDNA.deepLinks.setDelegate`. Native registers its deep-link forwarder only once JS has a delegate.
