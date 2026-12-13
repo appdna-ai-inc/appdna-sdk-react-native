@@ -139,6 +139,27 @@ function safeSyncInvoke(fn: () => void): void {
  * Main entry point for the AppDNA React Native SDK.
  * Thin wrapper around native iOS/Android SDKs via native modules.
  */
+/**
+ * Whether a JS deep-link delegate is registered — the latch behind the internal native `deepLinksDelegateReady`
+ *, the same shape as `billingDelegateReady`.
+ *
+ * Native does not register its deep-link forwarder at `configure`: registered there it took every link and emitted
+ * it into zero JS listeners, so a push that cold-launched the app lost its link. Unregistered, the native SDK holds
+ * the link; `setDelegate` tells native when JS can receive one, which delivers it. `configure()` re-sends the latest
+ * value (native builds a new forwarder at configure) and `shutdown()` resets it.
+ */
+let deepLinksDelegateReady = false;
+
+function sendDeepLinksDelegateReady(ready: boolean): void {
+  // A SYNC void native method: guard the get-trap's synchronous throw (module absent / torn down).
+  // Before native configure the call is a no-op on both platforms; configure() re-sends.
+  try {
+    AppdnaModule.deepLinksDelegateReady(ready);
+  } catch {
+    // No native module: nothing can be delivered either way.
+  }
+}
+
 export class AppDNA {
   /** Initialize the SDK. Call once at app startup. */
   static async configure(
@@ -170,6 +191,8 @@ export class AppDNA {
     // Native builds a fresh billing forwarder at every configure, registered not delivering; tell it
     // whether a JS `onPurchaseCompleted` is waiting.
     resendBillingDelegateReady();
+    // The same for the deep-link forwarder: registered only once JS has a delegate.
+    sendDeepLinksDelegateReady(deepLinksDelegateReady);
   }
 
   /** Set log verbosity level at runtime. Valid: 'none','error','warning','info','debug'. */
@@ -864,6 +887,9 @@ export class AppDNA {
         registerHostCallback('shouldOpen', (a) =>
           delegate.shouldOpen!(a.url as string, (a.params ?? {}) as Record<string, unknown>));
       }
+      // Last: native registers its forwarder only now, and delivers a link it held while JS had no listener.
+      deepLinksDelegateReady = !!delegate;
+      sendDeepLinksDelegateReady(deepLinksDelegateReady);
     },
   };
 
@@ -994,6 +1020,7 @@ export class AppDNA {
     // The billing listeners went with removeAllDelegateListeners(): nothing is ready to receive a
     // queued purchase, and the next configure() must not claim otherwise.
     resetBillingDelegateReady();
+    deepLinksDelegateReady = false;
     return AppdnaModule.shutdown();
   }
 

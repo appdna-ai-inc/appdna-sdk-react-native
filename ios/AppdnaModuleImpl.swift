@@ -58,6 +58,13 @@ public final class AppdnaModuleImpl: NSObject {
     /// The billing forwarder registered at `configure` (also retained by `forwarders`, since
     /// `AppDNA.billingDelegate` is weak) — `billingDelegateReady` flips its delivery flag.
     private var billingForwarder: BillingForwarder?
+    /// The deep-link forwarder built at `configure`, NOT registered with the SDK until JS has a deep-link delegate
+    /// (`deepLinksDelegateReady`). Registered at configure it took every link and emitted it into zero JS
+    /// listeners, so a push that cold-launched the app lost its link; unregistered, the SDK holds the link and
+    /// delivers it the moment JS is ready.
+    private var deepLinkForwarder: DeepLinkForwarder?
+    /// The `shouldOpen` veto for that forwarder, installed with it.
+    private var deepLinkVeto: ((URL, [String: String]) async -> Bool)?
 
     private func emit(_ name: String, _ payload: [String: Any]) {
         // The ObjC `AppdnaEventSink` protocol's `payload:` is `NSDictionary *`, which imports into
@@ -277,6 +284,8 @@ public final class AppdnaModuleImpl: NSObject {
         // The native shutdown drops the billing delegate; a `billingDelegateReady` between here and the
         // next `configure` must not re-register this stale forwarder (configure builds a new one).
         billingForwarder = nil
+        deepLinkForwarder = nil
+        deepLinkVeto = nil
         resolve(nil)
     }
 
@@ -714,6 +723,22 @@ public final class AppdnaModuleImpl: NSObject {
         AppDNA.billing.setDelegate(forwarder, deliversPurchases: ready)
     }
 
+    /// INTERNAL. Whether JS has a deep-link delegate. `true` registers the forwarder with the SDK — the veto
+    /// first, then the delegate, whose `setDelegate` delivers any link the SDK held while JS was not ready.
+    /// `false` unregisters it, so the SDK holds the next link instead of emitting it into nothing. Before native
+    /// `configure` there is no forwarder: a no-op; the facade re-sends after `configure()`.
+    @objc(deepLinksDelegateReady:)
+    public func deepLinksDelegateReady(_ ready: Bool) {
+        guard let forwarder = deepLinkForwarder else { return }
+        if ready {
+            AppDNA.deepLinks.asyncShouldOpen = deepLinkVeto
+            AppDNA.deepLinks.setDelegate(forwarder)
+        } else {
+            AppDNA.deepLinks.setDelegate(nil)
+            AppDNA.deepLinks.asyncShouldOpen = nil
+        }
+    }
+
     @objc(startEntitlementObserver:reject:)
     public func startEntitlementObserver(resolve: @escaping RCTPromiseResolveBlock, reject: @escaping RCTPromiseRejectBlock) {
         if let token = entitlementObserverToken {
@@ -898,7 +923,8 @@ public final class AppdnaModuleImpl: NSObject {
         // (`billingDelegateReady`), and `configure()` re-sends the latest answer right after this.
         billingForwarder = billing
         AppDNA.billing.setDelegate(billing, deliversPurchases: false)
-        AppDNA.deepLinks.setDelegate(deepLinks)
+        // Not registered here: `deepLinksDelegateReady` does it when JS has a delegate.
+        deepLinkForwarder = deepLinks
         AppDNA.initDelegate = initDelegate
         AppDNA.lifecycleDelegate = lifecycle
         AppDNA.screenDelegate = screen
@@ -908,7 +934,7 @@ public final class AppdnaModuleImpl: NSObject {
         AppDNA.inAppMessages.asyncShouldShowMessage = { messageId in
             await veto.invoke("shouldShowMessage", ["messageId": messageId]) as? Bool ?? true
         }
-        AppDNA.deepLinks.asyncShouldOpen = { url, params in
+        deepLinkVeto = { url, params in
             await veto.invoke("shouldOpen", ["url": url.absoluteString, "params": params]) as? Bool ?? true
         }
         AppDNA.asyncOnScreenAction = { screenId, action in
@@ -947,6 +973,8 @@ public final class AppdnaModuleImpl: NSObject {
         AppDNA.pushModule.setDelegate(nil)
         AppDNA.billing.setDelegate(nil)
         billingForwarder = nil
+        deepLinkForwarder = nil
+        deepLinkVeto = nil
         AppDNA.deepLinks.setDelegate(nil)
         AppDNA.initDelegate = nil
         AppDNA.lifecycleDelegate = nil

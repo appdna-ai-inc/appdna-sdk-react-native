@@ -128,6 +128,19 @@ class AppdnaModule(private val reactContext: ReactApplicationContext) :
     private var billingForwarder: BillingForwarder? = null
 
     /**
+     * The deep-link forwarder built at `configure`, NOT registered with the SDK until JS has a deep-link delegate
+     * (`deepLinksDelegateReady`). Registered at configure it took every link and emitted it into zero JS
+     * listeners, so a push that cold-launched the app lost its link; unregistered, the SDK holds the link and delivers
+     * it the moment JS is ready.
+     */
+    @Volatile
+    private var deepLinkForwarder: DeepLinkForwarder? = null
+
+    /** The `shouldOpen` veto for that forwarder, installed with it. */
+    @Volatile
+    private var deepLinkVeto: (suspend (String, Map<String, String>) -> Boolean)? = null
+
+    /**
      * Every promise a coroutine on [scope] owes an answer to.
      *
      * `invalidate()` calls `scope.cancel()`. A cancelled coroutine does not run the rest of its body,
@@ -402,6 +415,8 @@ class AppdnaModule(private val reactContext: ReactApplicationContext) :
         // The native shutdown drops the billing delegate; a `billingDelegateReady` between here and the
         // next `configure` must not re-register this stale forwarder (configure builds a new one).
         billingForwarder = null
+        deepLinkForwarder = null
+        deepLinkVeto = null
         promise.resolve(null)
     }
 
@@ -789,6 +804,22 @@ class AppdnaModule(private val reactContext: ReactApplicationContext) :
         AppDNA.billing.setDelegate(forwarder, deliversPurchases = ready)
     }
 
+    /**
+     * INTERNAL. Whether JS has a deep-link delegate. `true` registers the forwarder — the veto first, then
+     * the delegate, whose `setDelegate` delivers any link the SDK held while JS was not ready. `false` unregisters it.
+     * Before native `configure` there is no forwarder: a no-op; the facade re-sends after `configure()`.
+     */
+    override fun deepLinksDelegateReady(ready: Boolean) {
+        val forwarder = deepLinkForwarder ?: return
+        if (ready) {
+            AppDNA.deepLinks.asyncShouldOpen = deepLinkVeto
+            AppDNA.deepLinks.setDelegate(forwarder)
+        } else {
+            AppDNA.deepLinks.setDelegate(null)
+            AppDNA.deepLinks.asyncShouldOpen = null
+        }
+    }
+
     override fun startEntitlementObserver(promise: Promise) {
         entitlementListener?.let { AppDNA.billing.removeEntitlementsChangedListener(it) }
         val listener: (List<ai.appdna.sdk.billing.Entitlement>) -> Unit = { entitlements ->
@@ -936,7 +967,8 @@ class AppdnaModule(private val reactContext: ReactApplicationContext) :
         val billing = BillingForwarder(emitter)
         billingForwarder = billing
         AppDNA.billing.setDelegate(billing, deliversPurchases = false)
-        AppDNA.deepLinks.setDelegate(DeepLinkForwarder(emitter))
+        // Not registered here: `deepLinksDelegateReady` does it when JS has a delegate.
+        deepLinkForwarder = DeepLinkForwarder(emitter)
         // The 9th delegate. `AppDNA.screenDelegate` is a var whose setter forwards to
         // ScreenManager.setDelegate — the presented-screen path, which is what actually fires these.
         AppDNA.screenDelegate = ScreenForwarder(emitter)
@@ -971,7 +1003,7 @@ class AppdnaModule(private val reactContext: ReactApplicationContext) :
         AppDNA.inAppMessages.setAsyncShouldShowMessage { messageId ->
             veto.invoke("shouldShowMessage", mapOf("messageId" to messageId)) as? Boolean ?: true
         }
-        AppDNA.deepLinks.asyncShouldOpen = { url, params ->
+        deepLinkVeto = { url, params ->
             veto.invoke("shouldOpen", mapOf("url" to url, "params" to params)) as? Boolean ?: true
         }
         AppDNA.asyncOnScreenAction = { screenId, action ->
@@ -1073,6 +1105,8 @@ class AppdnaModule(private val reactContext: ReactApplicationContext) :
         AppDNA.push.setDelegate(null)
         AppDNA.billing.setDelegate(null)
         billingForwarder = null
+        deepLinkForwarder = null
+        deepLinkVeto = null
         AppDNA.deepLinks.setDelegate(null)
         AppDNA.setInitDelegate(null)
         AppDNA.setLifecycleDelegate(null)

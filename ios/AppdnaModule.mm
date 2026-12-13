@@ -488,6 +488,11 @@ RCT_EXPORT_MODULE()
   [_impl billingDelegateReady:ready];
 }
 
+- (void)deepLinksDelegateReady:(BOOL)ready
+{
+  [_impl deepLinksDelegateReady:ready];
+}
+
 - (void)requestPushPermission:(RCTPromiseResolveBlock )resolve
             reject:(RCTPromiseRejectBlock )reject
 {
