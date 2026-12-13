@@ -471,7 +471,11 @@ export default function App({
     });
 
     AppDNA.deepLinks.setDelegate({
-      onDeepLinkReceived: (url) => append(`deep link: ${url}`),
+      onDeepLinkReceived: (url) => {
+        // The exact line a device walk greps (host log / logcat), the same one the Flutter example prints.
+        console.log(`AppDNA-E2E onDeepLinkReceived ${url}`);
+        append(`deep link: ${url}`);
+      },
       shouldOpen: (url) => { append(`veto shouldOpen(${url}) → allow`); return true; },
     });
 
