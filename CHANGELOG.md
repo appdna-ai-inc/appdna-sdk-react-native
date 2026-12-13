@@ -55,6 +55,10 @@ the project uses [Semantic Versioning](https://semver.org/).
 - An onboarding back glyph authored as a leftwards arrow (`settings.back_button_style.icon`: `←` or `⟵`) is drawn as a line arrow `icon_size` wide, the same shape on iOS, Android and the console, instead of the font's arrow character, whose width is the font's own.
 
 ### Fixed
+- **Expo: the config plugin loads.** `expo prebuild` stopped with "Unable to resolve a valid config plugin for
+  @appdna-ai/react-native-sdk", because the package shipped `app.plugin.js` without listing it in its `exports`.
+- Expo: the config plugin no longer adds `ai.appdna.sdk.eventUpload` to `BGTaskSchedulerPermittedIdentifiers`. Nothing in
+  this package registers that background task, so the entry did nothing for an app.
 - From the native Android SDK: a paywall CTA section with a `style.container` padding keeps its button's height. The padding was taken out of the button, so a 48 button drew 19 to 28 tall. The section's padding, background and border are now around everything in it (consent line, button, Restore, "No thanks", footer row), as the console draws it, and they no longer cut the button's glow. On iOS that box is still around the button only. An `image` or `spacer` section with a padding keeps its height as well; a small padded picture was not drawn at all. No API change.
 - From the native Android SDK: a child of a vertical onboarding `row` with both an `element_width` (points, or a percentage below 100) and a `horizontal_align` keeps its width, placed by the row's `align_items`, as iOS and the console draw it; it was drawn as wide as the row. This applies to flows published since the newer placement rules (November 2026, `settings.placement_rules: 2`), with no republish; a flow published before then is unchanged until it is published again. No API change.
 - From the native SDKs: on Android, a `text_link` dismiss ("No thanks") under a paywall CTA sits 8 dp below the button, inside its section, as the console previews it; it was a 48 dp row lower down. No API change.
