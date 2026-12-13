@@ -37,6 +37,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 - An onboarding back glyph authored as a leftwards arrow (`settings.back_button_style.icon`: `←` or `⟵`) is drawn as a line arrow `icon_size` wide, the same shape on iOS, Android and the console, instead of the font's arrow character, whose width is the font's own.
 
 ### Fixed
+- From the native SDKs: on Android, a paywall opens on its default plan with the CTA enabled, the close control shown (unless it has an authored delay) and the content below the status bar from its first frame; it used to flash a faded CTA with no plan and no close. No API change.
 - From the native SDKs: on Android, a `Restore Purchases` link in a paywall `legal` row pinned to the bottom zone above the CTA restores when tapped (it did nothing). No API change.
 - From the native SDKs: on Android, a one-tap `product_as_cta` plan in a paywall section pinned to the bottom zone buys when tapped, and a promo code in a pinned `promo_input` (or in the leading pane of a wide window) reaches the delegate instead of being refused. No API change.
 - From the native SDKs: Android draws a paywall testimonial's `author_style` on the `minimal` layout, as iOS does. No API change.
