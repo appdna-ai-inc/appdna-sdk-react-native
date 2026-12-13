@@ -13,6 +13,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 - From the native SDKs: a paywall's `plans` section takes `selected_border_width` and `unselected_border_width`. Unset keeps 2 and 1. No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
 - From the native SDKs: a pointed paywall CTA button can have rounded corners (`cta_point_corner_radius`). Unset keeps them sharp. No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
 - From the native SDKs: a `speech_bubble` block takes `field_config.bubble_corner_radius`. Unset keeps 16. No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
+- From the native SDKs: an onboarding step takes `center_zone_fill`: its centre blocks are centred between the top blocks and the pinned button. Unset keeps them 32 under the top blocks. No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
 
 ### Changed
 - **Visible change on published onboarding flows:** a headline slider (`slider_style: "headline"`) takes only its track's 4 points of height, 12 below the stop icons, as the console previews it; the row was 24 points (31 dp on Android) tall or more, so the blocks under it move up by about 20 to 25. The thumb is centred on its value at both ends of the track. The touch area stays at least 44 points (48 dp). Other slider styles are unchanged. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
