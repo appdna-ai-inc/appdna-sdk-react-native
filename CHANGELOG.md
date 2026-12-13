@@ -8,6 +8,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 - From the native SDKs: an onboarding flow or step takes `bottom_zone_edge`, a line, a soft shade and a fill at the top of the pinned button's area. Unset draws nothing. No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
+- From the native SDKs: `settings.progress_highlight_color` draws a lighter strip inside the fill of an onboarding flow's continuous progress bar. Unset draws the bar as before. No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
 
 ## [Unreleased]
 
