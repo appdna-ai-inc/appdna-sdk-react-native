@@ -4,6 +4,11 @@ All notable changes to the AppDNA React Native SDK are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.33] — unreleased
+
+### Added
+- From the native SDKs: an onboarding flow or step takes `bottom_zone_edge`, a line, a soft shade and a fill at the top of the pinned button's area. Unset draws nothing. No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
+
 ## [Unreleased]
 
 ### Changed (source-breaking)
