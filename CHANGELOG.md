@@ -16,7 +16,7 @@ the project uses [Semantic Versioning](https://semver.org/).
   breaks an exhaustive `switch`/`when` in native host code. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
 
 ### Added
-- From the native SDKs: balanced title line breaks (#2704): an onboarding `heading` with `field_config.text_wrap: "balance"`, a survey whose `theme.text_wrap` is `"balance"` (its question titles) and an in-app message with `content.text_wrap: "balance"` wrap their titles close to equal, with no word alone on the last line; unset keeps the greedy wrap. No API change.
+- From the native SDKs: balanced title line breaks: an onboarding `heading` with `field_config.text_wrap: "balance"`, a survey whose `theme.text_wrap` is `"balance"` (its question titles) and an in-app message with `content.text_wrap: "balance"` wrap their titles close to equal, with no word alone on the last line; unset keeps the greedy wrap. No API change.
 - `AppDNAOnboardingDelegate.onSignInRequested?(flowId, stepId)` → `Promise<boolean>` (absent = `false`), for the new `sign_in` button action ("Open app sign-in", such as "I already have an account"). Answer `true` when your app opens its own sign-in: the flow closes without `onOnboardingDismissed`. With `false`, no handler, no answer or a late answer, the SDK opens the in-flow sign-in step the button names, or ends the flow as a dismissal.
 - From the native SDKs: In dark appearance, a paywall or onboarding step with no page background (the system page) gets a dark value only where an authored colour would not read on the system's dark page: low-contrast text is lifted (hue kept), a vanishing button becomes a light one with a readable label, a vanishing border a visible one. Colours on their own fill and colours that already read are untouched; your own dark colours win; light appearance is unchanged. No API change.
 - From the native SDKs: In-app messages in dark appearance draw a dark surface: a colour with no `content.dark` value gets a dark default (a light background becomes `#1C1C1E`, text that would not read becomes the readable light ink, a button that would vanish becomes `#F5F5F7`, a label that would not read on its button becomes the readable ink on it). A `content.dark` value still wins. A message whose background is already dark is unchanged; light appearance is unchanged. No API change.
@@ -53,7 +53,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 - An onboarding back glyph authored as a leftwards arrow (`settings.back_button_style.icon`: `←` or `⟵`) is drawn as a line arrow `icon_size` wide, the same shape on iOS, Android and the console, instead of the font's arrow character, whose width is the font's own.
 
 ### Fixed
-- From the native SDKs: a full-content `segmented_toggle` draws an unselected segment's unauthored savings and trial lines in colours that read on its track (#3299). No API change.
+- From the native SDKs: a full-content `segmented_toggle` draws an unselected segment's unauthored savings and trial lines in colours that read on its track. No API change.
 - From the native SDKs: on Android, a `single_hero` plans section heroes the default plan, as iOS does (it heroed the first). No API change.
 - From the native SDKs: Android leaves no half gap above and below a paywall's features list, as iOS draws it. No API change.
 - A deep link that arrived before your Dart / JS deep-link delegate existed (a push that cold-launched the app) was lost.
