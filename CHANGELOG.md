@@ -26,6 +26,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 - From the native SDKs: A survey's free-text field draws the theme's `input_*` keys (fill, border, border width, focus border, text, placeholder, corner radius), in light and in the dark theme; unset keeps today's field. No API change.
 
 ### Changed
+- From the native SDKs: on Android, an `orbiting_icons` loader item whose `icon` is a name (`sparkles`) draws its glyph, as iOS does, instead of printing the word. Emoji are unchanged; a name with no glyph draws nothing.
 - `onMessageAction` and `onOnboardingCompleted` arrive once the SDK's screen is gone (the native SDKs now call them after the message or the flow has closed), so a screen or modal opened from either callback stays up. No JavaScript API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
 - From the native SDKs: on Android, an unstyled paywall plan card matches iOS: the selected card is the brand accent at 10% over the page (it was grey on a white page), an unselected one white at 10% with a 1pt grey edge. No API change.
 - From the native SDKs: a step leaves no gap above a `spacer` or a `divider`, as the console draws it (each stood 12pt lower). No API change.
