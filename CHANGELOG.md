@@ -55,6 +55,10 @@ the project uses [Semantic Versioning](https://semver.org/).
 - An onboarding back glyph authored as a leftwards arrow (`settings.back_button_style.icon`: `←` or `⟵`) is drawn as a line arrow `icon_size` wide, the same shape on iOS, Android and the console, instead of the font's arrow character, whose width is the font's own.
 
 ### Fixed
+- From the native iOS SDK: an app that lists `ai.appdna.sdk.eventUpload` in `BGTaskSchedulerPermittedIdentifiers` and never
+  registers it could crash when it went to the background with events queued. It no longer
+  does; the events are sent the next time the app is open. To turn background upload on in a bare React Native app, see
+  [installation](https://docs.appdna.ai/sdks/react-native/installation#optional-upload-events-in-the-background-on-ios).
 - **Expo: the config plugin loads.** `expo prebuild` stopped with "Unable to resolve a valid config plugin for
   @appdna-ai/react-native-sdk", because the package shipped `app.plugin.js` without listing it in its `exports`.
 - Expo: the config plugin no longer adds `ai.appdna.sdk.eventUpload` to `BGTaskSchedulerPermittedIdentifiers`. Nothing in
