@@ -11,6 +11,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 - From the native SDKs: `settings.progress_highlight_color` draws a lighter strip inside the fill of an onboarding flow's continuous progress bar. Unset draws the bar as before. No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
 - From the native SDKs: a paywall's close control and Back button take `inset_top`, `inset_side` and `tile_size` (under `dismiss` and `dismiss.back`). Unset keeps today's placement. No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
 - From the native SDKs: a paywall's `plans` section takes `selected_border_width` and `unselected_border_width`. Unset keeps 2 and 1. No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
+- From the native SDKs: a pointed paywall CTA button can have rounded corners (`cta_point_corner_radius`). Unset keeps them sharp. No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
 
 ## [Unreleased]
 
