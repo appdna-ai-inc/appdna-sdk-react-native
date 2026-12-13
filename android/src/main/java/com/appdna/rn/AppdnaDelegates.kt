@@ -15,6 +15,7 @@ import ai.appdna.sdk.onboarding.AppDNAOnboardingDelegate
 import ai.appdna.sdk.onboarding.ElementInteractionResult
 import ai.appdna.sdk.onboarding.InputValidationResult
 import ai.appdna.sdk.onboarding.PermissionHandling
+import ai.appdna.sdk.onboarding.SignInRequest
 import ai.appdna.sdk.onboarding.StepAdvanceResult
 import ai.appdna.sdk.onboarding.StepConfigOverride
 import ai.appdna.sdk.paywalls.AppDNAPaywallDelegate
@@ -198,6 +199,13 @@ internal class OnboardingForwarder(
 
     internal fun validationReply(reply: Any?): Any? =
         if (AppdnaVetoDecoder.isUnhandled(reply)) mapOf("status" to InputValidationResult.NOT_IMPLEMENTED_STATUS) else reply
+
+    /**
+     * SPEC-571: a `sign_in` press, decoded by core's ONE decoder. No JS handler (the unhandled reply), no reply or a
+     * late one (the veto timeout) is false: core then opens the in-flow sign-in step or ends the flow as a dismiss.
+     */
+    override suspend fun onSignInRequested(flowId: String, stepId: String): Boolean =
+        SignInRequest.decodeBridgeReply(invoker.invoke("onSignInRequested", mapOf("flowId" to flowId, "stepId" to stepId)))
 
     override suspend fun onPermissionRequest(permissionType: String): PermissionHandling? {
         val reply = invoker.invoke("onPermissionRequest", mapOf("permissionType" to permissionType))

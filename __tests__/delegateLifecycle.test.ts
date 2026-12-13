@@ -330,3 +330,32 @@ describe('the veto dispatcher exists as soon as configure() has run', () => {
     expect(replies).toEqual([{ callbackId: 'e1:8', resultJson: 'null' }]);
   });
 });
+
+describe('SPEC-571 onSignInRequested reaches the host through setDelegate', () => {
+  const base = {
+    onOnboardingStarted: () => undefined,
+    onOnboardingStepChanged: () => undefined,
+    onOnboardingCompleted: () => undefined,
+    onOnboardingDismissed: () => undefined,
+    onPermissionResult: () => undefined,
+  };
+
+  it('a delegate implementing it answers native with its boolean, and a swap without it answers unhandled', async () => {
+    await AppDNA.configure('adn_test_key');
+    const seen: unknown[] = [];
+    AppDNA.onboarding.setDelegate({
+      ...base,
+      onSignInRequested: async (flowId: string, stepId: string) => { seen.push([flowId, stepId]); return true; },
+    });
+    const listener = () => (listenersByEvent.get('onHostCallback') ?? [])[0]!;
+    listener()({ callbackId: 'e1:1', hook: 'onSignInRequested', argsJson: JSON.stringify({ flowId: 'f', stepId: 'welcome' }) });
+    await new Promise((r) => setImmediate(r));
+    expect(seen).toEqual([['f', 'welcome']]);
+    expect(replies).toEqual([{ callbackId: 'e1:1', resultJson: 'true' }]);
+
+    AppDNA.onboarding.setDelegate({ ...base });
+    listener()({ callbackId: 'e1:2', hook: 'onSignInRequested', argsJson: JSON.stringify({ flowId: 'f', stepId: 'welcome' }) });
+    await new Promise((r) => setImmediate(r));
+    expect(replies[1]).toEqual({ callbackId: 'e1:2', resultJson: '{"__appdna_unhandled":true}' });
+  });
+});

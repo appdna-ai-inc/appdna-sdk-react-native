@@ -20,6 +20,8 @@ export interface AppDNAOnboardingDelegate {
   /** Async permission pre-hook. Return .handledByHost(granted:) to short-circuit, or null to run the native flow. */
   onPermissionRequest?(permissionType: string): Promise<Record<string, unknown> | null>;
   onPermissionResult(flowId: string, stepId: string, permissionType: string, granted: boolean): void;
+  /** A sign_in button ("I already have an account") was pressed. Return true when your app takes the user to its own sign-in: the SDK closes the flow and does not call onOnboardingDismissed. Return false (the default) and the SDK opens the in-flow sign-in step the button names, or else ends the flow as a dismiss. */
+  onSignInRequested?(flowId: string, stepId: string): Promise<boolean>;
 }
 
 /** 13 paywall lifecycle methods incl. purchase, restore lifecycle (started/completed/failed), post-purchase deep-link/next-step. */
