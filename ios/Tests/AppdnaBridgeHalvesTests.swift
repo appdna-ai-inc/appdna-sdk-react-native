@@ -30,6 +30,10 @@ final class AppdnaBridgeHalvesTests: XCTestCase {
     }
 
     override func tearDown() {
+        // The SDK keeps the host's link delegate across `shutdown`, and the module registers its own only once JS is ready:
+        // a recorder left here would receive the next test's link and fulfil an expectation that is already over.
+        AppDNA.deepLinks.setDelegate(nil)
+        AppDNA.deepLinks.asyncShouldOpen = nil
         AppdnaHostCallbacks.shared.invalidateAll()
         AppDNA.clearSessionData()
         super.tearDown()
@@ -245,6 +249,38 @@ final class AppdnaBridgeHalvesTests: XCTestCase {
         return Int(report[r].filter(\.isNumber)) ?? -1
     }
 
+    /// The app's answer to a `sign_in` press, through the REAL forwarder and invoker to the Bool core acts on: only `true`
+    /// means "my app signs the user in" (core ends the flow); anything else lets core open the in-flow sign-in step.
+    @MainActor
+    func testTheAppsSignInAnswerReachesCoreAndOnlyTrueTakesIt() async {
+        for (reply, expected) in [("true", true), ("false", false), ("1", false), ("\"true\"", false), ("null", false)] {
+            let scheduler = ScriptedScheduler()
+            var asked: [String: Any] = [:]
+            let invoker = AppdnaVetoInvoker(timeout: 5, scheduleTimeout: scheduler.schedule) { payload in
+                asked = payload
+                guard let id = payload["callbackId"] as? String else { return }
+                DispatchQueue.main.async { AppdnaHostCallbacks.shared.respond(callbackId: id, resultJson: reply) }
+            }
+            let taken = await OnboardingForwarder(emit: { _, _ in }, invoker: invoker).onSignInRequested(flowId: "flow", stepId: "welcome")
+            XCTAssertEqual(taken, expected, "JS answered \(reply)")
+            XCTAssertEqual(asked["hook"] as? String, "onSignInRequested")
+            let args = (asked["argsJson"] as? String).flatMap { try? JSONSerialization.jsonObject(with: Data($0.utf8)) } as? [String: String]
+            XCTAssertEqual(args, ["flowId": "flow", "stepId": "welcome"])
+        }
+    }
+
+    /// JS never answers: the wait ends and core opens the in-flow sign-in step.
+    @MainActor
+    func testNoSignInAnswerIsNotTaken() async {
+        let scheduler = ScriptedScheduler()
+        let f = forwarder(timeout: 5, scheduler: scheduler, reply: nil)
+        async let taken = f.onSignInRequested(flowId: "flow", stepId: "welcome")
+        while scheduler.pending.isEmpty { await Task.yield() }
+        scheduler.fireAll()
+        let answer = await taken
+        XCTAssertFalse(answer)
+    }
+
     // MARK: - 2. push payload untouched
 
     func testPushPayloadReachesTheSdkUntouched() {
@@ -282,9 +318,6 @@ final class AppdnaBridgeHalvesTests: XCTestCase {
         let routed = expectation(description: "the nested deep link routed")
         let recorder = DeepLinkRecorder(routed)
         AppDNA.deepLinks.setDelegate(recorder)
-        // `configure` no longer registers a forwarder over it (the module waits until JS has a delegate), so a recorder left
-        // here would receive the next test's link and fulfil an expectation that is already over.
-        defer { AppDNA.deepLinks.setDelegate(nil) }
         let tapped = expectation(description: "handlePushTap resolved")
         var answer: Any?
         impl.handlePushTap(

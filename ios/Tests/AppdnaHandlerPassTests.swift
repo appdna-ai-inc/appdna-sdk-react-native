@@ -52,7 +52,16 @@ final class AppdnaHandlerPassTests: XCTestCase {
     /// How each method settled, keyed by method name. Written from whichever thread native answers on.
     private let lock = NSLock()
     private var settled: [String: String] = [:]
+    /// How many times each promise was answered. React Native refuses a second answer, so more than one is a defect.
+    private var answers: [String: Int] = [:]
     private var driven: [String: Bool] = [:]
+
+    override func tearDown() {
+        // This pass drives every method, and what it registers outlives `shutdown`.
+        AppDNA.deepLinks.setDelegate(nil)
+        AppDNA.deepLinks.asyncShouldOpen = nil
+        super.tearDown()
+    }
 
     func testEveryBridgedMethodIsActuallyReached() throws {
         let impl = AppdnaModuleImpl()
@@ -190,10 +199,14 @@ final class AppdnaHandlerPassTests: XCTestCase {
         }
         wait(for: [allSettled], timeout: 40)
 
+        // A late second answer is as wrong as an early one: give it a moment to show up.
+        RunLoop.current.run(until: Date().addingTimeInterval(2))
         lock.lock()
         let settledNow = settled
         let drivenNow = driven
+        let answersNow = answers
         lock.unlock()
+        XCTAssertEqual(answersNow.filter { $0.value > 1 }, [:], "a promise was answered more than once")
 
         var evidence: [String: String] = [:]
         var gaps: [String: String] = [:]
@@ -291,6 +304,7 @@ final class AppdnaHandlerPassTests: XCTestCase {
     private func record(_ name: String, _ how: String) {
         lock.lock()
         if settled[name] == nil { settled[name] = how }
+        answers[name, default: 0] += 1
         lock.unlock()
     }
 
