@@ -81,6 +81,7 @@ RCT_EXPORT_MODULE()
   if ([name isEqualToString:@"onPaywallPurchaseCompleted"]) { [self emitOnPaywallPurchaseCompleted:payload]; return; }
   if ([name isEqualToString:@"onPaywallPurchaseFailed"]) { [self emitOnPaywallPurchaseFailed:payload]; return; }
   if ([name isEqualToString:@"onPaywallDismissed"]) { [self emitOnPaywallDismissed:payload]; return; }
+  if ([name isEqualToString:@"onPaywallBack"]) { [self emitOnPaywallBack:payload]; return; }
   if ([name isEqualToString:@"onPaywallRestoreStarted"]) { [self emitOnPaywallRestoreStarted:payload]; return; }
   if ([name isEqualToString:@"onPaywallRestoreCompleted"]) { [self emitOnPaywallRestoreCompleted:payload]; return; }
   if ([name isEqualToString:@"onPaywallRestoreFailed"]) { [self emitOnPaywallRestoreFailed:payload]; return; }

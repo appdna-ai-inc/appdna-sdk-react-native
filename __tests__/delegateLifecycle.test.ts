@@ -37,7 +37,7 @@ function emitterFor(event: string) {
 const EVENTS = [
   'onInitDegraded', 'onHostCallback', 'onRemoteConfigChanged', 'onFeatureFlagsChanged',
   'onOnboardingStarted', 'onOnboardingStepChanged', 'onOnboardingCompleted', 'onOnboardingDismissed',
-  'onPermissionResult', 'onPaywallPresented', 'onPaywallDismissed', 'onPaywallAction',
+  'onPermissionResult', 'onPaywallPresented', 'onPaywallDismissed', 'onPaywallBack', 'onPaywallAction',
   'onPaywallPurchaseStarted', 'onPaywallPurchaseCompleted', 'onPaywallPurchaseFailed',
   'onPaywallRestoreStarted', 'onPaywallRestoreCompleted', 'onPaywallRestoreFailed',
   'onPostPurchaseDeepLink', 'onPostPurchaseNextStep', 'onSurveyPresented', 'onSurveyCompleted',

@@ -6,6 +6,15 @@ the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed (source-breaking)
+- From the native SDKs this release wraps: the paywall's Back button (`dismiss.back`) is its own action, not the close.
+  A Back tap emits `paywall_back` (no `paywall_close`), and `AppDNAPaywallDelegate` gains `onPaywallBack(paywallId)`,
+  called before `onPaywallDismissed`. Shown from an onboarding flow, Back returns the user to the step that opened the
+  paywall instead of taking the flow's dismiss route; shown on its own it closes the paywall. **Source-breaking for
+  type-checking:** the TypeScript `AppDNAPaywallDelegate` lists every method, so an object typed as it must add
+  `onPaywallBack` (an empty `() => {}` is enough). At runtime a delegate without it is skipped, as before. The native `DismissReason` enum gains a `back` case, which
+  breaks an exhaustive `switch`/`when` in native host code. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
+
 ### Added
 - From the native SDKs: In dark appearance, a paywall or onboarding step with no page background (the system page) gets a dark value only where an authored colour would not read on the system's dark page: low-contrast text is lifted (hue kept), a vanishing button becomes a light one with a readable label, a vanishing border a visible one. Colours on their own fill and colours that already read are untouched; your own dark colours win; light appearance is unchanged. No API change.
 - From the native SDKs: In-app messages in dark appearance draw a dark surface: a colour with no `content.dark` value gets a dark default (a light background becomes `#1C1C1E`, text that would not read becomes the readable light ink, a button that would vanish becomes `#F5F5F7`, a label that would not read on its button becomes the readable ink on it). A `content.dark` value still wins. A message whose background is already dark is unchanged; light appearance is unchanged. No API change.

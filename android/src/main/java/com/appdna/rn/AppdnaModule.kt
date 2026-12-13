@@ -1041,6 +1041,7 @@ class AppdnaModule(private val reactContext: ReactApplicationContext) :
             "onPaywallPurchaseCompleted" -> emitOnPaywallPurchaseCompleted(payload)
             "onPaywallPurchaseFailed" -> emitOnPaywallPurchaseFailed(payload)
             "onPaywallDismissed" -> emitOnPaywallDismissed(payload)
+            "onPaywallBack" -> emitOnPaywallBack(payload)
             "onPaywallRestoreStarted" -> emitOnPaywallRestoreStarted(payload)
             "onPaywallRestoreCompleted" -> emitOnPaywallRestoreCompleted(payload)
             "onPaywallRestoreFailed" -> emitOnPaywallRestoreFailed(payload)

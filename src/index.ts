@@ -615,6 +615,7 @@ export class AppDNA {
         // the host from ever seeing `undefined` regardless of the bridge's boxing of a nil optional.
         addNativeListener<{ paywallId: string; error: string; errorType: string; productId: string | null }>('onPaywallPurchaseFailed', (data) => delegate?.onPaywallPurchaseFailed?.(data.paywallId, data.error, data.errorType, data.productId ?? null)),
         addNativeListener<{ paywallId: string }>('onPaywallDismissed', (data) => delegate?.onPaywallDismissed?.(data.paywallId)),
+        addNativeListener<{ paywallId: string }>('onPaywallBack', (data) => delegate?.onPaywallBack?.(data.paywallId)),
         addNativeListener<{ paywallId: string }>('onPaywallRestoreStarted', (data) => delegate?.onPaywallRestoreStarted?.(data.paywallId)),
         addNativeListener<{ paywallId: string; restoredProductIds: string[] }>('onPaywallRestoreCompleted', (data) => delegate?.onPaywallRestoreCompleted?.(data.paywallId, data.restoredProductIds)),
         addNativeListener<{ paywallId: string; error: string }>('onPaywallRestoreFailed', (data) => delegate?.onPaywallRestoreFailed?.(data.paywallId, data.error)),
