@@ -184,7 +184,7 @@ final class OnboardingForwarder: NSObject, AppDNAOnboardingDelegate {
         AppdnaVetoDecoder.isUnhandled(reply) ? ["status": InputValidationResult.notImplementedStatus] : reply
     }
 
-    /// SPEC-571: a `sign_in` press, decoded by core's ONE decoder. No JS handler (the unhandled reply), no reply or a
+    /// a `sign_in` press, decoded by core's ONE decoder. No JS handler (the unhandled reply), no reply or a
     /// late one (the veto timeout) is `false`: core then opens the in-flow sign-in step or ends the flow as a dismiss.
     func onSignInRequested(flowId: String, stepId: String) async -> Bool {
         SignInRequest.decodeBridgeReply(await invoker.invoke("onSignInRequested", ["flowId": flowId, "stepId": stepId]))

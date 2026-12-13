@@ -331,7 +331,7 @@ describe('the veto dispatcher exists as soon as configure() has run', () => {
   });
 });
 
-describe('SPEC-571 onSignInRequested reaches the host through setDelegate', () => {
+describe('onSignInRequested reaches the host through setDelegate', () => {
   const base = {
     onOnboardingStarted: () => undefined,
     onOnboardingStepChanged: () => undefined,

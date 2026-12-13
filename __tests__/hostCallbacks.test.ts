@@ -236,7 +236,7 @@ describe('onValidateInput reply forwarding', () => {
 });
 
 /**
- * SPEC-571 — `onSignInRequested`. Native decodes the reply with core's `SignInRequest.decodeBridgeReply` (only a boolean
+ * `onSignInRequested`. Native decodes the reply with core's `SignInRequest.decodeBridgeReply` (only a boolean
  * `true` is true), so the JS half forwards every fixture reply unchanged and, with no handler, sends the unhandled
  * sentinel (a map, which the natives decode as false). The replies are READ FROM THE FIXTURE the natives decode.
  */

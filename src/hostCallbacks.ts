@@ -29,7 +29,7 @@ export type HostCallbackHook =
   | 'onElementInteraction'
   | 'onPermissionRequest'
   | 'onValidateInput'
-  // SPEC-571: a `sign_in` press; only a boolean `true` means the app took the user to its sign-in.
+  // a `sign_in` press; only a boolean `true` means the app took the user to its sign-in.
   | 'onSignInRequested'
   | 'onPromoCodeSubmit'
   | 'shouldShowMessage'

@@ -14,7 +14,7 @@ import org.robolectric.annotation.Config
 import java.io.File
 
 /**
- * SPEC-571 (#2864) — the React Native Android bridge half of `onSignInRequested`, through the REAL invoker, the REAL
+ * the React Native Android bridge half of `onSignInRequested`, through the REAL invoker, the REAL
  * pending-callback map and the REAL forwarder:
  *
  *  1. every reply in the shared parse fixture, sent as the JSON a JS host's reply crosses the bridge as, decodes to the

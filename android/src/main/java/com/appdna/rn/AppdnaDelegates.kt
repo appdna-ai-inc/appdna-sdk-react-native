@@ -201,7 +201,7 @@ internal class OnboardingForwarder(
         if (AppdnaVetoDecoder.isUnhandled(reply)) mapOf("status" to InputValidationResult.NOT_IMPLEMENTED_STATUS) else reply
 
     /**
-     * SPEC-571: a `sign_in` press, decoded by core's ONE decoder. No JS handler (the unhandled reply), no reply or a
+     * a `sign_in` press, decoded by core's ONE decoder. No JS handler (the unhandled reply), no reply or a
      * late one (the veto timeout) is false: core then opens the in-flow sign-in step or ends the flow as a dismiss.
      */
     override suspend fun onSignInRequested(flowId: String, stepId: String): Boolean =
