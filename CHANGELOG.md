@@ -13,6 +13,10 @@ the project uses [Semantic Versioning](https://semver.org/).
 - From the native SDKs: a paywall's `plans` section takes `selected_border_width` and `unselected_border_width`. Unset keeps 2 and 1. No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
 - From the native SDKs: a pointed paywall CTA button can have rounded corners (`cta_point_corner_radius`). Unset keeps them sharp. No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
 
+### Changed
+- **Visible change on published onboarding flows:** a headline slider (`slider_style: "headline"`) takes only its track's 4 points of height, 12 below the stop icons, as the console previews it; the row was 24 points (31 dp on Android) tall or more, so the blocks under it move up by about 20 to 25. The thumb is centred on its value at both ends of the track. The touch area stays at least 44 points (48 dp). Other slider styles are unchanged. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
+- **Visible change on published line charts:** a `chart` line with `smooth` on (the default) is one smooth curve through its points. It was drawn flat at every point, so a rising series looked like a staircase. The new curve never passes the values it runs between, and two points draw a straight line. Charts with `smooth: false` and bar charts are unchanged. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
+
 ## [Unreleased]
 
 ### Changed (source-breaking)
