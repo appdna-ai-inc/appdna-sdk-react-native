@@ -153,6 +153,9 @@ the project uses [Semantic Versioning](https://semver.org/).
   a screen you show from it, a React Native `<Modal>` included, stays up. With a thank-you animation the released SDKs sent the response 2.5 s later, and leaving in between
   could lose the response (killing the app; on Android also Back, a tap outside or a theme change). Closing the thank-you early is never reported as a dismissal. A review
   prompt or a feedback form waits until the thank-you has closed, and so do in-app message triggers. No API change.
+- From the native iOS SDK: an Ask to Buy or interrupted purchase that is approved in the moment the SDK starts is reported in the same session
+  (`purchase_completed`, `onPurchaseCompleted`). StoreKit hands an approval to whoever listens at that moment, and the SDK
+  began to listen only after its first subscription check; one that fell in between stayed unfinished and unreported. No API change.
 - From the native iOS SDK: a survey swiped away before Submit is reported (`survey_dismissed`, `onSurveyDismissed`) and no longer stops every
   later survey from showing until the app is relaunched.
 - From the native SDKs: a button gated on an Agreement that holds several consents (`cta_dependencies`) now turns active
