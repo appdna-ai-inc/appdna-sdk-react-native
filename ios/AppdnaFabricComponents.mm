@@ -6,7 +6,7 @@
 
 // Defined in AppdnaScreenSlotView.mm. Codegen's provider calls the same symbol; the only difference
 // is that this call site is not compiled out under RCT_DYNAMIC_FRAMEWORKS.
-Class<RCTComponentViewProtocol> AppdnaScreenSlotViewCls(void);
+extern "C" Class<RCTComponentViewProtocol> AppdnaScreenSlotViewCls(void);
 
 NSDictionary<NSString *, Class> *AppdnaFabricComponents(void)
 {

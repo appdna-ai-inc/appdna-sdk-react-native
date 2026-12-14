@@ -80,6 +80,8 @@ the project uses [Semantic Versioning](https://semver.org/).
 - **iOS: `<AppDNAScreenSlot>` draws on React Native 0.81 and later (Expo 54+).** Their codegen no longer finds a
   component by crawling the package, so the slot drew React's "Unimplemented component: <AppdnaScreenSlotView>" and sent
   no slot events. The package now names it in `codegenConfig.ios.componentProvider`.
+- **iOS: Expo SDK 52 (React Native 0.76) apps link.** The link stopped at "Undefined symbols: _AppdnaScreenSlotViewCls":
+  React Native 0.76 declares that function with C linkage and the package defined it with C++ linkage.
 - Expo: the config plugin no longer adds `ai.appdna.sdk.eventUpload` to `BGTaskSchedulerPermittedIdentifiers`. Nothing in
   this package registers that background task, so the entry did nothing for an app.
 - From the native Android SDK: a paywall CTA section with a `style.container` padding keeps its button's height. The padding was taken out of the button, so a 48 button drew 19 to 28 tall. The section's padding, background and border are now around everything in it (consent line, button, Restore, "No thanks", footer row), as the console draws it, and they no longer cut the button's glow. On iOS that box is still around the button only. An `image` or `spacer` section with a padding keeps its height as well; a small padded picture was not drawn at all. No API change.

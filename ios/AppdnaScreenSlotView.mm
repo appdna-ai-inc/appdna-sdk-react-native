@@ -92,8 +92,10 @@ using namespace facebook::react;
 @end
 
 // The New-Architecture component registry looks this symbol up by the component name to obtain the
-// backing view class.
-Class<RCTComponentViewProtocol> AppdnaScreenSlotViewCls(void)
+// backing view class. C linkage: React Native 0.76's RCTThirdPartyFabricComponentsProvider declares it inside
+// `extern "C"`, and this file is Objective-C++, so without it the definition was a C++-mangled name and the app's link
+// stopped at "Undefined symbols: _AppdnaScreenSlotViewCls".
+extern "C" Class<RCTComponentViewProtocol> AppdnaScreenSlotViewCls(void)
 {
   return AppdnaScreenSlotView.class;
 }
