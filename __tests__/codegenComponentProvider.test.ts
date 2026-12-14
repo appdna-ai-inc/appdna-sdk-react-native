@@ -1,5 +1,5 @@
 /**
- * The screen slot's iOS component is named in `codegenConfig.ios.componentProvider` (#3404).
+ * The screen slot's iOS component is named in `codegenConfig.ios.componentProvider`.
  *
  * React Native 0.81's codegen (Expo 54) no longer finds a third-party Fabric component by crawling the library's
  * `.mm` files: it generated an EMPTY `RCTThirdPartyComponentsProvider`, and `<AppDNAScreenSlot>` drew React's
