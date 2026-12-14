@@ -24,6 +24,9 @@ the project uses [Semantic Versioning](https://semver.org/).
 - **Visible change on published onboarding flows (iOS):** a text style's `text_decoration` (`underline`, `line-through`, or both) is drawn on every surface that takes a text style, as on Android and in the console. Outside a paywall iOS ignored it. No API change.
 - **Visible change on published onboarding flows:** the row with the back control, the progress bar and the nav accessory ends where the console previews it. A bar placed in the row (`progress_placement: "nav_row"`) now starts 60 points from the left edge and ends 16 from the right. It ran from 75 to 24 on iOS and from 84 to 84 on Android, where a skip link, a pill or a step counter also sat 40 further in because room was kept for a close button that was not shown. The row's inset (`dismiss_button_style.inset`, 8 unset) still moves both ends. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding#the-top-bar).
 
+### Fixed
+- From the native SDKs: on Android, an onboarding step with no pinned button scrolls its content to the foot of the screen; long content was cut off above it. **Visible on published flows** with such steps. No API change.
+
 ## [Unreleased]
 
 ### Changed (source-breaking)
