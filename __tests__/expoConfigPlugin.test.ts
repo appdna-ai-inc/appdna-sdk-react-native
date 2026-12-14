@@ -31,13 +31,18 @@ type ExpoConfig = {
   [key: string]: unknown;
 };
 /** What a mod is handed and returns: the file state under `modResults`. */
-type ModConfig<T = unknown> = { modResults: T };
+type ModConfig<T = unknown> = { modResults: T; modRequest?: { projectRoot: string } };
 type Mod = <T>(cfg: ModConfig<T>) => ModConfig<T>;
 /** An Android `gradle.properties` entry, as `withGradleProperties` models it. */
 type GradleProp = { type: string; key: string; value: string };
 /** An AppDelegate file as `withAppDelegate` hands it over. */
 type AppDelegateFile = { contents: string; language: 'objc' | 'objcpp' | 'swift' };
-type PluginProps = { useFrameworks?: string; screenSlot?: string; enablePush?: boolean };
+type PluginProps = {
+  useFrameworks?: string;
+  screenSlot?: string;
+  enablePush?: boolean;
+  deploymentTarget?: string | number;
+};
 
 /** The mods each `withX` queued, in order, so a test can run them against a starting file state. */
 const queued: Array<{ platform: string; mod: Mod }> = [];
@@ -47,6 +52,9 @@ const queue = (platform: string) => (config: ExpoConfig, mod: Mod) => {
   return config;
 };
 
+/** The Xcode project `IOSConfig.XcodeUtils.getPbxproj` finds on disk; undefined = no native project yet. */
+let mockProjectOnDisk: unknown;
+
 jest.mock(
   '@expo/config-plugins',
   () => ({
@@ -55,6 +63,15 @@ jest.mock(
     withEntitlementsPlist: queue('entitlements'),
     withInfoPlist: queue('infoPlist'),
     withAppDelegate: queue('appDelegate'),
+    withXcodeProject: queue('xcode'),
+    IOSConfig: {
+      XcodeUtils: {
+        getPbxproj: () => {
+          if (!mockProjectOnDisk) throw new Error('no ios/ folder');
+          return mockProjectOnDisk;
+        },
+      },
+    },
     // The real guard, reimplemented exactly as Expo's: a name+version keyed record on the config,
     // checked BEFORE the plugin runs. This is the contract the old composition inverted.
     createRunOncePlugin:
@@ -76,7 +93,7 @@ const runMods = <T>(platform: string, initial: T): T => {
   let modResults: T = initial;
   for (const entry of queued) {
     if (entry.platform !== platform) continue;
-    modResults = entry.mod({ modResults }).modResults;
+    modResults = entry.mod({ modResults, modRequest: { projectRoot: '/app' } }).modResults;
   }
   return modResults as T;
 };
@@ -105,6 +122,7 @@ public class AppDelegate: ExpoAppDelegate {
 
 beforeEach(() => {
   queued.length = 0;
+  mockProjectOnDisk = undefined;
 });
 
 describe('the New Architecture', () => {
@@ -140,6 +158,81 @@ describe('the New Architecture', () => {
     const config: ExpoConfig = {};
     withAppDNA(config);
     expect(config.newArchEnabled).toBe(true);
+  });
+});
+
+describe('the iOS deployment target is only ever raised', () => {
+  type Settings = { IPHONEOS_DEPLOYMENT_TARGET?: string; PRODUCT_NAME?: string };
+  /** An Xcode project as the `xcode` package parses it: a project, an app target and a widget, one configuration each. */
+  const project = (app: string | undefined, widget = '17.0', root = app ?? '15.1') => {
+    const configurations: Record<string, unknown> = {
+      R: { isa: 'XCBuildConfiguration', buildSettings: { IPHONEOS_DEPLOYMENT_TARGET: root } as Settings },
+      R_comment: 'Release',
+      A: { isa: 'XCBuildConfiguration', buildSettings: (app ? { IPHONEOS_DEPLOYMENT_TARGET: app } : {}) as Settings },
+      A_comment: 'Release',
+      W: { isa: 'XCBuildConfiguration', buildSettings: { IPHONEOS_DEPLOYMENT_TARGET: widget } as Settings },
+    };
+    const list = (value: string) => ({ isa: 'XCConfigurationList', buildConfigurations: [{ value, comment: 'Release' }] });
+    return {
+      configurations,
+      pbxXCBuildConfigurationSection: () => configurations,
+      pbxXCConfigurationList: () => ({ LR: list('R'), LA: list('A'), LW: list('W'), LA_comment: 'x' }),
+      pbxNativeTargetSection: () => ({
+        TW: { productType: '"com.apple.product-type.app-extension"', buildConfigurationList: 'LW' },
+        TA: { productType: '"com.apple.product-type.application"', buildConfigurationList: 'LA' },
+        TA_comment: 'app',
+      }),
+      getFirstProject: () => ({ firstProject: { buildConfigurationList: 'LR' } }),
+    };
+  };
+  const targetOf = (p: ReturnType<typeof project>, id: string) =>
+    (p.configurations[id] as { buildSettings: Settings }).buildSettings.IPHONEOS_DEPLOYMENT_TARGET;
+
+  /** What the pods and the app target end up with. */
+  const prebuild = (p: ReturnType<typeof project>, props?: PluginProps, properties: Record<string, string> = {}) => {
+    mockProjectOnDisk = p;
+    withAppDNA({}, props);
+    const pods = runMods<Record<string, string>>('podfile', properties)['ios.deploymentTarget'];
+    runMods('xcode', p);
+    return { pods, project: targetOf(p, 'R'), app: targetOf(p, 'A'), widget: targetOf(p, 'W') };
+  };
+
+  it.each([
+    ['Expo 52 to 55 (15.1): both are raised to 16.0', '15.1', undefined, '16.0'],
+    ['Expo 56 and later (16.4): kept, not lowered', '16.4', undefined, '16.4'],
+    ['an option below what Expo needs does not lower it', '16.4', { deploymentTarget: '16.0' }, '16.4'],
+    ['an option above it is used for both', '16.4', { deploymentTarget: '17.0' }, '17.0'],
+    ['versions compare as numbers: 16.10 is above 16.4', '16.10', { deploymentTarget: '16.4' }, '16.10'],
+    ['a number is accepted', '15.1', { deploymentTarget: 17 }, '17'],
+  ])('%s', (_name, template, props, expected) => {
+    expect(prebuild(project(template), props)).toEqual({ pods: expected, project: expected, app: expected, widget: '17.0' });
+  });
+
+  it('keeps a higher value another plugin already wrote for the pods', () => {
+    expect(prebuild(project('15.1'), undefined, { 'ios.deploymentTarget': '17.2' }).pods).toBe('17.2');
+  });
+
+  it("does not raise the pods to a widget's target", () => {
+    expect(prebuild(project('15.1', '18.0')).pods).toBe('16.0');
+  });
+
+  it("reads the project's target when the app target has none of its own", () => {
+    expect(prebuild(project(undefined, '17.0', '16.4')).pods).toBe('16.4');
+  });
+
+  it('uses 16.0 and says why when the option is lower', () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    try {
+      expect(prebuild(project('15.1'), { deploymentTarget: '15.5', screenSlot: 'skip' })).toMatchObject({ pods: '16.0', app: '16.0' });
+      expect(warn).toHaveBeenCalledTimes(1);
+      expect(warn.mock.calls[0][0]).toContain('"15.5" is below iOS 16.0');
+    } finally {
+      warn.mockRestore();
+    }
+  });
+
+  it('refuses an option that is not a version', () => {
+    expect(() => withAppDNA({}, { deploymentTarget: 'latest' })).toThrow('must be an iOS version such as "16.0"');
   });
 });
 

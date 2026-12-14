@@ -20,8 +20,10 @@
  * manifest-merge for any app declaring its own — which is why the wrapper's manifest is empty.
  *
  * **iOS: four things**, none of which Expo's defaults give you:
- *   1. `deploymentTarget → 16.0`. The core pod requires it (`AppDNASDK.podspec:15`); Expo 52
- *      defaults to 15.1, and CocoaPods resolves the floor, so the build fails at `pod install`.
+ *   1. A deployment target of at least 16.0, for the pods AND the app target. The core pod requires
+ *      it; Expo 52 to 55 default to 15.1, so `pod install` fails without the first, and a Swift file
+ *      in the app that imports the SDK does not compile without the second. The plugin only ever
+ *      RAISES a target: Expo 56 and later need 16.4 themselves, and lowering that fails `pod install`.
  *   2. Frameworks, not static libraries. The SDK depends on FirebaseFirestore, and pods built as
  *      static libraries (Expo's default, no `use_frameworks!`) cannot build it: `pod install` refuses
  *      a Swift Firebase pod whose dependency defines no modules, and the modular-header workarounds
@@ -64,12 +66,67 @@ const {
   withEntitlementsPlist,
   withInfoPlist,
   withAppDelegate,
+  withXcodeProject,
+  IOSConfig,
   createRunOncePlugin,
 } = require('@expo/config-plugins');
 
 const pkg = require('./package.json');
 
-const DEFAULT_DEPLOYMENT_TARGET = '16.0';
+/** The lowest iOS version the SDK compiles for. */
+const MIN_DEPLOYMENT_TARGET = '16.0';
+
+/** Numeric compare of two iOS versions: '16.10' is above '16.4'. */
+const compareVersions = (a, b) => {
+  const [x, y] = [a, b].map((v) => v.split('.').map(Number));
+  for (let i = 0; i < Math.max(x.length, y.length); i += 1) {
+    const diff = (x[i] ?? 0) - (y[i] ?? 0);
+    if (diff !== 0) return diff;
+  }
+  return 0;
+};
+
+/** A version as written in a plugin option, a properties file or an Xcode project; undefined when it is not one. */
+const toVersion = (raw) => {
+  const text = String(raw ?? '').replace(/"/g, '').trim();
+  return /^\d+(\.\d+)*$/.test(text) ? text : undefined;
+};
+
+const highestVersion = (...raw) =>
+  raw.map(toVersion).filter(Boolean).reduce((a, b) => (compareVersions(a, b) >= 0 ? a : b));
+
+/** The app's `deploymentTarget` option. Below the SDK's minimum it is not used, and the prebuild says why. */
+const readDeploymentTargetOption = (option) => {
+  if (option === undefined || option === null) return MIN_DEPLOYMENT_TARGET;
+  const version = toVersion(option);
+  if (!version) {
+    throw new Error(
+      `[@appdna-ai/react-native-sdk] deploymentTarget must be an iOS version such as "16.0", not ${JSON.stringify(option)}.`,
+    );
+  }
+  if (compareVersions(version, MIN_DEPLOYMENT_TARGET) < 0) {
+    console.warn(
+      `[@appdna-ai/react-native-sdk] deploymentTarget "${version}" is below iOS ${MIN_DEPLOYMENT_TARGET}, the lowest version ` +
+        `the AppDNA iOS SDK compiles for, so it is not used. Set ${MIN_DEPLOYMENT_TARGET} or higher, or remove the option.`,
+    );
+  }
+  return version;
+};
+
+/** The deployment targets of the app target itself, else the project's. Extensions and widgets may differ. */
+const appDeploymentTargets = (project) => {
+  const configurations = project.pbxXCBuildConfigurationSection();
+  const lists = project.pbxXCConfigurationList();
+  const ofList = (id) =>
+    (lists[id]?.buildConfigurations ?? [])
+      .map(({ value }) => configurations[value]?.buildSettings?.IPHONEOS_DEPLOYMENT_TARGET)
+      .filter(Boolean);
+  const apps = Object.values(project.pbxNativeTargetSection()).filter(
+    (t) => String(t?.productType ?? '').replace(/"/g, '') === 'com.apple.product-type.application',
+  );
+  const own = apps.flatMap((t) => ofList(t.buildConfigurationList));
+  return own.length > 0 ? own : ofList(project.getFirstProject().firstProject.buildConfigurationList);
+};
 
 const FABRIC_IMPORT = '#import <appdna_sdk_react_native/AppdnaFabricComponents.h>';
 
@@ -121,7 +178,7 @@ const setGradleProperty = (properties, key, value) => {
 
 /** @type {(cfg: any, props?: any) => any} */
 const withAppDNA = (config, props = {}) => {
-  const deploymentTarget = props.deploymentTarget ?? DEFAULT_DEPLOYMENT_TARGET;
+  const wantedTarget = readDeploymentTargetOption(props.deploymentTarget);
   const enablePush = props.enablePush ?? false;
   const useFrameworks = props.useFrameworks ?? 'dynamic';
   const screenSlot = props.screenSlot ?? 'auto';
@@ -134,7 +191,19 @@ const withAppDNA = (config, props = {}) => {
   // reads. Expo's template Podfile derives `ENV['RCT_NEW_ARCH_ENABLED']` from `newArchEnabled`, so
   // this — not a hand-set env var — is how the pod install gets it.
   config = withPodfileProperties(config, (cfg) => {
-    cfg.modResults['ios.deploymentTarget'] = deploymentTarget;
+    // Only ever raised. The app target says what the template needs: Expo 56+ has 16.4 there, and no entry in this file.
+    let current = [];
+    try {
+      current = appDeploymentTargets(IOSConfig.XcodeUtils.getPbxproj(cfg.modRequest.projectRoot));
+    } catch {
+      // No native project on disk (`expo config --type introspect`): nothing to keep above the minimum.
+    }
+    cfg.modResults['ios.deploymentTarget'] = highestVersion(
+      MIN_DEPLOYMENT_TARGET,
+      wantedTarget,
+      cfg.modResults['ios.deploymentTarget'],
+      ...current,
+    );
     // Frameworks either way: pods built as static libraries cannot build AppDNASDK's Firebase graph.
     // `dynamic` by default because example/ios/Podfile uses it, so the default is the linkage the
     // example builds and tests. `static` frameworks also install and build AppDNASDK with CocoaPods
@@ -142,6 +211,20 @@ const withAppDNA = (config, props = {}) => {
     // (recorded in example/ios/Podfile).
     cfg.modResults['ios.useFrameworks'] = useFrameworks;
     cfg.modResults.newArchEnabled = 'true';
+    return cfg;
+  });
+
+  // (1) again, for the Xcode project. The Podfile property reaches the pods only; with the app target still lower, a Swift
+  // file in the app that imports the SDK stops the build: "compiling for iOS 15.1, but module 'appdna_sdk_react_native'
+  // has a minimum deployment target of iOS 16.0".
+  config = withXcodeProject(config, (cfg) => {
+    const target = highestVersion(MIN_DEPLOYMENT_TARGET, wantedTarget);
+    for (const { buildSettings } of Object.values(cfg.modResults.pbxXCBuildConfigurationSection())) {
+      const current = toVersion(buildSettings?.IPHONEOS_DEPLOYMENT_TARGET);
+      if (current && compareVersions(current, target) < 0) {
+        buildSettings.IPHONEOS_DEPLOYMENT_TARGET = target;
+      }
+    }
     return cfg;
   });
 

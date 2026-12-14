@@ -66,6 +66,11 @@ the project uses [Semantic Versioning](https://semver.org/).
   [installation](https://docs.appdna.ai/sdks/react-native/installation#optional-upload-events-in-the-background-on-ios).
 - **Expo: the config plugin loads.** `expo prebuild` stopped with "Unable to resolve a valid config plugin for
   @appdna-ai/react-native-sdk", because the package shipped `app.plugin.js` without listing it in its `exports`.
+- **Expo: the config plugin only raises the iOS deployment target.** It wrote 16.0 even where Expo needs more, so
+  `pod install` failed on Expo SDK 56 and newer ("required a higher minimum deployment target"). It now uses the highest
+  of what the project has, 16.0 and your `deploymentTarget` option, for the pods and for the app target. Before, the app
+  target stayed at 15.1 on Expo SDK 52 to 55, where a Swift file that imports the SDK does not compile. An option below
+  16.0 is not used, and the prebuild says so.
 - Expo: the config plugin no longer adds `ai.appdna.sdk.eventUpload` to `BGTaskSchedulerPermittedIdentifiers`. Nothing in
   this package registers that background task, so the entry did nothing for an app.
 - From the native Android SDK: a paywall CTA section with a `style.container` padding keeps its button's height. The padding was taken out of the button, so a 48 button drew 19 to 28 tall. The section's padding, background and border are now around everything in it (consent line, button, Restore, "No thanks", footer row), as the console draws it, and they no longer cut the button's glow. On iOS that box is still around the button only. An `image` or `spacer` section with a padding keeps its height as well; a small padded picture was not drawn at all. No API change.
