@@ -67,6 +67,7 @@ const {
   withInfoPlist,
   withAppDelegate,
   withXcodeProject,
+  withPodfile,
   IOSConfig,
   createRunOncePlugin,
 } = require('@expo/config-plugins');
@@ -94,6 +95,68 @@ const toVersion = (raw) => {
 
 const highestVersion = (...raw) =>
   raw.map(toVersion).filter(Boolean).reduce((a, b) => (compareVersions(a, b) >= 0 ? a : b));
+
+const POD_TARGETS_BEGIN = '# >>> @appdna-ai/react-native-sdk: pod deployment targets';
+const POD_TARGETS_END = '# <<< @appdna-ai/react-native-sdk: pod deployment targets';
+
+/**
+ * The Ruby that raises every pod target below the app's deployment target. Xcode 27 refuses a target below iOS 15.0
+ * ("The iOS Simulator deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 11.0, but the range of supported
+ * deployment target versions is 15.0 to 27.2.x"), and the SDK's dependencies carry resource-bundle targets declared
+ * at 9.0 to 14.0 (gRPC, BoringSSL-GRPC, leveldb, abseil, nanopb, GoogleUtilities, lottie-ios, RiveRuntime). It only
+ * RAISES: a pod at or above the app's target, or one with no target of its own, is left as it is.
+ * The target is Podfile.properties.json's `ios.deploymentTarget` (Expo's template reads it into `podfile_properties`),
+ * else `fallback`.
+ *
+ * @param {string} fallback
+ */
+const podTargetsSnippet = (fallback, indent = '  ') =>
+  [
+    `${POD_TARGETS_BEGIN}`,
+    `  appdna_target = ((podfile_properties rescue nil) || {})['ios.deploymentTarget'] || '${fallback}'`,
+    '  installer.pods_project.targets.each do |appdna_pod|',
+    '    appdna_pod.build_configurations.each do |appdna_config|',
+    "      appdna_current = appdna_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET']",
+    '      next if appdna_current.nil? || appdna_current.to_s.empty?',
+    '      if (Gem::Version.new(appdna_current.to_s) rescue nil)&.<(Gem::Version.new(appdna_target.to_s))',
+    "        appdna_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = appdna_target.to_s",
+    '      end',
+    '    end',
+    '  end',
+    `${POD_TARGETS_END}`,
+  ]
+    .map((line) => indent + line.replace(/^  /, ''))
+    .join('\n');
+
+/**
+ * Put the pod-target raise into the Podfile's `post_install`. CocoaPods allows ONE post_install hook, and Expo's
+ * template (or the app, or another plugin) usually has it, so the snippet goes at the top of that block; with none,
+ * a block is added. Idempotent: a re-run replaces its own earlier snippet, so a repeated prebuild leaves one copy.
+ *
+ * @param {string} contents
+ * @param {string} fallback
+ * @returns {string}
+ */
+const addPodTargetRaise = (contents, fallback) => {
+  const begin = contents.indexOf(POD_TARGETS_BEGIN);
+  if (begin !== -1) {
+    const lineStart = contents.lastIndexOf('\n', begin) + 1;
+    const snippet = podTargetsSnippet(fallback, contents.slice(lineStart, begin));
+    const end = contents.indexOf(POD_TARGETS_END, begin);
+    if (end !== -1) {
+      const lineEnd = contents.indexOf('\n', end);
+      return contents.slice(0, lineStart) + snippet + (lineEnd === -1 ? '' : contents.slice(lineEnd));
+    }
+  }
+  const hook = /^([ \t]*)post_install\s+do\s*\|\s*(\w+)\s*\|[^\n]*\n/m.exec(contents);
+  if (hook) {
+    const at = hook.index + hook[0].length;
+    const snippet = podTargetsSnippet(fallback, `${hook[1]}  `);
+    const body = hook[2] === 'installer' ? snippet : snippet.replace(/installer\./g, `${hook[2]}.`);
+    return contents.slice(0, at) + body + '\n' + contents.slice(at);
+  }
+  return `${contents.replace(/\n*$/, '\n')}\npost_install do |installer|\n${podTargetsSnippet(fallback)}\nend\n`;
+};
 
 /** The app's `deploymentTarget` option. Below the SDK's minimum it is not used, and the prebuild says why. */
 const readDeploymentTargetOption = (option) => {
@@ -228,6 +291,16 @@ const withAppDNA = (config, props = {}) => {
     return cfg;
   });
 
+  // (1) a third time, for the pods' own targets. Raising the Podfile's platform does not move a pod that declares
+  // its own, lower target, and Xcode 27 refuses one below iOS 15.0. See `podTargetsSnippet`.
+  config = withPodfile(config, (cfg) => {
+    cfg.modResults.contents = addPodTargetRaise(
+      cfg.modResults.contents,
+      highestVersion(MIN_DEPLOYMENT_TARGET, wantedTarget),
+    );
+    return cfg;
+  });
+
   // New Arch on Android. Expo SDK 52 defaults this to false; the TurboModule's event emitters only
   // exist under the New Architecture, so without this every SDK callback is dead.
   config = withGradleProperties(config, (cfg) => {
@@ -333,3 +406,4 @@ module.exports = createRunOncePlugin(withAppDNA, pkg.name, pkg.version);
 // Exported for the plugin's own test suite, which drives the real mods through fake Expo runners.
 module.exports.withAppDNA = withAppDNA;
 module.exports.addFabricRegistration = addFabricRegistration;
+module.exports.addPodTargetRaise = addPodTargetRaise;

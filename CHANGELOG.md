@@ -71,6 +71,12 @@ the project uses [Semantic Versioning](https://semver.org/).
   of what the project has, 16.0 and your `deploymentTarget` option, for the pods and for the app target. Before, the app
   target stayed at 15.1 on Expo SDK 52 to 55, where a Swift file that imports the SDK does not compile. An option below
   16.0 is not used, and the prebuild says so.
+- **Xcode 27: iOS apps with the SDK build.** Xcode 27 refuses a pod target below iOS 15.0 ("The iOS Simulator
+  deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 11.0, but the range of supported deployment target versions
+  is 15.0 to 27.2.x"), and some of the SDK's pods (gRPC, BoringSSL-GRPC, leveldb, abseil, nanopb, GoogleUtilities,
+  lottie-ios, RiveRuntime) declare 9.0 to 14.0. With Expo, the config plugin now raises every pod below your app's
+  deployment target in the Podfile's `post_install`; it never lowers one. A bare app whose React Native does not do this
+  itself (0.79 does not, 0.89 does) adds the snippet from the installation page.
 - Expo: the config plugin no longer adds `ai.appdna.sdk.eventUpload` to `BGTaskSchedulerPermittedIdentifiers`. Nothing in
   this package registers that background task, so the entry did nothing for an app.
 - From the native Android SDK: a paywall CTA section with a `style.container` padding keeps its button's height. The padding was taken out of the button, so a 48 button drew 19 to 28 tall. The section's padding, background and border are now around everything in it (consent line, button, Restore, "No thanks", footer row), as the console draws it, and they no longer cut the button's glow. On iOS that box is still around the button only. An `image` or `spacer` section with a padding keeps its height as well; a small padded picture was not drawn at all. No API change.

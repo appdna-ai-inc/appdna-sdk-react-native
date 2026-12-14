@@ -64,6 +64,7 @@ jest.mock(
     withInfoPlist: queue('infoPlist'),
     withAppDelegate: queue('appDelegate'),
     withXcodeProject: queue('xcode'),
+    withPodfile: queue('podfileRuby'),
     IOSConfig: {
       XcodeUtils: {
         getPbxproj: () => {
@@ -233,6 +234,94 @@ describe('the iOS deployment target is only ever raised', () => {
 
   it('refuses an option that is not a version', () => {
     expect(() => withAppDNA({}, { deploymentTarget: 'latest' })).toThrow('must be an iOS version such as "16.0"');
+  });
+});
+
+describe("the pods' own deployment targets (Xcode 27)", () => {
+  // Xcode 27 refuses a target below iOS 15.0: "The iOS Simulator deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to
+  // 11.0, but the range of supported deployment target versions is 15.0 to 27.2.x". The SDK's Firestore graph brings
+  // resource-bundle targets at 9.0 to 14.0, and the Podfile's platform does not move them: Expo 52, 54 and 56 apps and a
+  // bare React Native 0.79 app did not build, measured on Xcode 27.2.
+  const { addPodTargetRaise } = require('../app.plugin.js') as { addPodTargetRaise: (c: string, t: string) => string };
+
+  /** Expo's template Podfile, cut to the parts the mod reads: the properties local and the one post_install hook. */
+  const EXPO_PODFILE = `podfile_properties = JSON.parse(File.read(File.join(__dir__, 'Podfile.properties.json'))) rescue {}
+platform :ios, podfile_properties['ios.deploymentTarget'] || '15.1'
+
+target 'Probe' do
+  use_expo_modules!
+
+  post_install do |installer|
+    react_native_post_install(installer, config[:reactNativePath])
+  end
+end
+`;
+  const prebuildPodfile = (contents: string, props?: PluginProps) => {
+    withAppDNA({}, props);
+    return runMods<{ contents: string }>('podfileRuby', { contents }).contents;
+  };
+  const hooks = (podfile: string) => (podfile.match(/^\s*post_install\b/gm) ?? []).length;
+
+  it("goes into the template's own post_install, which keeps what it had", () => {
+    const podfile = prebuildPodfile(EXPO_PODFILE);
+    expect(hooks(podfile)).toBe(1); // CocoaPods refuses a second post_install
+    expect(podfile).toContain('react_native_post_install(installer, config[:reactNativePath])');
+    expect(podfile.indexOf('>>> @appdna-ai/react-native-sdk')).toBeGreaterThan(podfile.indexOf('post_install do |installer|'));
+  });
+
+  it('is idempotent: a second prebuild leaves one copy', () => {
+    const once = prebuildPodfile(EXPO_PODFILE);
+    queued.length = 0;
+    expect(prebuildPodfile(once)).toBe(once);
+  });
+
+  it('adds a post_install when the Podfile has none', () => {
+    const podfile = prebuildPodfile("platform :ios, '16.0'\ntarget 'Probe' do\nend\n");
+    expect(hooks(podfile)).toBe(1);
+    expect(podfile).toMatch(/post_install do \|installer\|\n\s*# >>> @appdna-ai[\s\S]*# <<< @appdna-ai[^\n]*\nend\n$/);
+  });
+
+  it("uses the hook's own block variable", () => {
+    const podfile = addPodTargetRaise("post_install do |pi|\n  pi.pods_project.save\nend\n", '16.0');
+    expect(podfile).toContain('pi.pods_project.targets.each');
+    expect(podfile).not.toContain('installer.');
+  });
+
+  /** Runs the generated Ruby against fake pods and returns each pod's target afterwards. */
+  const raise = (targets: Record<string, string | null>, properties: Record<string, string> | null, fallback = '16.0') => {
+    const podfile = addPodTargetRaise('post_install do |installer|\nend\n', fallback);
+    const snippet = podfile.slice(podfile.indexOf('# >>>'), podfile.lastIndexOf('# <<<'));
+    const ruby = `
+require 'json'
+Config = Struct.new(:build_settings)
+Pod = Struct.new(:name, :build_configurations)
+Project = Struct.new(:targets)
+Installer = Struct.new(:pods_project)
+def run(installer${properties ? ', podfile_properties' : ''})
+${snippet}
+end
+pods = JSON.parse(ARGV[0]).map { |n, t| Pod.new(n, [Config.new(t.nil? ? {} : { 'IPHONEOS_DEPLOYMENT_TARGET' => t })]) }
+run(Installer.new(Project.new(pods))${properties ? ', JSON.parse(ARGV[1])' : ''})
+puts JSON.generate(pods.map { |p| [p.name, p.build_configurations[0].build_settings['IPHONEOS_DEPLOYMENT_TARGET']] }.to_h)
+`;
+    const out = execFileSync('ruby', ['-e', ruby, JSON.stringify(targets), JSON.stringify(properties ?? {})], { encoding: 'utf8' });
+    return JSON.parse(out) as Record<string, string | null>;
+  };
+
+  it("raises only the pods below the app's target, and never lowers one", () => {
+    expect(
+      raise({ 'gRPC-Core-grpc': '11.0', 'lottie-ios-LottiePrivacyInfo': '13.0', exact: '16.4', higher: '17.0', inherits: null }, {
+        'ios.deploymentTarget': '16.4',
+      }),
+    ).toEqual({ 'gRPC-Core-grpc': '16.4', 'lottie-ios-LottiePrivacyInfo': '16.4', exact: '16.4', higher: '17.0', inherits: null });
+  });
+
+  it('compares versions as numbers: 16.10 is above 16.4', () => {
+    expect(raise({ a: '16.4', b: '16.10' }, { 'ios.deploymentTarget': '16.10' })).toEqual({ a: '16.10', b: '16.10' });
+  });
+
+  it("falls back to the plugin's target when the Podfile has no properties", () => {
+    expect(raise({ a: '9.0', b: '16.0' }, null, '16.0')).toEqual({ a: '16.0', b: '16.0' });
   });
 });
 
