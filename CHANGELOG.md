@@ -148,8 +148,9 @@ the project uses [Semantic Versioning](https://semver.org/).
 - From the native SDKs: a purchase made on a paywall shown inside a running experiment is sent to the AppDNA server
   with its `experiment_id` (either bucket) as well as its `paywall_id`, so the subscription is attributed to both. No
   API change.
-- From the native SDKs: a survey's response is sent, `survey_completed` is tracked and `onSurveyCompleted` is called at Submit, while the
-  thank-you is on screen, once. With a thank-you animation the released SDKs did this 2.5 s later, and leaving in between
+- From the native SDKs: a survey's response is sent and `survey_completed` is tracked at Submit, while the thank-you is
+  on screen, once. `onSurveyCompleted` is called at Submit on Android, and on iOS once the survey has left the screen, so
+  a screen you show from it, a React Native `<Modal>` included, stays up. With a thank-you animation the released SDKs sent the response 2.5 s later, and leaving in between
   could lose the response (killing the app; on Android also Back, a tap outside or a theme change). Closing the thank-you early is never reported as a dismissal. A review
   prompt or a feedback form waits until the thank-you has closed, and so do in-app message triggers. No API change.
 - From the native iOS SDK: a survey swiped away before Submit is reported (`survey_dismissed`, `onSurveyDismissed`) and no longer stops every
