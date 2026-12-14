@@ -14,7 +14,9 @@ the project uses [Semantic Versioning](https://semver.org/).
 - From the native SDKs: a pointed paywall CTA button can have rounded corners (`cta_point_corner_radius`). Unset keeps them sharp. No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
 - From the native SDKs: a `speech_bubble` block takes `field_config.bubble_corner_radius`. Unset keeps 16. No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
 - From the native SDKs: an onboarding step takes `center_zone_fill`: its centre blocks are centred between the top blocks and the pinned button. Unset keeps them 32 under the top blocks. No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
-- From the native SDKs: `back_button_style.icon_stroke_width` sets the line thickness of the onboarding back arrow or chevron. Unset keeps today's drawing. No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
+- From the native SDKs: `back_button_style.icon_stroke_width` and `icon_width` set the line thickness and the width of the onboarding back arrow or chevron. Unset keeps today's drawing. No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
+- From the native SDKs: a `speech_bubble` block takes `field_config.bubble_line_height`, `bubble_padding_vertical` and `bubble_padding_horizontal`. Unset keeps today's drawing. No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
+- From the native SDKs: a block's dashed border takes `block_style.border_dash_length` and `border_dash_gap`. Unset keeps 8 and 4. No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
 
 ### Changed
 - **Visible change on published onboarding flows:** a headline slider (`slider_style: "headline"`) takes only its track's 4 points of height, 12 below the stop icons, as the console previews it; the row was 24 points (31 dp on Android) tall or more, so the blocks under it move up by about 20 to 25. The thumb is centred on its value at both ends of the track. The touch area stays at least 44 points (48 dp). Other slider styles are unchanged. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
@@ -24,6 +26,9 @@ the project uses [Semantic Versioning](https://semver.org/).
 - **Visible change on published onboarding flows (iOS):** a text style's `text_decoration` (`underline`, `line-through`, or both) is drawn on every surface that takes a text style, as on Android and in the console. Outside a paywall iOS ignored it. No API change.
 - **Visible change on published onboarding flows:** the row with the back control, the progress bar and the nav accessory ends where the console previews it. A bar placed in the row (`progress_placement: "nav_row"`) now starts 60 points from the left edge and ends 16 from the right. It ran from 75 to 24 on iOS and from 84 to 84 on Android, where a skip link, a pill or a step counter also sat 40 further in because room was kept for a close button that was not shown. The row's inset (`dismiss_button_style.inset`, 8 unset) still moves both ends. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding#the-top-bar).
 - From the native SDKs: on Android, an onboarding step's content starts 16 under the top bar on a flow published under the newest placement rules (`placement_rules: 3`), as on iOS. Flows published before keep their place until they are published again. No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
+
+### Fixed
+- From the native SDKs: on Android, an onboarding step with no pinned button scrolls its content to the foot of the screen; long content was cut off above it. **Visible on published flows** with such steps. No API change.
 
 ## [Unreleased]
 
