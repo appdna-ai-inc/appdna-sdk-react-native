@@ -83,6 +83,11 @@
     "jsSrcsDir": "src",
     "android": {
       "javaPackageName": "com.appdna.rn"
+    },
+    "ios": {
+      "componentProvider": {
+        "AppdnaScreenSlotView": "AppdnaScreenSlotView"
+      }
     }
   },
   "react-native-builder-bob": {
