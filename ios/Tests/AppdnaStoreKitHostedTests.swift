@@ -409,7 +409,10 @@ final class AppdnaStoreKitHostedTests: XCTestCase {
                                     "SKTestSession produced no Ask-to-Buy transaction")
         try session.approveAskToBuyTransaction(identifier: pending.identifier)
         let delivered = await waitUntil(45) { self.recorder.count("ai.appdna.test.lifetime") >= 1 }
-        XCTAssertTrue(delivered, "the approved purchase reaches onPurchaseCompleted")
+        // Who lost it: pending or unfinished in the store = our listener missed it; in neither list = the test store dropped it.
+        let held = session.allTransactions().map { "\($0.productIdentifier) \($0.identifier) pending=\($0.pendingAskToBuyConfirmation)" }
+        let left = await unfinished("ai.appdna.test.lifetime")
+        XCTAssertTrue(delivered, "the approved purchase reaches onPurchaseCompleted (session: \(held); unfinished: \(left); SDK queue: \(storedQueue()))")
         let finished = await waitUntil { await self.unfinished("ai.appdna.test.lifetime").isEmpty }
         XCTAssertTrue(finished, "…then it is finished")
         try? await Task.sleep(nanoseconds: 1_000_000_000)
