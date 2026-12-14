@@ -14,6 +14,7 @@
       "import": "./lib/module/index.js",
       "require": "./lib/commonjs/index.js"
     },
+    "./app.plugin.js": "./app.plugin.js",
     "./package.json": "./package.json"
   },
   "files": [
@@ -36,10 +37,11 @@
     "!android/src/androidTest"
   ],
   "scripts": {
-    "build": "bob build",
+    "build": "bob build && node scripts/generate-view-config.js",
+    "check:built": "node scripts/check-built-package.js",
     "typecheck": "tsc --noEmit",
     "test": "jest",
-    "prepack": "bob build"
+    "prepack": "bob build && node scripts/generate-view-config.js"
   },
   "keywords": [
     "react-native",

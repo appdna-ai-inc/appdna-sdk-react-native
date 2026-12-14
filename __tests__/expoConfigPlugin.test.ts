@@ -16,6 +16,10 @@
  *     contract was inverted: listing the plugin twice applied every mod twice.
  */
 
+import { execFileSync } from 'child_process';
+import * as fs from 'fs';
+import * as path from 'path';
+
 /**
  * The Expo shapes this suite needs. Partial and open, because an Expo config carries far more than
  * the plugin touches — but every field a case asserts on is named, so renaming one is a compile
@@ -247,6 +251,26 @@ describe('push', () => {
     );
     const infoPlist = runMods<Record<string, string[]>>('infoPlist', {});
     expect(infoPlist.UIBackgroundModes).toContain('remote-notification');
-    expect(infoPlist.BGTaskSchedulerPermittedIdentifiers).toContain('ai.appdna.sdk.eventUpload');
+  });
+});
+
+describe('what Expo resolves', () => {
+  it('can load the plugin through the package name', () => {
+    // Node answers `<package>/app.plugin.js` from the `exports` map alone: the file was shipped and not listed, so
+    // `expo prebuild` stopped with "Unable to resolve a valid config plugin". Plain Node, not this runner's resolver.
+    const root = path.resolve(__dirname, '..');
+    const out = execFileSync(
+      process.execPath,
+      ['-p', "require.resolve('@appdna-ai/react-native-sdk/app.plugin.js')"],
+      { cwd: root, encoding: 'utf8' },
+    );
+    expect(out.trim()).toBe(path.join(fs.realpathSync(root), 'app.plugin.js'));
+  });
+});
+
+describe('background upload', () => {
+  it('does not list the task identifier: nothing here registers it', () => {
+    withAppDNA({}, { enablePush: true });
+    expect(runMods<Record<string, string[]>>('infoPlist', {}).BGTaskSchedulerPermittedIdentifiers).toBeUndefined();
   });
 });
