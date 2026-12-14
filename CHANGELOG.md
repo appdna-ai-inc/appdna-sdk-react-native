@@ -82,6 +82,9 @@ the project uses [Semantic Versioning](https://semver.org/).
   no slot events. The package now names it in `codegenConfig.ios.componentProvider`.
 - **iOS: Expo SDK 52 (React Native 0.76) apps link.** The link stopped at "Undefined symbols: _AppdnaScreenSlotViewCls":
   React Native 0.76 declares that function with C linkage and the package defined it with C++ linkage.
+- **iOS: Expo SDK 56 apps compile.** Expo 56 builds the package's pod as a static library, where the generated Swift
+  header is not reachable as `<appdna_sdk_react_native/appdna_sdk_react_native-Swift.h>` ("file not found"). The
+  package now falls back to the quoted form when the framework form is not there.
 - Expo: the config plugin no longer adds `ai.appdna.sdk.eventUpload` to `BGTaskSchedulerPermittedIdentifiers`. Nothing in
   this package registers that background task, so the entry did nothing for an app.
 - From the native Android SDK: a paywall CTA section with a `style.container` padding keeps its button's height. The padding was taken out of the button, so a 48 button drew 19 to 28 tall. The section's padding, background and border are now around everything in it (consent line, button, Restore, "No thanks", footer row), as the console draws it, and they no longer cut the button's glow. On iOS that box is still around the button only. An `image` or `spacer` section with a padding keeps its height as well; a small padded picture was not drawn at all. No API change.

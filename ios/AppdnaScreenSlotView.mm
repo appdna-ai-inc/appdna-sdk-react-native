@@ -29,7 +29,13 @@
 // the published package compiles the iOS SDK into this module, the header also declares the SDK's notification
 // classes (UNUserNotificationCenterDelegate, UNNotificationServiceExtension), so import their framework first.
 #import <UserNotifications/UserNotifications.h>
+// Built as a framework (use_frameworks!) the header is in the framework's Headers; built as a static library (Expo
+// SDK 56 builds this pod as one) it is only in the target's own DerivedSources, which the quoted form finds.
+#if __has_include(<appdna_sdk_react_native/appdna_sdk_react_native-Swift.h>)
 #import <appdna_sdk_react_native/appdna_sdk_react_native-Swift.h>
+#else
+#import "appdna_sdk_react_native-Swift.h"
+#endif
 
 using namespace facebook::react;
 
