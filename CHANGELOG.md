@@ -4,6 +4,13 @@ All notable changes to the AppDNA React Native SDK are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+- From the native Android SDK: on Android, RevenueCat's Test Store purchase dialog (and any provider dialog that
+  `react-native-purchases` or another provider shows on your app's Activity) appears over an AppDNA paywall. It was drawn
+  under the paywall, which stayed on "Processing..." until it was closed. No API change.
+
 ## [1.0.32] — 2026-12-15
 
 ### Changed (source-breaking)
