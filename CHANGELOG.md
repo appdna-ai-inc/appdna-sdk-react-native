@@ -4,6 +4,12 @@ All notable changes to the AppDNA React Native SDK are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+- From the native SDKs: a paywall legal line's `[label](appdna://restore)` link runs Restore Purchases when tapped (it
+  opened as an address, which restored nothing). No API change.
+
 ## [1.0.32] — 2026-12-15
 
 ### Changed (source-breaking)
