@@ -4,6 +4,15 @@ All notable changes to the AppDNA React Native SDK are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- From the native SDKs: **a pending purchase never shows the paywall's failure banner.** A paywall purchase that ends
+  pending (Ask to Buy on iOS, a Google Play `PENDING` purchase such as a slow payment method) has not failed: it completes
+  later through `onPurchaseCompleted`. It no longer runs `post_purchase.on_failure` even when one is authored. The
+  paywall stays open with its button enabled; `purchase_pending` and `onPaywallPurchaseFailed` with `errorType`
+  `pending` are unchanged. No API change.
+
 ## [1.0.32] — 2026-12-15
 
 ### Changed (source-breaking)
