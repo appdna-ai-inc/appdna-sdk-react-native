@@ -157,5 +157,15 @@ target 'AppdnaExample' do
         config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '16.0'
       end
     end
+    # Xcode 26+ (clang 21) rejects fmt 11.0.2, the version React Native 0.76 pins, under C++20: "call to consteval
+    # function 'fmt::basic_format_string<...>' is not a constant expression" in fmt/format-inl.h:59 (reproduced with
+    # Xcode 27.3, `clang++ -std=c++20 -c fmt/src/format.cc`; -std=c++17 compiles clean). Any RN 0.76 app on a current
+    # Xcode needs this; Xcode 16.x accepts either standard. Target-level settings override the pod's xcconfig.
+    installer.pods_project.targets.each do |target|
+      next unless target.name == 'fmt'
+      target.build_configurations.each do |config|
+        config.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++17'
+      end
+    end
   end
 end
