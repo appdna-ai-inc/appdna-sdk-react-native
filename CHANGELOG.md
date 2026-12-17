@@ -4,6 +4,11 @@ All notable changes to the AppDNA React Native SDK are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+- From the native SDKs: a card-layout `timeline` item can draw an image in its disc (`timeline_items[].image_url`).
+
 ## [1.0.32] — 2026-12-15
 
 ### Changed (source-breaking)
