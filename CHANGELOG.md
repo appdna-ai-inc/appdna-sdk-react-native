@@ -4,6 +4,13 @@ All notable changes to the AppDNA React Native SDK are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- From the native SDKs: paywall plan names per selection state (`selected_name_color`, `selected_name_font_size`,
+  `unselected_name_color`, `unselected_name_font_size`) and review stars' `star_size` / `star_style` (`filled` /
+  `outline`); a `social_proof` app rating's stars now take `star_color`. Unset draws today's paywall.
+
 ## [1.0.32] — 2026-12-15
 
 ### Changed (source-breaking)
