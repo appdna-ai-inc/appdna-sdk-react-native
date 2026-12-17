@@ -169,3 +169,28 @@ target 'AppdnaExample' do
     end
   end
 end
+
+# The `:testspecs` app host CocoaPods generates (AppHost-…-Unit-Tests) is a bare UIApplicationDelegate app. Built with
+# the iOS 27 SDK it is killed at launch on iOS 27 (SIGTRAP in _UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption;
+# "Test crashed with signal trap before establishing connection", self-hosted sdk-ci 49931794268) — the same UIScene rule
+# docs/sdks/react-native/installation.mdx describes for apps. A scene configuration in its Info.plist is enough: probed on
+# an iOS 27.2 simulator, a minimal app with no manifest, or an empty one, crashes; one with an Application-role
+# configuration named "Default" (no delegate class) stays up. post_integrate: the plist is on disk by then.
+post_integrate do |installer|
+  hosts = installer.pods_project.targets.select { |t| t.name.start_with?('AppHost-') }
+  raise 'post_integrate: no AppHost target — did :testspecs stop generating one?' if hosts.empty?
+  hosts.each do |t|
+    rel = t.build_configurations.first.build_settings['INFOPLIST_FILE'].to_s.sub('${PODS_ROOT}/', '').sub('$(PODS_ROOT)/', '')
+    path = File.join(installer.sandbox.root.to_s, rel)
+    raise "post_integrate: #{t.name} Info.plist not found at #{path}" unless File.exist?(path)
+    plist = Xcodeproj::Plist.read_from_path(path)
+    plist['UIApplicationSceneManifest'] = {
+      'UIApplicationSupportsMultipleScenes' => false,
+      'UISceneConfigurations' => {
+        'UIWindowSceneSessionRoleApplication' => [{ 'UISceneConfigurationName' => 'Default' }],
+      },
+    }
+    Xcodeproj::Plist.write_to_path(plist, path)
+    puts "post_integrate: #{t.name} gets a UIScene configuration (iOS 27 launch rule)"
+  end
+end
