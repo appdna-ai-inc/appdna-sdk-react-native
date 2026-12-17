@@ -4,6 +4,11 @@ All notable changes to the AppDNA React Native SDK are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+- From the native SDKs: an `agreement` block's checkbox size is authorable (`field_config.checkbox_size`, 16-40, unset 22).
+
 ## [1.0.32] — 2026-12-15
 
 ### Changed (source-breaking)
