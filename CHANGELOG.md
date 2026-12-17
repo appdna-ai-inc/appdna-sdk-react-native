@@ -19,6 +19,8 @@ the project uses [Semantic Versioning](https://semver.org/).
 - From the native SDKs: a block's dashed border takes `block_style.border_dash_length` and `border_dash_gap`. Unset keeps 8 and 4. No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
 - From the native SDKs: an onboarding background picture takes `background.image_pin_top`: it stays at the top at the screen's width, the background's `color` under it. Unset keeps filling the screen. No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
 - From the native SDKs: an onboarding flow takes `progress_inset_left` and `progress_inset_right`, the progress bar's distance from the screen's edges. Unset keeps its usual place. No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding#the-top-bar).
+- From the native SDKs this release wraps: a paywall top-row title (`dismiss.nav_title`), price-first `grouped_list` rows with a check-only mark, the `app_rating` star colour and caption below the stars, a testimonial with the avatar beside the quote, and a survey question image as a small round avatar (`image_style: avatar`). No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall#top-row-title-price-first-rows-rating-colour-and-leading-avatar-testimonial).
+- From the native SDKs this release wraps: a paywall `plans` section collapsed to one plan under a "show other plans" link (`more_plans_label`). No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall#one-plan-first-with-a-show-other-plans-link).
 
 ### Changed
 - **Visible change on published onboarding flows:** a headline slider (`slider_style: "headline"`) takes only its track's 4 points of height, 12 below the stop icons, as the console previews it; the row was 24 points (31 dp on Android) tall or more, so the blocks under it move up by about 20 to 25. The thumb is centred on its value at both ends of the track. The touch area stays at least 44 points (48 dp). Other slider styles are unchanged. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
@@ -32,6 +34,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 - From the native SDKs: on Android, an onboarding step with no pinned button scrolls its content to the foot of the screen; long content was cut off above it. **Visible on published flows** with such steps. No API change.
+- From the native SDKs this release wraps: on iOS a `single_hero` plans section heroes the default plan with a "More options" link to the other plans, as Android already did. No API change.
 
 ## [Unreleased]
 
