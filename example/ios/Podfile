@@ -175,7 +175,10 @@ end
 # "Test crashed with signal trap before establishing connection", self-hosted sdk-ci 49931794268) — the same UIScene rule
 # docs/sdks/react-native/installation.mdx describes for apps. A scene configuration in its Info.plist is enough: probed on
 # an iOS 27.2 simulator, a minimal app with no manifest, or an empty one, crashes; one with an Application-role
-# configuration named "Default" (no delegate class) stays up. post_integrate: the plist is on disk by then.
+# configuration named "Default" (no delegate class) stays up. That alone kept the host alive but left it WINDOWLESS, and
+# AppdnaStoreKitHostedTests then hung in `product.purchase()` (no foreground window scene to confirm in; sdk-ci
+# 49954180389). So the host gets what a real app has: a scene delegate that makes a key window, appended to the
+# CocoaPods-generated main.m. post_integrate: main.m and the plist are on disk by then.
 post_integrate do |installer|
   hosts = installer.pods_project.targets.select { |t| t.name.start_with?('AppHost-') }
   raise 'post_integrate: no AppHost target — did :testspecs stop generating one?' if hosts.empty?
@@ -187,10 +190,34 @@ post_integrate do |installer|
     plist['UIApplicationSceneManifest'] = {
       'UIApplicationSupportsMultipleScenes' => false,
       'UISceneConfigurations' => {
-        'UIWindowSceneSessionRoleApplication' => [{ 'UISceneConfigurationName' => 'Default' }],
+        'UIWindowSceneSessionRoleApplication' => [{
+          'UISceneConfigurationName' => 'Default',
+          'UISceneDelegateClassName' => 'AppDNATestHostSceneDelegate',
+        }],
       },
     }
     Xcodeproj::Plist.write_to_path(plist, path)
+    main_ref = t.source_build_phase.files_references.find { |f| f.path.to_s.end_with?('main.m') }
+    raise "post_integrate: #{t.name} has no main.m" unless main_ref
+    main_path = main_ref.real_path.to_s
+    main_src = File.read(main_path)
+    unless main_src.include?('AppDNATestHostSceneDelegate')
+      File.write(main_path, main_src + <<~OBJC)
+
+        // Added by the example Podfile (post_integrate): iOS 27 requires the UIScene lifecycle, and StoreKit needs a
+        // foreground window scene to confirm a purchase in.
+        @interface AppDNATestHostSceneDelegate : UIResponder <UIWindowSceneDelegate>
+        @property (nonatomic, strong) UIWindow *window;
+        @end
+        @implementation AppDNATestHostSceneDelegate
+        - (void)scene:(UIScene *)scene willConnectToSession:(UISceneSession *)session options:(UISceneConnectionOptions *)options {
+          self.window = [[UIWindow alloc] initWithWindowScene:(UIWindowScene *)scene];
+          self.window.rootViewController = [UIViewController new];
+          [self.window makeKeyAndVisible];
+        }
+        @end
+      OBJC
+    end
     puts "post_integrate: #{t.name} gets a UIScene configuration (iOS 27 launch rule)"
   end
 end
