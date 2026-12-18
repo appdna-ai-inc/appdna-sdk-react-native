@@ -49,6 +49,12 @@ the project uses [Semantic Versioning](https://semver.org/).
   `react-native-purchases` or another provider shows on your app's Activity) appears over an AppDNA paywall. It was drawn
   under the paywall, which stayed on "Processing..." until it was closed. No API change.
 
+## Unreleased
+
+### Fixed
+- From the native SDKs: on Android, a `text` button is a bare label (no side padding, no 58dp minimum width), so an
+  auto-width one in a row sits the row's `spacing` after the text beside it, as on iOS. No API change.
+
 ## [1.0.32] — 2026-12-15
 
 ### Changed (source-breaking)
