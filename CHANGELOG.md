@@ -66,6 +66,11 @@ the project uses [Semantic Versioning](https://semver.org/).
 ### Added
 - From the native SDKs: a card-layout `timeline` item can draw an image in its disc (`timeline_items[].image_url`).
 
+## Unreleased
+
+### Added
+- From the native SDKs: an `agreement` block's checkbox size is authorable (`field_config.checkbox_size`, 16-40, unset 22).
+
 ## [1.0.32] — 2026-12-15
 
 ### Changed (source-breaking)
