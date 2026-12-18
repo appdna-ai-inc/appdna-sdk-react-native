@@ -239,9 +239,11 @@ export default function App({
   permissionsFlowId,
   waitUrl,
 }: Props) {
-  // `appdnasample://…` (declared in the iOS Info.plist): a custom-scheme CTA or push deep
-  // link the OS opens is handed to the SDK, which passes it to the deep-link delegate.
+  // `appdnasample://…`: a custom-scheme CTA or push deep link the OS opens is handed to the SDK, which
+  // passes it to the deep-link delegate. Android only: on iOS SceneDelegate.swift hands links to the SDK
+  // natively, and forwarding them here as well would deliver each one twice.
   useEffect(() => {
+    if (Platform.OS !== 'android') return undefined;
     const route = (url: string | null) => { if (url) AppDNA.deepLinks.handleURL(url).catch(() => undefined); };
     Linking.getInitialURL().then(route).catch(() => undefined);
     const sub = Linking.addEventListener('url', ({ url }) => route(url));
@@ -469,7 +471,11 @@ export default function App({
     });
 
     AppDNA.deepLinks.setDelegate({
-      onDeepLinkReceived: (url) => append(`deep link: ${url}`),
+      onDeepLinkReceived: (url) => {
+        // The exact line a device walk greps (host log / logcat), the same one the Flutter example prints.
+        console.log(`AppDNA-E2E onDeepLinkReceived ${url}`);
+        append(`deep link: ${url}`);
+      },
       shouldOpen: (url) => { append(`veto shouldOpen(${url}) → allow`); return true; },
     });
 

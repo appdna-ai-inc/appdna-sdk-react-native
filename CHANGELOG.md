@@ -35,6 +35,8 @@ the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.32] — 2026-12-15
+
 ### Changed (source-breaking)
 - From the native SDKs this release wraps: the paywall's Back button (`dismiss.back`) is its own action, not the close.
   A Back tap emits `paywall_back` (no `paywall_close`), and `AppDNAPaywallDelegate` gains `onPaywallBack(paywallId)`,
@@ -95,6 +97,25 @@ the project uses [Semantic Versioning](https://semver.org/).
   [installation](https://docs.appdna.ai/sdks/react-native/installation#optional-upload-events-in-the-background-on-ios).
 - **Expo: the config plugin loads.** `expo prebuild` stopped with "Unable to resolve a valid config plugin for
   @appdna-ai/react-native-sdk", because the package shipped `app.plugin.js` without listing it in its `exports`.
+- **Expo: the config plugin only raises the iOS deployment target.** It wrote 16.0 even where Expo needs more, so
+  `pod install` failed on Expo SDK 56 and newer ("required a higher minimum deployment target"). It now uses the highest
+  of what the project has, 16.0 and your `deploymentTarget` option, for the pods and for the app target. Before, the app
+  target stayed at 15.1 on Expo SDK 52 to 55, where a Swift file that imports the SDK does not compile. An option below
+  16.0 is not used, and the prebuild says so.
+- **Xcode 27: iOS apps with the SDK build.** Xcode 27 refuses a pod target below iOS 15.0 ("The iOS Simulator
+  deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 11.0, but the range of supported deployment target versions
+  is 15.0 to 27.2.x"), and some of the SDK's pods (gRPC, BoringSSL-GRPC, leveldb, abseil, nanopb, GoogleUtilities,
+  lottie-ios, RiveRuntime) declare 9.0 to 14.0. With Expo, the config plugin now raises every pod below your app's
+  deployment target in the Podfile's `post_install`; it never lowers one. A bare app whose React Native does not do this
+  itself (0.79 does not, 0.89 does) adds the snippet from the installation page.
+- **iOS: `<AppDNAScreenSlot>` draws on React Native 0.81 and later (Expo 54+).** Their codegen no longer finds a
+  component by crawling the package, so the slot drew React's "Unimplemented component: <AppdnaScreenSlotView>" and sent
+  no slot events. The package now names it in `codegenConfig.ios.componentProvider`.
+- **iOS: Expo SDK 52 (React Native 0.76) apps link.** The link stopped at "Undefined symbols: _AppdnaScreenSlotViewCls":
+  React Native 0.76 declares that function with C linkage and the package defined it with C++ linkage.
+- **iOS: Expo SDK 56 apps compile.** Expo 56 builds the package's pod as a static library, where the generated Swift
+  header is not reachable as `<appdna_sdk_react_native/appdna_sdk_react_native-Swift.h>` ("file not found"). The
+  package now falls back to the quoted form when the framework form is not there.
 - Expo: the config plugin no longer adds `ai.appdna.sdk.eventUpload` to `BGTaskSchedulerPermittedIdentifiers`. Nothing in
   this package registers that background task, so the entry did nothing for an app.
 - From the native Android SDK: a paywall CTA section with a `style.container` padding keeps its button's height. The padding was taken out of the button, so a 48 button drew 19 to 28 tall. The section's padding, background and border are now around everything in it (consent line, button, Restore, "No thanks", footer row), as the console draws it, and they no longer cut the button's glow. On iOS that box is still around the button only. An `image` or `spacer` section with a padding keeps its height as well; a small padded picture was not drawn at all. No API change.
@@ -177,10 +198,17 @@ the project uses [Semantic Versioning](https://semver.org/).
 - From the native SDKs: a purchase made on a paywall shown inside a running experiment is sent to the AppDNA server
   with its `experiment_id` (either bucket) as well as its `paywall_id`, so the subscription is attributed to both. No
   API change.
-- From the native SDKs: a survey's response is sent, `survey_completed` is tracked and `onSurveyCompleted` is called at Submit, while the
-  thank-you is on screen, once. With a thank-you animation the released SDKs did this 2.5 s later, and leaving in between
+- From the native SDKs: a survey's response is sent and `survey_completed` is tracked at Submit, while the thank-you is
+  on screen, once. `onSurveyCompleted` is called at Submit on Android, and on iOS once the survey has left the screen, so
+  a screen you show from it, a React Native `<Modal>` included, stays up. With a thank-you animation the released SDKs sent the response 2.5 s later, and leaving in between
   could lose the response (killing the app; on Android also Back, a tap outside or a theme change). Closing the thank-you early is never reported as a dismissal. A review
   prompt or a feedback form waits until the thank-you has closed, and so do in-app message triggers. No API change.
+- From the native iOS SDK: a subscription bought before your app had the AppDNA SDK could be reported as a NEW purchase (`purchase_completed`
+  with its price, `subscription_started`, `onPurchaseCompleted`) when it renewed while the app was open. It no longer is.
+  Released versions do this once per subscriber; purchases reported earlier are not corrected by the update. No API change.
+- From the native iOS SDK: an Ask to Buy or interrupted purchase that is approved while the SDK is starting is now reported
+  (`purchase_completed`, `onPurchaseCompleted`): the SDK listens to StoreKit from the start instead of after its first
+  subscription check. A transaction StoreKit cannot verify is still skipped, and now logs a warning. No API change.
 - From the native iOS SDK: a survey swiped away before Submit is reported (`survey_dismissed`, `onSurveyDismissed`) and no longer stops every
   later survey from showing until the app is relaunched.
 - From the native SDKs: a button gated on an Agreement that holds several consents (`cta_dependencies`) now turns active

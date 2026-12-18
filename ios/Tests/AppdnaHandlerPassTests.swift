@@ -158,6 +158,7 @@ final class AppdnaHandlerPassTests: XCTestCase {
         drive("getEntitlements", settles: true) { res, rej in impl.getEntitlements(resolve: res, reject: rej) }
         drive("startEntitlementObserver", settles: true) { res, rej in impl.startEntitlementObserver(resolve: res, reject: rej) }
         drive("billingDelegateReady", settles: false) { _, _ in impl.billingDelegateReady(false) }
+        drive("deepLinksDelegateReady", settles: false) { _, _ in impl.deepLinksDelegateReady(false) }
         drive("requestPushPermission", settles: true) { res, rej in impl.requestPushPermission(resolve: res, reject: rej) }
         drive("getPushToken", settles: true) { res, rej in impl.getPushToken(resolve: res, reject: rej) }
         drive("setPushToken", settles: true) { res, rej in impl.setPushToken("handler_pass", resolve: res, reject: rej) }

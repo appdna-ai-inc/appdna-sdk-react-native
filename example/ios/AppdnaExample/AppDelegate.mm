@@ -1,7 +1,6 @@
 #import "AppDelegate.h"
 
 #import <React/RCTBundleURLProvider.h>
-#import <React/RCTLinkingManager.h>
 #import <appdna_sdk_react_native/AppdnaFabricComponents.h>
 
 @implementation AppDelegate
@@ -21,6 +20,8 @@
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
   self.moduleName = @"AppdnaExample";
+  // The app is on the UIScene lifecycle: SceneDelegate.swift creates the window and receives the links.
+  self.automaticallyLoadReactNativeWindow = NO;
 
   // The SDK key arrives as a LAUNCH ARGUMENT and is handed to JS as an initial prop. It is never
   // written to this repo, to the bundle, or to disk on the device — the example is force-pushed to a
@@ -106,15 +107,6 @@
 #else
   return [[NSBundle mainBundle] URLForResource:@"main" withExtension:@"jsbundle"];
 #endif
-}
-
-// `appdnasample://…` (Info.plist): hand the URL to React Native's Linking, where App.tsx routes it to
-// AppDNA.deepLinks.handleURL.
-- (BOOL)application:(UIApplication *)application
-            openURL:(NSURL *)url
-            options:(NSDictionary<UIApplicationOpenURLOptionsKey, id> *)options
-{
-  return [RCTLinkingManager application:application openURL:url options:options];
 }
 
 @end

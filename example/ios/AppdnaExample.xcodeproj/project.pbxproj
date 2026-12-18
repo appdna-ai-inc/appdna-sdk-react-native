@@ -16,6 +16,7 @@
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		A497D0000000000000000003 /* AppdnaE2EHost.m in Sources */ = {isa = PBXBuildFile; fileRef = A497D0000000000000000002 /* AppdnaE2EHost.m */; };
 		A497D0000000000000000007 /* AppdnaE2EStoreKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = A497D0000000000000000006 /* AppdnaE2EStoreKit.swift */; };
+		A497D0000000000000000009 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A497D0000000000000000008 /* SceneDelegate.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -51,6 +52,7 @@
 		A497D0000000000000000002 /* AppdnaE2EHost.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AppdnaE2EHost.m; path = AppdnaExample/AppdnaE2EHost.m; sourceTree = "<group>"; };
 		A497D0000000000000000004 /* AppDNATestProducts.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; name = AppDNATestProducts.storekit; path = AppdnaExample/AppDNATestProducts.storekit; sourceTree = "<group>"; };
 		A497D0000000000000000006 /* AppdnaE2EStoreKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppdnaE2EStoreKit.swift; path = AppdnaExample/AppdnaE2EStoreKit.swift; sourceTree = "<group>"; };
+		A497D0000000000000000008 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SceneDelegate.swift; path = AppdnaExample/SceneDelegate.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -102,6 +104,7 @@
 				13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */,
 				A497D0000000000000000002 /* AppdnaE2EHost.m */,
 				A497D0000000000000000006 /* AppdnaE2EStoreKit.swift */,
+				A497D0000000000000000008 /* SceneDelegate.swift */,
 				A497D0000000000000000001 /* Debug.xcconfig */,
 				A497D0000000000000000004 /* AppDNATestProducts.storekit */,
 			);
@@ -424,6 +427,7 @@
 				13B07FC11A68108700A75B9A /* main.m in Sources */,
 				A497D0000000000000000003 /* AppdnaE2EHost.m in Sources */,
 				A497D0000000000000000007 /* AppdnaE2EStoreKit.swift in Sources */,
+				A497D0000000000000000009 /* SceneDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -448,7 +452,7 @@
 					"$(inherited)",
 				);
 				INFOPLIST_FILE = AppdnaExampleTests/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -472,7 +476,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COPY_PHASE_STRIP = NO;
 				INFOPLIST_FILE = AppdnaExampleTests/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -498,7 +502,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = AppdnaExample/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -525,7 +529,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = AppdnaExample/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -592,7 +596,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					/usr/lib/swift,
 					"$(inherited)",
@@ -658,7 +662,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					/usr/lib/swift,
 					"$(inherited)",
