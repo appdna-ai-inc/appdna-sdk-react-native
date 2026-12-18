@@ -71,6 +71,13 @@ the project uses [Semantic Versioning](https://semver.org/).
 ### Added
 - From the native SDKs: an `agreement` block's checkbox size is authorable (`field_config.checkbox_size`, 16-40, unset 22).
 
+## [Unreleased]
+
+### Added
+- From the native SDKs: paywall plan names per selection state (`selected_name_color`, `selected_name_font_size`,
+  `unselected_name_color`, `unselected_name_font_size`) and review stars' `star_size` / `star_style` (`filled` /
+  `outline`); a `social_proof` app rating's stars now take `star_color`. Unset draws today's paywall.
+
 ## [1.0.32] — 2026-12-15
 
 ### Changed (source-breaking)
