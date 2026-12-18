@@ -7,6 +7,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 ## [1.0.33] — unreleased
 
 ### Added
+
 - From the native SDKs: an onboarding flow or step takes `bottom_zone_edge`, a line, a soft shade and a fill at the top of the pinned button's area. Unset draws nothing. No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
 - From the native SDKs: `settings.progress_highlight_color` draws a lighter strip inside the fill of an onboarding flow's continuous progress bar. Unset draws the bar as before. No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
 - From the native SDKs: a paywall's close control and Back button take `inset_top`, `inset_side` and `tile_size` (under `dismiss` and `dismiss.back`). Unset keeps today's placement. No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
@@ -21,8 +22,14 @@ the project uses [Semantic Versioning](https://semver.org/).
 - From the native SDKs: an onboarding flow takes `progress_inset_left` and `progress_inset_right`, the progress bar's distance from the screen's edges. Unset keeps its usual place. No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding#the-top-bar).
 - From the native SDKs this release wraps: a paywall top-row title (`dismiss.nav_title`), price-first `grouped_list` rows with a check-only mark, the `app_rating` star colour and caption below the stars, a testimonial with the avatar beside the quote, and a survey question image as a small round avatar (`image_style: avatar`). No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall#top-row-title-price-first-rows-rating-colour-and-leading-avatar-testimonial).
 - From the native SDKs this release wraps: a paywall `plans` section collapsed to one plan under a "show other plans" link (`more_plans_label`). No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall#one-plan-first-with-a-show-other-plans-link).
+- From the native SDKs: a card-layout `timeline` item can draw an image in its disc (`timeline_items[].image_url`).
+- From the native SDKs: an `agreement` block's checkbox size is authorable (`field_config.checkbox_size`, 16-40, unset 22).
+- From the native SDKs: paywall plan names per selection state (`selected_name_color`, `selected_name_font_size`,
+  `unselected_name_color`, `unselected_name_font_size`) and review stars' `star_size` / `star_style` (`filled` /
+  `outline`); a `social_proof` app rating's stars now take `star_color`. Unset draws today's paywall.
 
 ### Changed
+
 - From the native SDKs, **visible change on published paywalls with a pale gradient page:** a gradient whose every stop is light is read as its darkest stop, so the text nobody coloured is dark on it instead of white on near-white. Darker gradients, image and video pages are unchanged. No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
 - **Visible change on published onboarding flows:** a headline slider (`slider_style: "headline"`) takes only its track's 4 points of height, 12 below the stop icons, as the console previews it; the row was 24 points (31 dp on Android) tall or more, so the blocks under it move up by about 20 to 25. The thumb is centred on its value at both ends of the track. The touch area stays at least 44 points (48 dp). Other slider styles are unchanged. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
 - **Visible change on published line charts:** a `chart` line with `smooth` on (the default) is one smooth curve through its points. It was drawn flat at every point, so a rising series looked like a staircase. The new curve never passes the values it runs between, and two points draw a straight line. Charts with `smooth: false` and bar charts are unchanged. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
@@ -32,59 +39,23 @@ the project uses [Semantic Versioning](https://semver.org/).
 - From the native SDKs: on Android, an onboarding step's content starts 16 under the top bar on a flow published under the newest placement rules (`placement_rules: 3`), as on iOS. Flows published before keep their place until they are published again. No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
 - On an onboarding flow **published from now on** (`settings.placement_rules: 3`, set by the console on every publish), the row with the back control, the progress bar and the nav accessory ends where the console previews it. A flow published before keeps its row exactly as it is until it is published again. A bar placed in the row (`progress_placement: "nav_row"`) starts 60 points from the left edge and ends 16 from the right. Before, it runs from 75 to 24 on iOS and from 84 to 84 on Android, where a skip link, a pill or a step counter also sits 48 further in because room is kept for a close button that is not shown. The row's inset (`dismiss_button_style.inset`, 8 unset) still moves both ends. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding#the-top-bar).
 - From the native SDKs: on an onboarding flow published from now on, a back sign written as a character (`‹`, `<`) sits in the middle of its place; the font put it lower. Size and weight stay, and a flow published before does not change. No API change.
-
-### Fixed
-- From the native SDKs: on Android, an onboarding step with no pinned button scrolls its content to the foot of the screen; long content was cut off above it. **Visible on published flows** with such steps. No API change.
-- From the native SDKs this release wraps: on iOS a `single_hero` plans section heroes the default plan with a "More options" link to the other plans, as Android already did. No API change.
-
-## [Unreleased]
-
-### Changed
 - From the native SDKs: **a pending purchase never shows the paywall's failure banner.** A paywall purchase that ends
   pending (Ask to Buy on iOS, a Google Play `PENDING` purchase such as a slow payment method) has not failed: it completes
   later through `onPurchaseCompleted`. It no longer runs `post_purchase.on_failure` even when one is authored. The
   paywall stays open with its button enabled; `purchase_pending` and `onPaywallPurchaseFailed` with `errorType`
   `pending` are unchanged. No API change.
 
-## [Unreleased]
-
 ### Fixed
+
+- From the native SDKs: on Android, an onboarding step with no pinned button scrolls its content to the foot of the screen; long content was cut off above it. **Visible on published flows** with such steps. No API change.
+- From the native SDKs this release wraps: on iOS a `single_hero` plans section heroes the default plan with a "More options" link to the other plans, as Android already did. No API change.
 - From the native Android SDK: on Android, RevenueCat's Test Store purchase dialog (and any provider dialog that
   `react-native-purchases` or another provider shows on your app's Activity) appears over an AppDNA paywall. It was drawn
   under the paywall, which stayed on "Processing..." until it was closed. No API change.
-
-## Unreleased
-
-### Fixed
 - From the native SDKs: on Android, a `text` button is a bare label (no side padding, no 58dp minimum width), so an
   auto-width one in a row sits the row's `spacing` after the text beside it, as on iOS. No API change.
-
-## Unreleased
-
-### Fixed
 - From the native SDKs: a paywall legal line's `[label](appdna://restore)` link runs Restore Purchases when tapped (it
   opened as an address, which restored nothing). No API change.
-
-## Unreleased
-
-### Added
-- From the native SDKs: a card-layout `timeline` item can draw an image in its disc (`timeline_items[].image_url`).
-
-## Unreleased
-
-### Added
-- From the native SDKs: an `agreement` block's checkbox size is authorable (`field_config.checkbox_size`, 16-40, unset 22).
-
-## [Unreleased]
-
-### Added
-- From the native SDKs: paywall plan names per selection state (`selected_name_color`, `selected_name_font_size`,
-  `unselected_name_color`, `unselected_name_font_size`) and review stars' `star_size` / `star_style` (`filled` /
-  `outline`); a `social_proof` app rating's stars now take `star_color`. Unset draws today's paywall.
-
-## Unreleased
-
-### Fixed
 - From the Android SDK: an unknown icon name draws a tinted question-mark circle, as on iOS (it was a plain "?").
 
 ## [1.0.32] — 2026-12-15
