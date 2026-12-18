@@ -61,6 +61,11 @@ the project uses [Semantic Versioning](https://semver.org/).
 - From the native SDKs: a paywall legal line's `[label](appdna://restore)` link runs Restore Purchases when tapped (it
   opened as an address, which restored nothing). No API change.
 
+## Unreleased
+
+### Added
+- From the native SDKs: a card-layout `timeline` item can draw an image in its disc (`timeline_items[].image_url`).
+
 ## [1.0.32] — 2026-12-15
 
 ### Changed (source-breaking)
