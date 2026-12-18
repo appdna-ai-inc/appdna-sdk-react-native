@@ -55,6 +55,12 @@ the project uses [Semantic Versioning](https://semver.org/).
 - From the native SDKs: on Android, a `text` button is a bare label (no side padding, no 58dp minimum width), so an
   auto-width one in a row sits the row's `spacing` after the text beside it, as on iOS. No API change.
 
+## Unreleased
+
+### Fixed
+- From the native SDKs: a paywall legal line's `[label](appdna://restore)` link runs Restore Purchases when tapped (it
+  opened as an address, which restored nothing). No API change.
+
 ## [1.0.32] — 2026-12-15
 
 ### Changed (source-breaking)
