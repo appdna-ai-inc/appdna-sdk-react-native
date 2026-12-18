@@ -44,6 +44,9 @@ the project uses [Semantic Versioning](https://semver.org/).
   later through `onPurchaseCompleted`. It no longer runs `post_purchase.on_failure` even when one is authored. The
   paywall stays open with its button enabled; `purchase_pending` and `onPaywallPurchaseFailed` with `errorType`
   `pending` are unchanged. No API change.
+- From the native SDKs: **visible change on published surveys:** a survey with `appearance.dismiss_allowed: false` stays on screen until Submit: the iOS swipe down and Android Back are ignored. Unset or `true` is unchanged. No API change. See [Surveys](https://docs.appdna.ai/sdks/react-native/surveys).
+- From the native SDKs: **visible change on published paywalls (iOS):** the price line under a `segmented_toggle` takes the plans section's authored price colour, as on Android. Unset is unchanged. No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
+- From the native SDKs: **visible change on published paywalls (iOS):** in a `single_hero` section only the selected plan draws the selected border; the hero loses it once another plan is chosen, as on Android. No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
 
 ### Fixed
 
