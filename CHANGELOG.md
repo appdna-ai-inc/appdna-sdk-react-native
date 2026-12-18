@@ -33,6 +33,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 - From the native SDKs: on an onboarding flow published from now on, a back sign written as a character (`‹`, `<`) sits in the middle of its place; the font put it lower. Size and weight stay, and a flow published before does not change. No API change.
 - From the native SDKs: **visible change on published surveys:** a survey with `appearance.dismiss_allowed: false` stays on screen until Submit: the iOS swipe down and Android Back are ignored. Unset or `true` is unchanged. No API change. See [Surveys](https://docs.appdna.ai/sdks/react-native/surveys).
 - From the native SDKs: **visible change on published paywalls (iOS):** the price line under a `segmented_toggle` takes the plans section's authored price colour, as on Android. Unset is unchanged. No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
+- From the native SDKs: **visible change on published paywalls (iOS):** in a `single_hero` section only the selected plan draws the selected border; the hero loses it once another plan is chosen, as on Android. No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
 
 ### Fixed
 - From the native SDKs: on Android, an onboarding step with no pinned button scrolls its content to the foot of the screen; long content was cut off above it. **Visible on published flows** with such steps. No API change.
