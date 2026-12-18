@@ -42,6 +42,13 @@ the project uses [Semantic Versioning](https://semver.org/).
   paywall stays open with its button enabled; `purchase_pending` and `onPaywallPurchaseFailed` with `errorType`
   `pending` are unchanged. No API change.
 
+## [Unreleased]
+
+### Fixed
+- From the native Android SDK: on Android, RevenueCat's Test Store purchase dialog (and any provider dialog that
+  `react-native-purchases` or another provider shows on your app's Activity) appears over an AppDNA paywall. It was drawn
+  under the paywall, which stayed on "Processing..." until it was closed. No API change.
+
 ## [1.0.32] — 2026-12-15
 
 ### Changed (source-breaking)
