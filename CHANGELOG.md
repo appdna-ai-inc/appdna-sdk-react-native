@@ -51,6 +51,7 @@ the project uses [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- From the iOS SDK: a paywall opened from a Debug build on a real iPhone no longer crashes with "Thread stack size exceeded". Release builds were never affected. No API change.
 - From the iOS SDK: a block whose object field arrives in the wrong shape (for example a button's `style` written as `"text"`) is drawn with that field ignored, as on Android. On iOS a row of a filled button and a text button used to draw only the first button. No API change.
 - From the native SDKs: on Android, an onboarding step with no pinned button scrolls its content to the foot of the screen; long content was cut off above it. **Visible on published flows** with such steps. No API change.
 - From the native SDKs this release wraps: on iOS a `single_hero` plans section heroes the default plan with a "More options" link to the other plans, as Android already did. No API change.
