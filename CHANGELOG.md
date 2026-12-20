@@ -14,6 +14,10 @@ the project uses [Semantic Versioning](https://semver.org/).
 
 - From the native SDKs: a bottom-sheet or centred-card paywall whose page background is set through `value` fills its sheet with that colour instead of a white band above the content; a gradient page uses its first stop. A background with `color` draws as before. No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall#bottom-sheet-and-centred-card).
 
+### Added
+
+- From the native SDKs: an onboarding measurement picker can draw feet and inches as two columns (`parts` on a unit), follow another answer on the step for its unit (`field_config.unit_source`), and hide the value above it (`show_value: false`); an `input_toggle` with `field_config.label_off` draws a two-sided switch. Unset keeps today's look. No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
+
 ## [1.0.33] — 2026-12-18
 
 ### Added
