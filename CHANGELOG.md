@@ -6,6 +6,10 @@ the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- From the native SDKs: on Android, the last card of a `carousel_cards` paywall row rests where every other card rests (a `name_row` card at the leading edge), as on iOS. It could be left cut off at the trailing edge. No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
+
 ## [1.0.33] — 2026-12-18
 
 ### Added
