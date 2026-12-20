@@ -6,6 +6,10 @@ the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- From the native SDKs: in dark appearance, a dark CTA or onboarding button on the system page that is turned into a light button gets a readable label when no label colour is set (it was drawn white). Light appearance is unchanged. No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
+
 ## [1.0.33] — 2026-12-18
 
 ### Added
