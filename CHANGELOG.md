@@ -4,7 +4,7 @@ All notable changes to the AppDNA React Native SDK are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.34] — 2026-12-22
 
 ### Fixed
 
@@ -12,21 +12,15 @@ the project uses [Semantic Versioning](https://semver.org/).
 
 - From the native SDKs: on Android, the last card of a `carousel_cards` paywall row rests where every other card rests (a `name_row` card at the leading edge), as on iOS. It could be left cut off at the trailing edge. No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
 
-### Fixed
-
 - From the native SDKs: a bottom-sheet or centred-card paywall whose page background is set through `value` fills its sheet with that colour instead of a white band above the content; a gradient page uses its first stop. A background with `color` draws as before. No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall#bottom-sheet-and-centred-card).
+
+- From the iOS SDK: a server-driven screen, an onboarding step with nested blocks, a survey or an in-app message opened from a Debug build on a real iPhone no longer risks crashing with "Thread stack size exceeded". Release builds were never affected. No API change.
+
+- From the native SDKs: in dark appearance, a dark CTA or onboarding button on the system page that is turned into a light button gets a readable label when no label colour is set (it was drawn white). Light appearance is unchanged. No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
 
 ### Added
 
 - From the native SDKs: an onboarding measurement picker can draw feet and inches as two columns (`parts` on a unit), follow another answer on the step for its unit (`field_config.unit_source`), and hide the value above it (`show_value: false`); an `input_toggle` with `field_config.label_off` draws a two-sided switch. Unset keeps today's look. No API change. See [Onboarding](https://docs.appdna.ai/sdks/react-native/onboarding).
-
-### Fixed
-
-- From the iOS SDK: a server-driven screen, an onboarding step with nested blocks, a survey or an in-app message opened from a Debug build on a real iPhone no longer risks crashing with "Thread stack size exceeded". Release builds were never affected. No API change.
-
-### Fixed
-
-- From the native SDKs: in dark appearance, a dark CTA or onboarding button on the system page that is turned into a light button gets a readable label when no label colour is set (it was drawn white). Light appearance is unchanged. No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
 
 ## [1.0.33] — 2026-12-18
 
