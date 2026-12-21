@@ -8,6 +8,8 @@ the project uses [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- From the native SDKs: on iOS, a carousel page that shows only for a given earlier answer is drawn on an onboarding flow published before `settings.placement_rules: 4`, as on Android, instead of coming out blank.
+
 - From the native SDKs: on Android, the last card of a `carousel_cards` paywall row rests where every other card rests (a `name_row` card at the leading edge), as on iOS. It could be left cut off at the trailing edge. No API change. See [Paywalls](https://docs.appdna.ai/sdks/react-native/paywall).
 
 ### Fixed
